@@ -70,7 +70,8 @@ export const photos: Record<string, PhotoChoice> = {
   menukaart: { ...foto.zalmSnijden, position: '50% 42%' },
   'restaurant-1': foto.interieur,
   'restaurant-2': { ...foto.tafel, position: '38% 50%' },
-  afhalen: { ...foto.visplank, position: '50% 55%' },
+  // dezelfde visplank, een kwartslag gedraaid: zo past hij in zijn geheel in het liggende vak
+  afhalen: { ...foto.visplank, file: 'visplank-liggend' },
   // fotostrook "Onze gerechten": 1, 3 en 5 liggend, 2, 4 en 6 staand
   'gerecht-1': foto.oestersIjs,
   'gerecht-2': foto.tong,
