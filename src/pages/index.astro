@@ -8,14 +8,15 @@ import OpeningHours from '../components/OpeningHours.astro';
 import logoWit from '../assets/brand/nz-logo-wit.png';
 import { site } from '../data/site';
 
-// Fotostrook "Onze gerechten": bestandsnaam, onderschrift en vorm.
+// Fotostrook "Onze gerechten": plek, vorm en de omschrijving zolang er nog geen foto staat.
+// Welke foto er staat: src/data/photos.ts.
 const dishes = [
-  { name: 'gerecht-1', label: 'Kreeft', alt: 'Kreeft, geserveerd bij NZ Seafoodbar', wide: true },
-  { name: 'gerecht-2', label: 'Een gerecht', alt: 'Visgerecht van NZ Seafoodbar', wide: false },
-  { name: 'gerecht-3', label: 'Tataki', alt: 'Tataki van tonijn bij NZ Seafoodbar', wide: true },
-  { name: 'gerecht-4', label: 'Oesters', alt: 'Oesters op ijs bij NZ Seafoodbar', wide: false },
-  { name: 'gerecht-5', label: 'Plateau fruits de mer', alt: 'Plateau fruits de mer van NZ Seafoodbar', wide: true },
-  { name: 'gerecht-6', label: 'Een dessert', alt: 'Dessert van NZ Seafoodbar', wide: false },
+  { name: 'gerecht-1', label: 'Oesters', alt: 'Oesters op ijs bij NZ Seafoodbar', wide: true },
+  { name: 'gerecht-2', label: 'Een visgerecht', alt: 'Visgerecht van NZ Seafoodbar', wide: false },
+  { name: 'gerecht-3', label: 'Kreeft', alt: 'Kreeft, geserveerd bij NZ Seafoodbar', wide: true },
+  { name: 'gerecht-4', label: 'Een visgerecht', alt: 'Visgerecht van NZ Seafoodbar', wide: false },
+  { name: 'gerecht-5', label: 'Tataki', alt: 'Tataki van tonijn bij NZ Seafoodbar', wide: true },
+  { name: 'gerecht-6', label: 'Plateau fruits de mer', alt: 'Plateau fruits de mer van NZ Seafoodbar', wide: false },
 ] as const;
 ---
 

@@ -31,39 +31,60 @@ npm run controle   # alles achter elkaar, zoals GitHub het ook doet
 | `src/scripts/site.ts` | Het weinige JavaScript: open/gesloten, mobiel menu, fotostrook, Tebi |
 | `scripts/responsive.mjs` | De check op schermbreedtes |
 | `src/lib/seo.ts` | Gegevens voor Google (restaurant, menukaart, kruimelpad) |
-| `src/assets/photos/` | De foto's (zie hieronder) |
+| `src/data/photos.ts` | Welke foto of video op welke plek staat |
+| `src/assets/photos/`, `src/assets/video/` | De foto's en video's (zie hieronder) |
 | `public/` | Favicon, deelafbeelding en `robots.txt` |
 
 Een prijs of openingstijd aanpassen doe je op één plek (`src/data/`). De pagina's,
 de voettekst en de gegevens voor Google volgen vanzelf.
 
-## Foto's toevoegen
+## Foto's en video's
 
-Er zitten nog **geen foto's** in het project. Op elke plek staat een gemarkeerd vlak.
-Zet een foto met de juiste naam in `src/assets/photos/` en hij verschijnt vanzelf,
-automatisch verkleind en omgezet naar AVIF en WebP. Lever foto's aan als `.jpg`,
-liefst 2000 pixels of breder aan de lange kant.
+De foto's staan in `src/assets/photos/`, de video's in `src/assets/video/`.
+Welke foto op welke plek staat, regel je in één bestand: **`src/data/photos.ts`**.
+Daar koppel je een plek aan een bestandsnaam en geef je de beschrijving mee
+(de `alt`-tekst, belangrijk voor Google en voor schermlezers). Eén foto mag op
+meer plekken staan.
 
-| Bestandsnaam | Pagina | Plek | Vorm |
-| --- | --- | --- | --- |
-| `hero.jpg` | Home | Bovenaan, naast de kop | staand |
-| `verhaal-1.jpg` | Home | Ons verhaal, grote foto | staand |
-| `verhaal-2.jpg` | Home | Ons verhaal, kleine foto | staand |
-| `menukaart.jpg` | Home | Paginabrede foto boven het menukaartvlak | liggend, breed |
-| `restaurant-1.jpg` | Home | Restaurant, grote foto | liggend |
-| `restaurant-2.jpg` | Home | Restaurant, kleine foto | staand |
-| `afhalen.jpg` | Home | Naast "afhalen" | liggend |
-| `gerecht-1.jpg` t/m `gerecht-6.jpg` | Home | Fotostrook gerechten (1, 3, 5 liggend; 2, 4, 6 staand) | wisselend |
-| `over-breed.jpg` | Over ons | Paginabrede foto | liggend, breed |
-| `over-1.jpg` | Over ons | Grote foto | liggend |
-| `over-2.jpg` | Over ons | Kleine foto | staand |
-| `galerij-1.jpg` t/m `galerij-11.jpg` | Galerij | Raster (2, 7 en 10 staand, de rest liggend) | wisselend |
-| `vacatures.jpg` | Vacatures | Naast de vacatures | staand |
+Een foto toevoegen of wisselen:
 
-De beschrijving van elke foto (de `alt`-tekst, belangrijk voor Google en voor
-schermlezers) staat in het paginabestand bij de foto. Pas die aan als de foto
-iets anders toont dan de beschrijving zegt. In `src/pages/galerij.astro` hebben
-de elf foto's nu allemaal dezelfde algemene beschrijving; geef ze elk een eigen.
+1. Zet het bestand in `src/assets/photos/` (`.jpg`, minstens 1600 pixels breed
+   voor grote plekken). Verkleinen en omzetten naar AVIF en WebP gaat vanzelf.
+2. Zet in `src/data/photos.ts` de bestandsnaam (zonder `.jpg`) bij de plek.
+
+| Plek | Pagina | Vorm |
+| --- | --- | --- |
+| `hero` | Home, bovenaan | staand |
+| `verhaal-1`, `verhaal-2` | Home, Ons verhaal (groot en klein) | staand |
+| `menukaart` | Home, paginabreed boven het menukaartvlak | liggend, breed |
+| `restaurant-1`, `restaurant-2` | Home, Restaurant (groot en klein) | liggend, staand |
+| `afhalen` | Home, Afhalen | liggend |
+| `gerecht-1` t/m `gerecht-6` | Home, fotostrook | 1, 3, 5 liggend; 2, 4, 6 staand |
+| `over-breed`, `over-1`, `over-2` | Over ons | breed, liggend, staand |
+| `vacatures` | Vacatures | staand |
+
+- **Galerij**: de lijst `gallery` in hetzelfde bestand bepaalt welke foto's er
+  staan en in welke volgorde. Liggend of staand volgt uit de foto zelf.
+- **Uitsnede**: past een foto niet precies in de plek, dan wordt hij bijgesneden.
+  Met `position` (bijvoorbeeld `'50% 70%'`) kies je welk deel in beeld blijft.
+- **Lege plek**: staat een plek niet in `photos.ts`, dan toont de site een
+  gemarkeerd vlak.
+
+### Video's
+
+Een plek kan ook een video tonen: zet in `photos.ts` naast `file` (het
+stilstaande beeld) de regel `video: 'bestandsnaam'`. Video's spelen altijd
+**zonder geluid**, in een lus, en worden pas opgehaald als ze in beeld komen,
+zodat ze de pagina niet vertragen. Bezoekers kunnen de video pauzeren, en wie
+bewegend beeld heeft uitgezet of data bespaart, ziet alleen de foto.
+
+Lever een video aan als `.mp4` zonder geluidsspoor en zo klein mogelijk
+(richtlijn: hooguit 1,5 MB). Met ffmpeg:
+
+```bash
+ffmpeg -i origineel.mp4 -an -c:v libx264 -crf 28 -preset slow -movflags +faststart src/assets/video/naam.mp4
+ffmpeg -i src/assets/video/naam.mp4 -frames:v 1 src/assets/photos/video-naam.jpg   # stilstaand beeld
+```
 
 ## Snelheidscheck
 
@@ -121,7 +142,7 @@ Stel bij de host in: bouwopdracht `npm run build`, uitvoermap `dist`.
 
 ## Nog te doen vóór de site live gaat
 
-- [ ] Foto's toevoegen (zie de tabel hierboven).
+- [x] Foto's en video's toevoegen. Nog gewenst: een grotere foto van het interieur (de huidige is 768 pixels breed).
 - [ ] De reserveerknoppen testen op het echte adres: opent de Tebi-widget?
 - [ ] Teksten op Over ons nalezen; die zijn herschreven.
 - [ ] Algemene voorwaarden en privacybeleid: de pagina's bestaan nog niet. Vul de
@@ -129,6 +150,6 @@ Stel bij de host in: bouwopdracht `npm run build`, uitvoermap `dist`.
 - [ ] Vacatures: de detailpagina's per functie zijn niet overgenomen. Bestaan die
       adressen nu in Google, stel dan een doorverwijzing in naar `/vacatures/`.
 - [ ] Controleren of er nog andere oude adressen zijn die moeten doorverwijzen.
-- [ ] De deelafbeelding vervangen door een echte foto (1200 × 630 pixels).
+- [x] De deelafbeelding is een echte foto (oesters op ijs, 1200 × 630 pixels).
 - [ ] Na livegang: de sitemap aanmelden in Google Search Console en het Google
       Bedrijfsprofiel nalopen (adres, openingstijden, link naar de menukaart).
