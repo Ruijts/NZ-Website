@@ -1,8 +1,9 @@
-# Draait bij elke wijziging: bouwt de site, controleert de code en meet met
-# Lighthouse of elke pagina snel genoeg is en goed vindbaar blijft.
+# Draait bij elke wijziging: bouwt de site, controleert de code, loopt elke
+# pagina na op 24 schermbreedtes en meet met Lighthouse of elke pagina snel
+# genoeg is en goed vindbaar blijft.
 # De ondergrenzen staan in lighthouserc.json. Haalt een pagina ze niet, dan
 # wordt de controle rood en zie je in het rapport waar het aan ligt.
-name: Controle (bouw, snelheid, SEO)
+name: Controle (bouw, schermbreedtes, snelheid, SEO)
 
 on:
   push:
@@ -31,6 +32,9 @@ jobs:
 
       - name: Site bouwen
         run: npm run build
+
+      - name: Alle schermbreedtes nalopen
+        run: node scripts/responsive.mjs
 
       - name: Snelheid en SEO meten (Lighthouse)
         run: npx lhci autorun
