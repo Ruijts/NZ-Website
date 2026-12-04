@@ -12,4 +12,12 @@ export default defineConfig({
   build: { format: 'directory', inlineStylesheets: 'always' },
   compressHTML: true,
   integrations: [sitemap()],
+  vite: {
+    build: {
+      // Bewust esbuild in plaats van de standaard (lightningcss): die voegt
+      // `animation-timeline` samen met `animation`, waardoor browsers de regel
+      // negeren en de scroll-animaties in de gebouwde site stilvallen.
+      cssMinify: 'esbuild',
+    },
+  },
 });

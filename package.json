@@ -8,7 +8,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "snelheid": "astro build && lhci autorun"
+    "responsive": "astro build && node scripts/responsive.mjs",
+    "snelheid": "astro build && lhci autorun",
+    "controle": "astro check && astro build && node scripts/responsive.mjs && lhci autorun"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
@@ -19,6 +21,9 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@lhci/cli": "^0.16.1",
+    "chrome-launcher": "^1.2.3",
+    "esbuild": "^0.28.2",
+    "puppeteer-core": "^26.0.0",
     "typescript": "^6.0.3"
   },
   "description": "Website van NZ Seafoodbar (Astro)",

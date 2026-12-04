@@ -14,7 +14,9 @@ npm run dev        # voorbeeld op http://localhost:4321, ververst bij elke wijzi
 npm run build      # bouwt de site in de map dist/
 npm run preview    # bekijk de gebouwde site
 npm run check      # controleert de code op fouten
+npm run responsive # bouwt de site en loopt elke pagina na op 24 schermbreedtes
 npm run snelheid   # bouwt de site en meet snelheid en SEO met Lighthouse
+npm run controle   # alles achter elkaar, zoals GitHub het ook doet
 ```
 
 ## Wat staat waar
@@ -27,6 +29,7 @@ npm run snelheid   # bouwt de site en meet snelheid en SEO met Lighthouse
 | `src/components/` | Onderdelen die op meer pagina's terugkomen (menubalk, voettekst, foto, openingstijden) |
 | `src/styles/global.css` | Alle opmaak, kleuren en animaties |
 | `src/scripts/site.ts` | Het weinige JavaScript: open/gesloten, mobiel menu, fotostrook, Tebi |
+| `scripts/responsive.mjs` | De check op schermbreedtes |
 | `src/lib/seo.ts` | Gegevens voor Google (restaurant, menukaart, kruimelpad) |
 | `src/assets/photos/` | De foto's (zie hieronder) |
 | `public/` | Favicon, deelafbeelding en `robots.txt` |
@@ -80,6 +83,18 @@ telefoon met trage verbinding. De ondergrenzen staan in `lighthouserc.json`:
 Dezelfde check draait automatisch op GitHub bij elke wijziging
 (`.github/workflows/controle.yml`). Haalt een pagina een grens niet, dan wordt de
 controle rood; het volledige rapport hangt als bijlage aan de run.
+
+## Check op schermbreedtes
+
+`npm run responsive` opent elke pagina op 24 breedtes, van een kleine telefoon
+(320 px) tot een ultrabreed scherm (3440 px), en meldt het als:
+
+- de pagina zijwaarts kan scrollen of iets buiten het scherm valt;
+- tekst buiten zijn knop steekt of een knop, tijd of prijs over twee regels breekt;
+- onderdelen van de menubalk elkaar raken;
+- de scroll-animaties stilstaan of half onthuld blijven hangen.
+
+Deze check draait ook op GitHub bij elke wijziging. Chrome moet geïnstalleerd zijn.
 
 ## Wat er voor vindbaarheid in zit
 
