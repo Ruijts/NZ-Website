@@ -1,0 +1,203 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Swoosh from '../components/Swoosh.astro';
+import Arrow from '../components/Arrow.astro';
+import OpeningHours from '../components/OpeningHours.astro';
+import logoWit from '../assets/brand/nz-logo-wit.png';
+import { site } from '../data/site';
+
+// Fotostrook "Onze gerechten": bestandsnaam, onderschrift en vorm.
+const dishes = [
+  { name: 'gerecht-1', label: 'Kreeft', alt: 'Kreeft, geserveerd bij NZ Seafoodbar', wide: true },
+  { name: 'gerecht-2', label: 'Een gerecht', alt: 'Visgerecht van NZ Seafoodbar', wide: false },
+  { name: 'gerecht-3', label: 'Tataki', alt: 'Tataki van tonijn bij NZ Seafoodbar', wide: true },
+  { name: 'gerecht-4', label: 'Oesters', alt: 'Oesters op ijs bij NZ Seafoodbar', wide: false },
+  { name: 'gerecht-5', label: 'Plateau fruits de mer', alt: 'Plateau fruits de mer van NZ Seafoodbar', wide: true },
+  { name: 'gerecht-6', label: 'Een dessert', alt: 'Dessert van NZ Seafoodbar', wide: false },
+] as const;
+---
+
+<Base
+  title="NZ Seafoodbar | Visrestaurant in Den Bosch"
+  description={site.description}
+  active="home"
+>
+  <section class="hero">
+    <div class="container hero__wrap">
+      <div class="hero__row">
+        <div class="hero__copy">
+          <h1 class="display d-hero"><span class="lift"><span>Het beste uit zee, in hartje Den Bosch.</span></span></h1>
+          <p class="hero__sub fade">Dagverse vis, schaal- en schelpdieren, aan het Stationsplein.</p>
+          <div class="hero__cta fade fade--late">
+            <a class="btn btn--navy" href="#reserveren"><span class="t-long">Reserveer een tafel</span><span class="t-short">Reserveren</span></a>
+            <a class="hero__link" href="/menu/"><span class="t-long">Bekijk de menukaart</span><span class="t-short">Menukaart</span><Arrow /></a>
+          </div>
+        </div>
+        <Photo
+          name="hero"
+          class="hero__photo reveal-photo"
+          alt="De chef van NZ Seafoodbar snijdt verse zalm"
+          label={'Foto\nDe chef snijdt verse zalm'}
+          sizes="(max-width: 600px) 100vw, (max-width: 900px) 92vw, 42vw"
+          priority
+        />
+        <svg class="hero__sweep sweep" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+          <path class="sweep__a" d="M0,176 C170,84 330,34 520,52 C720,72 860,150 1080,138 C1230,130 1350,92 1440,58 C1345,104 1225,158 1055,170 C845,184 705,106 520,84 C340,62 180,100 0,176 Z" fill="currentColor"></path>
+          <path class="sweep__b" d="M-20,204 C180,124 340,88 520,104 C720,122 860,200 1080,188 C1240,180 1360,144 1460,108" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.7" vector-effect="non-scaling-stroke"></path>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="verhaal">
+    <div class="container story__inner">
+      <div class="story__photos">
+        <div class="story__frame" aria-hidden="true"></div>
+        <div class="story__a plx-a">
+          <Photo name="verhaal-1" class="wipe" alt="Verse vis in de vitrine van NZ Seafoodbar" label={'Foto, staand\nVerse vis of de vitrine'} sizes="(max-width: 900px) 62vw, 30vw" />
+        </div>
+        <div class="story__b plx-b">
+          <Photo name="verhaal-2" class="wipe" tone={2} alt="Detail van een gerecht bij NZ Seafoodbar" label={'Foto, staand\nEen detail'} sizes="(max-width: 900px) 42vw, 20vw" />
+        </div>
+      </div>
+      <div class="copy rv">
+        <p class="eyebrow">Ontdek</p>
+        <h2 class="display d-l">Ons verhaal</h2>
+        <Swoosh />
+        <p class="text">NZ Seafoodbar is dé plek in Den Bosch waar u geniet van de meest verse en smaakvolle zeevruchten. Onze passie voor kwaliteit en verse ingrediënten proeft u in elk gerecht. Van sappige oesters tot perfect gegrilde kreeft: wij brengen de smaken van de zee rechtstreeks naar uw tafel.</p>
+        <a class="more" href="/over/"><span>Lees meer over ons</span><Arrow /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-banner">
+    <Photo name="menukaart" class="menu-banner__photo zoom" tone={3} labelRight alt="Oesters op ijs bij NZ Seafoodbar" label={'Foto, paginabreed\nOesters op ijs'} sizes="100vw" />
+    <div class="container menu-banner__wrap">
+      <div class="menu-banner__card on-navy rv">
+        <p class="eyebrow">Menukaart</p>
+        <h2 class="display d-s">Benieuwd naar onze gerechten?</h2>
+        <Swoosh />
+        <a class="btn btn--gold" href="/menu/"><span>Bekijk de menukaart</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="restaurant">
+    <div class="container visit__inner">
+      <div class="copy rv">
+        <p class="eyebrow">Bezoek ons</p>
+        <h2 class="display d-l">Restaurant</h2>
+        <Swoosh />
+        <p class="text">Ontdek de smaak van de zee bij NZ Seafoodbar in Den Bosch. Geniet van verse, verfijnde gerechten in een sfeervolle ambiance.</p>
+        <div class="visit__facts">
+          <div class="fact">
+            <span class="eyebrow">Adres</span>
+            <address>{site.address.street}<br /><span class="nowrap">{site.address.postalCode} {site.address.city}</span></address>
+          </div>
+          <div class="fact">
+            <span class="eyebrow">Vandaag</span>
+            <span data-today-hours>Di – za vanaf 11:30</span>
+            <span class="fact__status"><span class="dot" data-dot aria-hidden="true"></span><span data-status="long"></span></span>
+          </div>
+        </div>
+        <a class="more" href={site.mapsUrl} target="_blank" rel="noopener"><span>Locatie &amp; route</span><Arrow /></a>
+      </div>
+      <div class="visit__photos">
+        <Photo name="restaurant-1" class="visit__main wipe" labelRight alt="Het interieur van NZ Seafoodbar aan het Stationsplein" label={'Foto, liggend\nHet restaurant'} sizes="(max-width: 900px) 88vw, 44vw" />
+        <div class="visit__small plx-a">
+          <Photo name="restaurant-2" tone={2} alt="De bar van NZ Seafoodbar" label={'Foto, staand\nDe bar of een tafel'} sizes="(max-width: 900px) 30vw, 16vw" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="takeaway on-navy" id="afhalen">
+    <div class="takeaway__copy">
+      <p class="eyebrow rv">Afhalen</p>
+      <h2 class="display d-m rv">Onze gerechten kunt u ook afhalen in het restaurant.</h2>
+      <Swoosh class="rv" />
+      <a class="btn btn--gold rv" href={site.orderUrl} target="_blank" rel="noopener"><span>Online bestellen</span></a>
+    </div>
+    <Photo name="afhalen" class="takeaway__photo zoom" tone="navy" labelRight alt="Visplateau om af te halen bij NZ Seafoodbar" label={'Foto\nEen visplateau of afhaalgerecht'} sizes="(max-width: 900px) 100vw, 55vw" />
+  </section>
+
+  <section class="dishes" id="gerechten">
+    <div class="container dishes__head">
+      <div class="dishes__title rv">
+        <p class="eyebrow">Onze</p>
+        <h2 class="display d-l">Gerechten</h2>
+        <Swoosh />
+      </div>
+      <div class="dishes__arrows rv">
+        <button class="round" type="button" aria-label="Vorige foto's" data-strip-move="-1">
+          <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M17 6H1M6 1L1 6l5 5"></path></svg>
+        </button>
+        <button class="round" type="button" aria-label="Volgende foto's" data-strip-move="1">
+          <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"></path></svg>
+        </button>
+      </div>
+    </div>
+    <div class="strip" role="region" aria-label="Foto's van onze gerechten" tabindex="0" data-strip>
+      {
+        dishes.map((dish, index) => (
+          <Photo
+            name={dish.name}
+            class={dish.wide ? 'strip__wide' : 'strip__tall'}
+            tone={((index % 3) + 1) as 1 | 2 | 3}
+            alt={dish.alt}
+            label={`Foto, ${dish.wide ? 'liggend' : 'staand'}\n${dish.label}`}
+            sizes={dish.wide ? '(max-width: 900px) 110vw, 50vw' : '(max-width: 900px) 60vw, 27vw'}
+          />
+        ))
+      }
+    </div>
+    <div class="container dishes__foot">
+      <a class="more" href="/galerij/"><span>Bekijk de galerij</span><Arrow /></a>
+    </div>
+  </section>
+
+  <section class="gift" id="cadeaubon">
+    <div class="container gift__inner">
+      <div class="gift__visual rv">
+        <div class="gift__card" role="img" aria-label="Cadeaubon van NZ Seafoodbar">
+          <Image src={logoWit} alt="" width={143} height={106} densities={[1, 2]} loading="lazy" />
+          <span>Cadeaubon</span>
+        </div>
+      </div>
+      <div class="copy rv">
+        <p class="eyebrow">Cadeaubon</p>
+        <h2 class="display d-m">Geef een avond NZ cadeau.</h2>
+        <Swoosh />
+        <p class="text">Onze cadeaubonnen koopt u in het restaurant.</p>
+        <a class="more" href="/over/#bezoek"><span>Adres &amp; openingstijden</span><Arrow /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="reserve on-navy" id="reserveren">
+    <svg class="reserve__line" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path class="draw" pathLength="1" d="M-10,96 C170,44 330,14 520,24 C720,36 860,90 1080,82 C1230,76 1350,54 1450,30" fill="none" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke"></path>
+    </svg>
+    <div class="container reserve__inner">
+      <div class="reserve__copy">
+        <div class="reserve__head rv">
+          <p class="eyebrow">Reserveren</p>
+          <h2 class="display d-l">Wanneer mogen wij u ontvangen?</h2>
+        </div>
+        <p class="reserve__phone rv">
+          <span>Groter gezelschap of iets te vieren?</span>
+          <a class="lnk" href={site.phone.href}>{site.phone.display}</a>
+        </p>
+      </div>
+      <div class="reserve__card rv">
+        <div>
+          <p class="eyebrow">Openingstijden</p>
+          <OpeningHours />
+        </div>
+        <a class="btn btn--navy btn--block" href={site.reservations.hash} data-reserve><span>Reserveer online</span></a>
+      </div>
+    </div>
+  </section>
+</Base>

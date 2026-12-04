@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTitle from '../components/PageTitle.astro';
+import Photo from '../components/Photo.astro';
+import { site, vacancies } from '../data/site';
+import { breadcrumbSchema } from '../lib/seo';
+---
+
+<Base
+  title="Vacatures: werken bij NZ Seafoodbar in Den Bosch"
+  description="Werken bij NZ Seafoodbar in Den Bosch? Bekijk onze vacatures voor bediening, bar en keuken, fulltime of parttime."
+  active="vacatures"
+  schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Vacatures', path: '/vacatures/' }])]}
+>
+  <PageTitle eyebrow="Onze" title="Vacatures" intro="Kom je ons team versterken? Bekijk onze openstaande vacatures." />
+
+  <div class="container jobs__inner">
+    <div class="jobs__list rv">
+      {
+        vacancies.map((job) => (
+          <article class="job">
+            <h2 class="display">{job.title}</h2>
+            <p>{job.meta}</p>
+          </article>
+        ))
+      }
+      <div class="jobs__contact">
+        <span>Interesse of vragen over een vacature?</span>
+        <div>
+          <a class="lnk" href={site.phone.href}>{site.phone.display}</a>
+          <a class="lnk" href={`mailto:${site.email}`}>{site.email}</a>
+        </div>
+      </div>
+    </div>
+    <Photo name="vacatures" class="jobs__photo wipe" alt="Het team van NZ Seafoodbar aan het werk" label={'Foto, staand\nHet team aan het werk'} sizes="(max-width: 900px) 92vw, 34vw" priority />
+  </div>
+</Base>

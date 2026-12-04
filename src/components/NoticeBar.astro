@@ -1,0 +1,25 @@
+---
+// Tijdelijke melding boven de menubalk (zie `notice` in data/site.ts).
+import Arrow from './Arrow.astro';
+import { notice } from '../data/site';
+---
+
+{
+  notice && (
+    <aside class="notice" aria-label="Melding" data-notice>
+      <div class="container notice__inner">
+        <p class="notice__text">
+          <strong class="notice__label">{notice.label}</strong>
+          <span>{notice.text}</span>
+          <a class="notice__link" href={notice.href} target="_blank" rel="noopener">
+            {notice.linkLabel}
+            <Arrow />
+          </a>
+        </p>
+        <button class="notice__close" type="button" aria-label="Melding sluiten" data-notice-close>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"></path></svg>
+        </button>
+      </div>
+    </aside>
+  )
+}

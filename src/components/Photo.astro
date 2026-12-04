@@ -1,0 +1,54 @@
+---
+// Eén foto op de site. Zet een bestand met de naam `<name>.jpg` (of .png, .webp,
+// .avif) in src/assets/photos en het verschijnt hier, automatisch verkleind en
+// omgezet naar moderne formaten. Zolang het bestand ontbreekt, staat er een
+// gemarkeerd vlak met `label`, zodat duidelijk is welke foto nog moet komen.
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  name: string;
+  alt: string;
+  label: string;
+  /** Hoe breed de foto op het scherm komt, voor de juiste bestandsgrootte. */
+  sizes: string;
+  /** De eerste, grote foto op een pagina: direct laden in plaats van uitgesteld. */
+  priority?: boolean;
+  tone?: 1 | 2 | 3 | 'navy';
+  labelRight?: boolean;
+  class?: string;
+}
+
+const { name, alt, label, sizes, priority = false, tone = 1, labelRight = false, class: className } = Astro.props;
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.{jpg,jpeg,png,webp,avif}', {
+  eager: true,
+});
+const match = Object.entries(files).find(([path]) => path.split('/').pop()?.replace(/\.\w+$/, '') === name);
+const image = match?.[1].default;
+---
+
+{
+  image ? (
+    <div class:list={['photo', className]}>
+      <Picture
+        src={image}
+        alt={alt}
+        formats={['avif', 'webp']}
+        widths={[480, 768, 1080, 1440, 1920].filter((w) => w <= image.width)}
+        sizes={sizes}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : 'auto'}
+        decoding="async"
+      />
+    </div>
+  ) : (
+    <div
+      class:list={['photo', 'photo--empty', `photo--tone-${tone}`, { 'photo--right': labelRight }, className]}
+      role="img"
+      aria-label={`Hier komt een foto: ${alt}`}
+    >
+      <span class="photo__label">{label}</span>
+    </div>
+  )
+}

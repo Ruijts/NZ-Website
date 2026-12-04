@@ -1,0 +1,74 @@
+---
+// Het raamwerk van elke pagina: alles in <head> voor zoekmachines en snelheid,
+// de menubalk, de inhoud van de pagina en de voettekst.
+import '../styles/global.css';
+import fontUrl from '../assets/fonts/montserrat-latin-wght-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import NoticeBar from '../components/NoticeBar.astro';
+import { site, notice, type PageKey } from '../data/site';
+import { restaurantSchema, absoluteUrl } from '../lib/seo';
+
+interface Props {
+  /** Titel in het browsertabblad en in Google (ongeveer 50 tot 60 tekens). */
+  title: string;
+  /** Beschrijving onder de titel in Google (ongeveer 140 tot 160 tekens). */
+  description: string;
+  active: PageKey;
+  /** Extra gestructureerde gegevens voor deze pagina. */
+  schema?: object[];
+  noindex?: boolean;
+}
+
+const { title, description, active, schema = [], noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const ogImage = absoluteUrl('/og-nz-seafoodbar.jpg');
+const jsonLd = [restaurantSchema(), ...schema];
+
+// Draait vóór de pagina getekend wordt: zet `js` aan (voor de uitklapbare kaart)
+// en verbergt de melding als die al is weggeklikt of verlopen.
+const early = `document.documentElement.classList.add('js');try{var u=${JSON.stringify(notice?.until ?? '')};if(sessionStorage.getItem('nz-melding')==='dicht'||(u&&new Date()>new Date(u+'T23:59:59')))document.documentElement.classList.add('melding-dicht')}catch(e){}`;
+---
+
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    <meta name="theme-color" content="#0f1f38" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+
+    <script is:inline set:html={early} />
+    {jsonLd.map((item) => <script is:inline type="application/ld+json" set:html={JSON.stringify(item)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#inhoud">Naar de inhoud</a>
+    <NoticeBar />
+    <Header active={active} />
+    <main id="inhoud">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>

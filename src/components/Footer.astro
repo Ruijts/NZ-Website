@@ -1,0 +1,52 @@
+---
+// Voettekst met navigatie, contact en adres.
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/nz-logo-wit.png';
+import { site, nav } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <Image src={logo} alt="NZ Seafoodbar" width={132} height={98} densities={[1, 2]} loading="lazy" />
+        <div class="footer__social">
+          <a class="lnk" href={site.social.instagram} target="_blank" rel="noopener">Instagram</a>
+          <a class="lnk" href={site.social.tripadvisor} target="_blank" rel="noopener">Tripadvisor</a>
+        </div>
+      </div>
+      <div class="footer__cols">
+        <nav class="footer__col" aria-label="Voettekst">
+          <span class="footer__head">Navigatie</span>
+          <a class="lnk" href="/">Home</a>
+          {nav.map((item) => <a class="lnk" href={item.href}>{item.label}</a>)}
+        </nav>
+        <div class="footer__col">
+          <span class="footer__head">Contact</span>
+          <a class="lnk" href={site.phone.href}>{site.phone.display}</a>
+          <a class="lnk" href={`mailto:${site.email}`}>{site.email}</a>
+        </div>
+        <div class="footer__col">
+          <span class="footer__head footer__head--space">Locatie</span>
+          <address>
+            {site.address.street}<br /><span class="nowrap">{site.address.postalCode} {site.address.city}</span>
+          </address>
+          <a class="lnk" href={site.mapsUrl} target="_blank" rel="noopener">Route plannen</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© {year} {site.name}</span>
+      {
+        (site.legal.terms || site.legal.privacy) && (
+          <div class="footer__legal">
+            {site.legal.terms && <a class="lnk" href={site.legal.terms}>Algemene voorwaarden</a>}
+            {site.legal.privacy && <a class="lnk" href={site.legal.privacy}>Privacybeleid</a>}
+          </div>
+        )
+      }
+    </div>
+  </div>
+</footer>

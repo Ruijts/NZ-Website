@@ -1,0 +1,10 @@
+---
+// Het gouden golfje uit het logo, als ornament onder koppen.
+interface Props {
+  small?: boolean;
+  class?: string;
+}
+const { small = false, class: className } = Astro.props;
+---
+
+<svg class:list={['swoosh', className]} width={small ? 46 : 72} height={small ? 9 : 14} viewBox="0 0 46 9" aria-hidden="true"><path d="M0,7.5 C6,3 12,0.8 19,1.6 C26,2.4 31,6.4 38,5.8 C42,5.4 44.5,3.6 46,2 C43.5,5 40,7.6 36,8 C29,8.6 25,4.6 19,3.8 C13,3.1 7,4.6 0,7.5 Z" fill="currentColor"></path></svg>

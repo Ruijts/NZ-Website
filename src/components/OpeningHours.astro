@@ -1,0 +1,24 @@
+---
+// Openingstijden per dag. Het script in scripts/site.ts markeert de dag van vandaag.
+import { hours, dayNames, weekOrder } from '../data/site';
+import { formatHours } from '../lib/hours';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<dl class:list={['hours', className]}>
+  {
+    weekOrder.map((day) => (
+      <div class="hours__row" data-day={day}>
+        <dt>
+          {dayNames[day]}
+          <span class="hours__today" hidden>Vandaag</span>
+        </dt>
+        <dd>{formatHours(hours[day] ?? null)}</dd>
+      </div>
+    ))
+  }
+</dl>

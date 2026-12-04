@@ -1,0 +1,28 @@
+{
+  "name": "nz-seafoodbar-site",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "snelheid": "astro build && lhci autorun"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/montserrat": "^5.3.0",
+    "astro": "^7.4.14",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@lhci/cli": "^0.16.1",
+    "typescript": "^6.0.3"
+  },
+  "description": "Website van NZ Seafoodbar (Astro)",
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

@@ -1,0 +1,17 @@
+---
+// Smalle band onder aan de vervolgpagina's met de reserveerknop.
+import { site } from '../data/site';
+---
+
+<section class="band on-navy">
+  <div class="container band__inner">
+    <div class="band__copy rv">
+      <p class="eyebrow">Reserveren</p>
+      <h2 class="display d-m">Wanneer mogen wij u ontvangen?</h2>
+    </div>
+    <div class="band__actions rv">
+      <a class="btn btn--gold" href={site.reservations.hash} data-reserve><span>Reserveer online</span></a>
+      <a class="lnk band__phone" href={site.phone.href}>{site.phone.display}</a>
+    </div>
+  </div>
+</section>

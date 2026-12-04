@@ -1,0 +1,20 @@
+---
+// Titelblok boven aan de vervolgpagina's.
+import Swoosh from './Swoosh.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  intro?: string;
+}
+const { eyebrow, title, intro } = Astro.props;
+---
+
+<section class="page-title">
+  <div class="container page-title__inner">
+    <p class="eyebrow fade">{eyebrow}</p>
+    <h1 class="display d-xl"><span class="lift"><span>{title}</span></span></h1>
+    <Swoosh class="fade" />
+    {intro && <p class="text page-title__intro fade">{intro}</p>}
+  </div>
+</section>

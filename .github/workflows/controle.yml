@@ -1,0 +1,44 @@
+# Draait bij elke wijziging: bouwt de site, controleert de code en meet met
+# Lighthouse of elke pagina snel genoeg is en goed vindbaar blijft.
+# De ondergrenzen staan in lighthouserc.json. Haalt een pagina ze niet, dan
+# wordt de controle rood en zie je in het rapport waar het aan ligt.
+name: Controle (bouw, snelheid, SEO)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Pakketten installeren
+        run: npm ci
+
+      - name: Code controleren
+        run: npm run check
+
+      - name: Site bouwen
+        run: npm run build
+
+      - name: Snelheid en SEO meten (Lighthouse)
+        run: npx lhci autorun
+
+      - name: Rapport bewaren
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-rapport
+          path: lighthouse-rapport
+          if-no-files-found: ignore

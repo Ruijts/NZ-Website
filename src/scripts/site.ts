@@ -1,0 +1,105 @@
+// Het weinige JavaScript dat elke pagina nodig heeft:
+// open/gesloten tonen, het mobiele menu, de melding sluiten, de fotostrook
+// schuiven en de reserveerwidget van Tebi pas laden als iemand de pagina gebruikt.
+
+import { hours, site } from '../data/site';
+import { formatHours, getStatus, nowInNL } from '../lib/hours';
+
+// ---- open of gesloten -------------------------------------------------------
+function showStatus(): void {
+  const now = nowInNL();
+  const status = getStatus(hours, now);
+
+  document.querySelectorAll<HTMLElement>('[data-status]').forEach((el) => {
+    el.textContent = el.dataset.status === 'long' ? status.long : status.short;
+  });
+  document.querySelectorAll<HTMLElement>('[data-dot]').forEach((el) => {
+    el.classList.toggle('is-open', status.open);
+  });
+  document.querySelectorAll<HTMLElement>('[data-today-hours]').forEach((el) => {
+    el.textContent = formatHours(hours[now.day] ?? null);
+  });
+  document.querySelectorAll<HTMLElement>('[data-day]').forEach((row) => {
+    const today = Number(row.dataset.day) === now.day;
+    row.classList.toggle('is-today', today);
+    const tag = row.querySelector<HTMLElement>('.hours__today');
+    if (tag) tag.hidden = !today;
+  });
+}
+
+showStatus();
+setInterval(showStatus, 60_000);
+
+// ---- mobiel menu ------------------------------------------------------------
+const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+const panel = document.querySelector<HTMLElement>('[data-nav-panel]');
+toggle?.addEventListener('click', () => {
+  if (!panel) return;
+  const open = panel.hidden;
+  panel.hidden = !open;
+  toggle.setAttribute('aria-expanded', String(open));
+});
+
+// ---- melding sluiten --------------------------------------------------------
+document.querySelector('[data-notice-close]')?.addEventListener('click', () => {
+  document.documentElement.classList.add('melding-dicht');
+  try {
+    sessionStorage.setItem('nz-melding', 'dicht');
+  } catch {
+    // Opslag kan geblokkeerd zijn; dan komt de melding bij de volgende pagina terug.
+  }
+});
+
+// ---- fotostrook op de homepage ---------------------------------------------
+const strip = document.querySelector<HTMLElement>('[data-strip]');
+document.querySelectorAll<HTMLButtonElement>('[data-strip-move]').forEach((button) => {
+  button.addEventListener('click', () => {
+    strip?.scrollBy({ left: Number(button.dataset.stripMove) * Math.round(strip.clientWidth * 0.7), behavior: 'smooth' });
+  });
+});
+
+// ---- reserveren via Tebi ----------------------------------------------------
+// Het script van Tebi wordt pas geladen bij de eerste aanraking, muisbeweging,
+// toets of scroll. Zo vertraagt het de pagina niet, en is het er ruim voordat
+// iemand op "Reserveren" kan klikken.
+let widget: Promise<void> | undefined;
+
+function loadWidget(): Promise<void> {
+  widget ??= new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.id = 'tebi';
+    script.src = site.reservations.widgetSrc;
+    script.dataset.widgetToken = site.reservations.widgetToken;
+    script.dataset.noMinify = '1';
+    script.addEventListener('load', () => resolve());
+    script.addEventListener('error', () => reject(new Error('Tebi-widget niet geladen')));
+    document.head.append(script);
+  });
+  return widget;
+}
+
+const wake = ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'scroll'] as const;
+function onFirstUse(): void {
+  wake.forEach((type) => removeEventListener(type, onFirstUse));
+  loadWidget().catch(() => undefined);
+}
+wake.forEach((type) => addEventListener(type, onFirstUse, { once: true, passive: true }));
+
+// Klikt iemand op een reserveerknop terwijl de widget nog laadt, dan wordt de
+// klik herhaald zodra hij er is. Kan de widget niet laden (bijvoorbeeld door
+// een advertentieblokker), dan opent de losse reserveerpagina van Tebi.
+let widgetReady = false;
+document.querySelectorAll<HTMLAnchorElement>('[data-reserve]').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    if (widgetReady) return;
+    event.preventDefault();
+    loadWidget()
+      .then(() => {
+        widgetReady = true;
+        setTimeout(() => link.click(), 120);
+      })
+      .catch(() => {
+        location.href = site.reservations.fallbackUrl;
+      });
+  });
+});

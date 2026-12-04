@@ -1,0 +1,44 @@
+---
+// Menubalk boven aan elke pagina. De tekst "Nu open · tot …" wordt in de
+// browser ingevuld door scripts/site.ts.
+import { Image } from 'astro:assets';
+import mark from '../assets/brand/nz-mark.png';
+import { site, nav, type PageKey } from '../data/site';
+
+interface Props {
+  active: PageKey;
+}
+const { active } = Astro.props;
+---
+
+<header class="header">
+  <div class="container header__bar">
+    <a class="header__logo" href="/" aria-label="NZ Seafoodbar, naar de homepage">
+      <Image src={mark} alt="NZ Seafoodbar" width={77} height={44} densities={[1, 2, 3]} loading="eager" />
+    </a>
+    <nav class="header__nav" aria-label="Hoofdmenu">
+      {
+        nav.map((item) => (
+          <a
+            class:list={['lnk', { 'is-current': item.key === active }]}
+            href={item.href}
+            aria-current={item.key === active ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="header__side">
+      <p class="status"><span class="dot" data-dot aria-hidden="true"></span><span data-status="short"></span></p>
+      <a class="btn btn--outline btn--small" href={site.reservations.hash} data-reserve><span>Reserveren</span></a>
+      <button class="header__toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobiel-menu" data-nav-toggle>
+        <svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 1h20M0 11h20"></path></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="header__mobile" id="mobiel-menu" aria-label="Hoofdmenu mobiel" hidden data-nav-panel>
+    <a href="/" aria-current={active === 'home' ? 'page' : undefined}>Home</a>
+    {nav.map((item) => <a href={item.href} aria-current={item.key === active ? 'page' : undefined}>{item.label}</a>)}
+  </nav>
+</header>

@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTitle from '../components/PageTitle.astro';
+import Photo from '../components/Photo.astro';
+import ReserveBand from '../components/ReserveBand.astro';
+import { breadcrumbSchema } from '../lib/seo';
+
+// Elf foto's, in de volgorde van het raster. `wide` = liggend, anders staand.
+// Geef elke foto een eigen beschrijving in `alt`: dat helpt in Google Afbeeldingen.
+const photos = [
+  { wide: true, alt: 'Gerecht van NZ Seafoodbar' },
+  { wide: false, alt: 'Gerecht van NZ Seafoodbar' },
+  { wide: true, alt: 'Gerecht van NZ Seafoodbar' },
+  { wide: true, alt: 'Gerecht van NZ Seafoodbar' },
+  { wide: true, alt: 'Gerecht van NZ Seafoodbar' },
+  { wide: true, alt: 'Gerecht van NZ Seafoodbar' },
+  { wide: false, alt: 'Gerecht van NZ Seafoodbar' },
+  { wide: true, alt: 'Gerecht van NZ Seafoodbar' },
+  { wide: true, alt: 'Gerecht van NZ Seafoodbar' },
+  { wide: false, alt: 'Gerecht van NZ Seafoodbar' },
+  { wide: true, alt: 'Gerecht van NZ Seafoodbar' },
+];
+---
+
+<Base
+  title="Galerij: onze gerechten in beeld | NZ Seafoodbar"
+  description="Bekijk foto's van de gerechten van NZ Seafoodbar in Den Bosch: oesters, kreeft, fruits de mer en verse vis van de dag."
+  active="galerij"
+  schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Galerij', path: '/galerij/' }])]}
+>
+  <PageTitle eyebrow="Onze" title="Galerij" intro="Benieuwd hoe onze gerechten eruitzien?" />
+
+  <div class="container">
+    <div class="grid-photos">
+      {
+        photos.map((photo, index) => (
+          <Photo
+            name={`galerij-${index + 1}`}
+            class={`rv ${photo.wide ? 'is-wide' : 'is-tall'}`}
+            tone={((index % 3) + 1) as 1 | 2 | 3}
+            alt={photo.alt}
+            label={`Foto ${index + 1}\n${photo.wide ? 'Liggend' : 'Staand'}`}
+            sizes="(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 30vw"
+            priority={index === 0}
+          />
+        ))
+      }
+    </div>
+  </div>
+
+  <ReserveBand />
+</Base>

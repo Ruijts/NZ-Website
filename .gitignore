@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.astro/
+.lighthouseci/
+lighthouse-rapport/
+.DS_Store

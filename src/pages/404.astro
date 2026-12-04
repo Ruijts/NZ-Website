@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Swoosh from '../components/Swoosh.astro';
+---
+
+<Base title="Pagina niet gevonden | NZ Seafoodbar" description="Deze pagina bestaat niet (meer)." active="home" noindex>
+  <section class="page-title">
+    <div class="container page-title__inner" style="padding-bottom: clamp(96px, 12vw, 180px)">
+      <p class="eyebrow">Fout 404</p>
+      <h1 class="display d-xl">Deze pagina is er niet.</h1>
+      <Swoosh />
+      <p class="text page-title__intro">De pagina die u zoekt bestaat niet of is verplaatst.</p>
+      <a class="btn btn--navy" href="/" style="margin-top: 12px"><span>Naar de homepage</span></a>
+    </div>
+  </section>
+</Base>

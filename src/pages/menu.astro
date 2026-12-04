@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import Swoosh from '../components/Swoosh.astro';
+import ReserveBand from '../components/ReserveBand.astro';
+import { menu } from '../data/menu';
+import { menuSchema, breadcrumbSchema } from '../lib/seo';
+
+const euro = (amount: string) => (/^\d/.test(amount) ? `€ ${amount}` : amount);
+---
+
+<Base
+  title="Menukaart | NZ Seafoodbar Den Bosch"
+  description="De menukaart van NZ Seafoodbar in Den Bosch: oesters, kreeft, fruits de mer, verse vis van de dag, pasta's, salades en fish & chips. Voor lunch en diner."
+  active="menu"
+  schema={[menuSchema(menu), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Menukaart', path: '/menu/' }])]}
+>
+  <section class="page-title page-title--center">
+    <div class="container page-title__inner">
+      <p class="eyebrow fade">Lunch &amp; diner</p>
+      <h1 class="display d-xl"><span class="lift"><span>Menukaart</span></span></h1>
+      <Swoosh class="fade" />
+    </div>
+  </section>
+
+  <div class="container container--wide">
+    <div class="acc" data-accordion>
+      {
+        menu.map((panel, index) => (
+          <section class:list={['acc__panel', { 'is-open': index === 0 }]} data-panel>
+            <h2 class="acc__h">
+              <button class="acc__tab" type="button" aria-expanded={index === 0 ? 'true' : 'false'} aria-controls={`kaart-${panel.id}`}>
+                <span class="acc__mark" aria-hidden="true"></span>
+                <span class="acc__name">{panel.label}</span>
+              </button>
+            </h2>
+            <div class="acc__body" id={`kaart-${panel.id}`}>
+              <div class="acc__cols">
+                {panel.groups.map((group) => (
+                  <>
+                    <div class="mgroup">
+                      <h3>{group.title}</h3>
+                      <Swoosh small />
+                      {group.note && <p>{group.note}</p>}
+                    </div>
+                    {group.items.map((item) => (
+                      <div class="mrow">
+                        <div class="mrow__main">
+                          <div class="mrow__head">
+                            <span class="mrow__name">{item.name}</span>
+                            {item.chefsChoice && <span class="mrow__chef">Chef's choice</span>}
+                          </div>
+                          {item.description && <span class="mrow__desc">{item.description}</span>}
+                        </div>
+                        <div class="mrow__prices">
+                          {item.prices.map((price) => (
+                            <span>
+                              {price.before && <small>{price.before} </small>}
+                              <span class="mrow__amount">{euro(price.amount)}</span>
+                              {price.after && <small> {price.after}</small>}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </>
+                ))}
+              </div>
+            </div>
+          </section>
+        ))
+      }
+    </div>
+    <p class="menu-note">Heeft u een allergie? Meld het ons. Alle prijzen in euro, onder voorbehoud van vangst en marktontwikkeling.</p>
+  </div>
+
+  <ReserveBand />
+</Base>
+
+<script>
+  // Eén rubriek tegelijk open. Zonder JavaScript staan alle rubrieken open onder elkaar.
+  const panels = [...document.querySelectorAll<HTMLElement>('[data-accordion] [data-panel]')];
+
+  panels.forEach((panel) => {
+    panel.querySelector('button')?.addEventListener('click', () => {
+      panels.forEach((other) => {
+        const open = other === panel;
+        other.classList.toggle('is-open', open);
+        other.querySelector('button')?.setAttribute('aria-expanded', String(open));
+      });
+    });
+  });
+</script>

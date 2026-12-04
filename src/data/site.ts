@@ -1,0 +1,86 @@
+// Vaste gegevens van het restaurant. Wijzig ze hier; alle pagina's,
+// de voettekst en de gegevens voor Google volgen vanzelf.
+
+export const site = {
+  name: 'NZ Seafoodbar',
+  url: 'https://nz-seafoodbar.nl',
+  description:
+    'NZ Seafoodbar is het visrestaurant aan het Stationsplein in Den Bosch. Dagverse vis, oesters, kreeft en fruits de mer, voor lunch en diner. Reserveer online.',
+  phone: { display: '073 690 7616', href: 'tel:+31736907616', international: '+31736907616' },
+  email: 'info@nz-seafoodbar.nl',
+  address: {
+    street: 'Stationsplein 81–83',
+    streetPlain: 'Stationsplein 81-83',
+    postalCode: '5211 BM',
+    city: "'s-Hertogenbosch",
+    region: 'Noord-Brabant',
+    country: 'NL',
+  },
+  mapsUrl: 'https://maps.app.goo.gl/DztZ3PBg97YvVbei7',
+  social: {
+    instagram: 'https://www.instagram.com/nz.seafood.bar/',
+    tripadvisor:
+      'https://www.tripadvisor.nl/UserReviewEdit-g188581-d26627096-Nz_Seafoodbar-Den_Bosch_North_Brabant_Province.html',
+  },
+  // Reserveren loopt via de widget van Tebi. Links naar `hash` openen de widget.
+  reservations: {
+    hash: '#tebi-reservations',
+    widgetSrc: 'https://live.tebi.co/ecom/widget-manager.js',
+    widgetToken: '716564_5336bc891ddaff5a612391d6c68cdc296ff4dc958e6a0f2e4055e5343c7ac655',
+    // De losse reserveerpagina van Tebi, voor als de widget niet kan laden.
+    fallbackUrl:
+      'https://live.tebi.co/ecom/reservations/716564_174581684dab16565ed93ceb407d764192ce3f31a80b546dbb2f0dec2ecce304',
+  },
+  // Afhalen: de bestelpagina waar de huidige site naar verwijst.
+  orderUrl: 'https://ccdl.zenchef.com/articles?rid=368144',
+  // Nog niet ingevuld: zodra hier een adres staat, verschijnt de link in de voettekst.
+  legal: { terms: '', privacy: '' },
+} as const;
+
+// Tijdelijke melding boven aan elke pagina. Zet op `null` om hem weg te halen;
+// na `until` (jjjj-mm-dd) verdwijnt hij vanzelf bij de bezoeker.
+export const notice: {
+  label: string;
+  text: string;
+  linkLabel: string;
+  href: string;
+  until: string;
+} | null = {
+  label: 'Kerst bij NZ',
+  text: 'Open op 1e en 2e kerstdag. Of vier het thuis met ons kerstafhaalmenu, te bestellen t/m 22 december.',
+  linkLabel: 'Bestel nu',
+  href: 'https://live.tebi.co/api/u/VTWORcd7eLs=',
+  until: '2026-12-27',
+};
+
+// Openingstijden per weekdag, zondag = 0. `null` betekent gesloten.
+export type DayHours = readonly [open: string, close: string] | null;
+
+export const hours: readonly DayHours[] = [
+  null, // zondag
+  null, // maandag
+  ['11:30', '21:00'], // dinsdag
+  ['11:30', '21:00'], // woensdag
+  ['11:30', '21:30'], // donderdag
+  ['11:30', '21:30'], // vrijdag
+  ['11:30', '21:30'], // zaterdag
+];
+
+export const dayNames = ['Zondag', 'Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterdag'] as const;
+
+// Volgorde waarin de dagen getoond worden: maandag tot en met zondag.
+export const weekOrder = [1, 2, 3, 4, 5, 6, 0] as const;
+
+export type PageKey = 'home' | 'menu' | 'over' | 'galerij' | 'vacatures';
+
+export const nav: readonly { key: PageKey; label: string; href: string }[] = [
+  { key: 'menu', label: 'Menukaart', href: '/menu/' },
+  { key: 'over', label: 'Over ons', href: '/over/' },
+  { key: 'galerij', label: 'Galerij', href: '/galerij/' },
+  { key: 'vacatures', label: 'Vacatures', href: '/vacatures/' },
+];
+
+export const vacancies: readonly { title: string; meta: string }[] = [
+  { title: 'Bediening / barmedewerker', meta: "Fulltime of parttime · ook in het weekend · 's-Hertogenbosch" },
+  { title: 'Allround kok', meta: "Fulltime of parttime · 's-Hertogenbosch" },
+];

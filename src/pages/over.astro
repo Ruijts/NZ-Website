@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTitle from '../components/PageTitle.astro';
+import Photo from '../components/Photo.astro';
+import Arrow from '../components/Arrow.astro';
+import OpeningHours from '../components/OpeningHours.astro';
+import ReserveBand from '../components/ReserveBand.astro';
+import { site } from '../data/site';
+import { breadcrumbSchema } from '../lib/seo';
+---
+
+<Base
+  title="Over ons, openingstijden en route | NZ Seafoodbar"
+  description="Het verhaal van NZ Seafoodbar, het visrestaurant naast station Den Bosch. Met openingstijden, adres, route en contactgegevens."
+  active="over"
+  schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Over ons', path: '/over/' }])]}
+>
+  <PageTitle eyebrow="Over ons" title="Ons verhaal" />
+
+  <Photo name="over-breed" class="wide-photo zoom" tone={3} labelRight alt="Het restaurant van NZ Seafoodbar aan het Stationsplein in Den Bosch" label={'Foto, paginabreed\nHet restaurant'} sizes="100vw" priority />
+
+  <section>
+    <div class="container about__intro">
+      <h2 class="display d-s rv">Verse zeevruchten, met zorg gekozen en met aandacht geserveerd.</h2>
+      <div class="about__text rv">
+        <p class="text">Bij NZ Seafoodbar draait alles om verse zeevruchten. Onze koks werken elke dag met de meest verse vis, schaal- en schelpdieren: duurzaam ingekocht, met een herkomst die wij kennen.</p>
+        <p class="text">U bent welkom in een gastvrije, stijlvolle omgeving. Voor een intiem diner, een lunch met vrienden of iets om te vieren.</p>
+      </div>
+    </div>
+    <div class="container about__photos">
+      <Photo name="over-1" class="wipe" alt="De keuken van NZ Seafoodbar" label={'Foto, liggend\nDe keuken of de vitrine'} sizes="(max-width: 900px) 92vw, 52vw" />
+      <Photo name="over-2" class="wipe" tone={2} alt="Het team van NZ Seafoodbar" label={'Foto, staand\nOns team'} sizes="(max-width: 900px) 92vw, 32vw" />
+    </div>
+  </section>
+
+  <section class="find" id="bezoek">
+    <div class="container find__inner">
+      <div class="find__hours rv">
+        <p class="eyebrow">Bezoek ons</p>
+        <h2 class="display d-m">Openingstijden</h2>
+        <OpeningHours class="hours--large" />
+      </div>
+      <div class="find__place rv">
+        <a class="photo photo--empty find__map" href={site.mapsUrl} target="_blank" rel="noopener" aria-label="Open de locatie van NZ Seafoodbar in Google Maps">
+          <span class="photo__label">{'Kaart\nGoogle Maps, Stationsplein 81–83'}</span>
+        </a>
+        <div class="find__facts">
+          <div class="fact">
+            <span class="eyebrow">Adres</span>
+            <address>{site.address.street}<br /><span class="nowrap">{site.address.postalCode} {site.address.city}</span></address>
+            <a class="more" href={site.mapsUrl} target="_blank" rel="noopener"><span>Route plannen</span><Arrow /></a>
+          </div>
+          <div class="fact">
+            <span class="eyebrow">Contact</span>
+            <a class="lnk" href={site.phone.href}>{site.phone.display}</a>
+            <a class="lnk" href={`mailto:${site.email}`}>{site.email}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ReserveBand />
+</Base>
