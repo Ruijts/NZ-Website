@@ -1,6 +1,6 @@
 // Het weinige JavaScript dat elke pagina nodig heeft:
 // open/gesloten tonen, het mobiele menu, de melding sluiten, de fotostrook
-// schuiven en de reserveerwidget van Tebi pas laden als iemand de pagina gebruikt.
+// schuiven, video's afspelen en de reserveerwidget van Tebi pas laden als iemand de pagina gebruikt.
 
 import { hours, site } from '../data/site';
 import { formatHours, getStatus, nowInNL } from '../lib/hours';
@@ -57,6 +57,61 @@ document.querySelectorAll<HTMLButtonElement>('[data-strip-move]').forEach((butto
     strip?.scrollBy({ left: Number(button.dataset.stripMove) * Math.round(strip.clientWidth * 0.7), behavior: 'smooth' });
   });
 });
+
+// ---- video's -----------------------------------------------------------------
+// Video's spelen zonder geluid en worden pas opgehaald als ze bijna in beeld
+// zijn. Wie bewegend beeld heeft uitgezet of data wil besparen, ziet de foto.
+const videos = document.querySelectorAll<HTMLVideoElement>('video[data-video]');
+const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+const lessMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (videos.length > 0 && !saveData && !lessMotion && 'IntersectionObserver' in window) {
+  const stopped = new WeakSet<HTMLVideoElement>(); // door de bezoeker zelf gepauzeerd
+
+  const inView = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const video = entry.target as HTMLVideoElement;
+        if (!entry.isIntersecting) {
+          video.pause();
+          continue;
+        }
+        if (!video.src && video.dataset.video) video.src = video.dataset.video;
+        if (!stopped.has(video)) video.play().catch(() => undefined);
+      }
+    },
+    { rootMargin: '150px 0px' },
+  );
+
+  videos.forEach((video) => {
+    video.muted = true;
+    const button = video.parentElement?.querySelector<HTMLButtonElement>('[data-video-toggle]');
+
+    video.addEventListener(
+      'playing',
+      () => {
+        video.classList.add('is-playing');
+        if (button) button.hidden = false;
+      },
+      { once: true },
+    );
+
+    button?.addEventListener('click', () => {
+      const pause = !video.paused;
+      if (pause) {
+        stopped.add(video);
+        video.pause();
+      } else {
+        stopped.delete(video);
+        video.play().catch(() => undefined);
+      }
+      button.classList.toggle('is-paused', pause);
+      button.setAttribute('aria-label', pause ? 'Video afspelen' : 'Video pauzeren');
+    });
+
+    inView.observe(video);
+  });
+}
 
 // ---- reserveren via Tebi ----------------------------------------------------
 // Het script van Tebi wordt pas geladen bij de eerste aanraking, muisbeweging,

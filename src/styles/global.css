@@ -130,6 +130,15 @@ a:hover > .arrow { transform: translateX(6px); }
 
 .photo { position: relative; overflow: hidden; background: #e0ddd4; }
 .photo picture, .photo img { width: 100%; height: 100%; object-fit: cover; }
+.photo img { object-position: var(--pos, 50% 50%); }
+.photo__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); opacity: 0; transition: opacity 0.6s ease; }
+.photo__video.is-playing { opacity: 1; }
+.photo__pause { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 50%; background: rgba(11, 23, 40, 0.5); color: #fff; cursor: pointer; transition: background-color 0.2s ease; }
+.photo__pause[hidden] { display: none; }
+.photo__pause:hover { background: rgba(11, 23, 40, 0.8); }
+.photo__pause svg { width: 12px; height: 12px; }
+.photo__pause .icon-play, .photo__pause.is-paused .icon-pause { display: none; }
+.photo__pause.is-paused .icon-play { display: block; }
 .photo--empty { display: flex; align-items: flex-start; padding: 24px; }
 .photo--right { justify-content: flex-end; text-align: right; }
 .photo--tone-2 { background: #cfcbc0; }

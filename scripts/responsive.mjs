@@ -65,6 +65,9 @@ function inspectLayout() {
   for (const el of document.querySelectorAll('body *')) {
     // De fotostrook schuift bewust, de golf in de hero is bewust afgekapt, de skiplink staat bewust buiten beeld.
     if (el.closest('.strip, .hero__sweep, svg, .skip')) continue;
+    // Een foto mag binnen zijn kader iets groter zijn (inzoomen bij scrollen): het kader kapt hem af
+    // en wordt zelf wel gecontroleerd.
+    if (el.parentElement?.closest('.photo')) continue;
     const r = el.getBoundingClientRect();
     if (!r.width || !r.height) continue;
     const style = getComputedStyle(el);

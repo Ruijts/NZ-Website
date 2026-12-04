@@ -4,22 +4,10 @@ import PageTitle from '../components/PageTitle.astro';
 import Photo from '../components/Photo.astro';
 import ReserveBand from '../components/ReserveBand.astro';
 import { breadcrumbSchema } from '../lib/seo';
+import { gallery } from '../data/photos';
+import { isWide } from '../lib/media';
 
-// Elf foto's, in de volgorde van het raster. `wide` = liggend, anders staand.
-// Geef elke foto een eigen beschrijving in `alt`: dat helpt in Google Afbeeldingen.
-const photos = [
-  { wide: true, alt: 'Gerecht van NZ Seafoodbar' },
-  { wide: false, alt: 'Gerecht van NZ Seafoodbar' },
-  { wide: true, alt: 'Gerecht van NZ Seafoodbar' },
-  { wide: true, alt: 'Gerecht van NZ Seafoodbar' },
-  { wide: true, alt: 'Gerecht van NZ Seafoodbar' },
-  { wide: true, alt: 'Gerecht van NZ Seafoodbar' },
-  { wide: false, alt: 'Gerecht van NZ Seafoodbar' },
-  { wide: true, alt: 'Gerecht van NZ Seafoodbar' },
-  { wide: true, alt: 'Gerecht van NZ Seafoodbar' },
-  { wide: false, alt: 'Gerecht van NZ Seafoodbar' },
-  { wide: true, alt: 'Gerecht van NZ Seafoodbar' },
-];
+// Welke foto's in de galerij staan en in welke volgorde: src/data/photos.ts.
 ---
 
 <Base
@@ -33,13 +21,12 @@ const photos = [
   <div class="container">
     <div class="grid-photos">
       {
-        photos.map((photo, index) => (
+        gallery.map((photo, index) => (
           <Photo
             name={`galerij-${index + 1}`}
-            class={`rv ${photo.wide ? 'is-wide' : 'is-tall'}`}
-            tone={((index % 3) + 1) as 1 | 2 | 3}
+            class={`rv ${isWide(photo.file) ? 'is-wide' : 'is-tall'}`}
             alt={photo.alt}
-            label={`Foto ${index + 1}\n${photo.wide ? 'Liggend' : 'Staand'}`}
+            label={`Foto ${index + 1}`}
             sizes="(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 30vw"
             priority={index === 0}
           />

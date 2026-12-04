@@ -1,13 +1,19 @@
 ---
-// Eén foto op de site. Zet een bestand met de naam `<name>.jpg` (of .png, .webp,
-// .avif) in src/assets/photos en het verschijnt hier, automatisch verkleind en
-// omgezet naar moderne formaten. Zolang het bestand ontbreekt, staat er een
-// gemarkeerd vlak met `label`, zodat duidelijk is welke foto nog moet komen.
+// Eén fotoplek op de site. Welke foto of video er staat, bepaal je in
+// src/data/photos.ts. Foto's worden automatisch verkleind en omgezet naar AVIF
+// en WebP. Zolang een plek daar niet is ingevuld, staat er een gemarkeerd vlak
+// met `label`, zodat duidelijk is welke foto nog moet komen.
+//
+// Een video speelt zonder geluid en wordt pas opgehaald als de plek in beeld
+// komt (zie src/scripts/site.ts). Tot die tijd is de foto te zien.
 import { Picture } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
+import { photos } from '../data/photos';
+import { findImage, findVideo } from '../lib/media';
 
 interface Props {
+  /** Naam van de plek, zoals in src/data/photos.ts (bijvoorbeeld "hero"). */
   name: string;
+  /** Beschrijving voor het lege vlak; de echte beschrijving staat in photos.ts. */
   alt: string;
   label: string;
   /** Hoe breed de foto op het scherm komt, voor de juiste bestandsgrootte. */
@@ -21,26 +27,43 @@ interface Props {
 
 const { name, alt, label, sizes, priority = false, tone = 1, labelRight = false, class: className } = Astro.props;
 
-const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.{jpg,jpeg,png,webp,avif}', {
-  eager: true,
-});
-const match = Object.entries(files).find(([path]) => path.split('/').pop()?.replace(/\.\w+$/, '') === name);
-const image = match?.[1].default;
+const choice = photos[name];
+const image = findImage(choice?.file ?? name); // zonder koppeling: een bestand met de naam van de plek
+const video = choice?.video ? findVideo(choice.video) : undefined;
+
+if (choice && !image) {
+  throw new Error(`Foto "${choice.file}" (plek "${name}" in src/data/photos.ts) staat niet in src/assets/photos/.`);
+}
+if (choice?.video && !video) {
+  throw new Error(`Video "${choice.video}" (plek "${name}" in src/data/photos.ts) staat niet in src/assets/video/.`);
+}
+
+// Nooit groter aanbieden dan het origineel.
+const widths = image ? [480, 768, 1080, 1440, 1920].filter((w) => w < image.width).concat(image.width) : [];
 ---
 
 {
   image ? (
-    <div class:list={['photo', className]}>
+    <div class:list={['photo', className]} style={choice?.position ? `--pos: ${choice.position}` : undefined}>
       <Picture
         src={image}
-        alt={alt}
+        alt={choice?.alt ?? alt}
         formats={['avif', 'webp']}
-        widths={[480, 768, 1080, 1440, 1920].filter((w) => w <= image.width)}
+        widths={widths}
         sizes={sizes}
         loading={priority ? 'eager' : 'lazy'}
         fetchpriority={priority ? 'high' : 'auto'}
         decoding="async"
       />
+      {video && (
+        <>
+          <video class="photo__video" data-video={video} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" />
+          <button class="photo__pause" type="button" data-video-toggle aria-label="Video pauzeren" hidden>
+            <svg class="icon-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5h2.2v9H2.5zm4.8 0h2.2v9H7.3z" fill="currentColor" /></svg>
+            <svg class="icon-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.2 10.4 6 3 10.8z" fill="currentColor" /></svg>
+          </button>
+        </>
+      )}
     </div>
   ) : (
     <div
