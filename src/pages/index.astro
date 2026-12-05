@@ -87,11 +87,20 @@ const dishes = [
 
   <section class="visit" id="restaurant">
     <div class="container visit__inner">
-      <div class="copy rv">
+      <div class="copy visit__copy rv">
         <p class="eyebrow">Bezoek ons</p>
         <h2 class="display d-l">Restaurant</h2>
         <Swoosh />
         <p class="text">Ontdek de smaak van de zee bij NZ Seafoodbar in Den Bosch. Geniet van verse, verfijnde gerechten in een sfeervolle ambiance.</p>
+      </div>
+      <div class="visit__photos">
+        <Photo name="restaurant-1" class="visit__main wipe" labelRight alt="Het interieur van NZ Seafoodbar aan het Stationsplein" label={'Foto, liggend\nHet restaurant'} sizes="(max-width: 900px) 92vw, 44vw" />
+        <div class="visit__small plx-a">
+          <Photo name="restaurant-2" tone={2} alt="De bar van NZ Seafoodbar" label={'Foto, staand\nDe bar of een tafel'} sizes="(max-width: 900px) 1px, 16vw" />
+        </div>
+      </div>
+      <!-- Adres, openingstijd en route horen bij elkaar: op een telefoon één kaart direct onder de foto. -->
+      <div class="visit__info rv">
         <div class="visit__facts">
           <div class="fact">
             <span class="eyebrow">Adres</span>
@@ -103,13 +112,7 @@ const dishes = [
             <span class="fact__status"><span class="dot" data-dot aria-hidden="true"></span><span data-status="long"></span></span>
           </div>
         </div>
-        <a class="more" href={site.mapsUrl} target="_blank" rel="noopener"><span>Locatie &amp; route</span><Arrow /></a>
-      </div>
-      <div class="visit__photos">
-        <Photo name="restaurant-1" class="visit__main wipe" labelRight alt="Het interieur van NZ Seafoodbar aan het Stationsplein" label={'Foto, liggend\nHet restaurant'} sizes="(max-width: 900px) 88vw, 44vw" />
-        <div class="visit__small plx-a">
-          <Photo name="restaurant-2" tone={2} alt="De bar van NZ Seafoodbar" label={'Foto, staand\nDe bar of een tafel'} sizes="(max-width: 900px) 30vw, 16vw" />
-        </div>
+        <a class="more visit__route" href={site.mapsUrl} target="_blank" rel="noopener"><span>Locatie &amp; route</span><Arrow /></a>
       </div>
     </div>
   </section>
