@@ -38,6 +38,7 @@
   --on-navy: #c9d1dc;
   --on-navy-muted: #aeb8c7;
   --padx: clamp(20px, 4.5vw, 64px);
+  --header-h: 85px; /* hoogte van de vaste kop, voor alles wat eronder moet blijven plakken */
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
   --font: 'Montserrat', 'Montserrat Fallback', 'Helvetica Neue', Arial, sans-serif;
 }
@@ -83,7 +84,7 @@ main { overflow-x: clip; }
 .nowrap { white-space: nowrap; }
 
 .container { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: var(--padx); }
-.container--wide { max-width: 1480px; padding-inline: clamp(20px, 3vw, 44px); }
+.container--wide { --pad-wide: clamp(20px, 3vw, 44px); max-width: 1480px; padding-inline: var(--pad-wide); }
 .on-navy { background: var(--navy); color: #fff; }
 
 /* ---------- 3 bouwstenen ---------- */
@@ -205,6 +206,7 @@ a:hover > .arrow { transform: translateX(6px); }
 .footer__cols { flex: 1 1 520px; min-width: 0; max-width: 760px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 32px 40px; font-size: 0.9375rem; line-height: 1.6; }
 .footer__col { display: flex; flex-direction: column; align-items: flex-start; }
 .footer__col a { color: #fff; }
+.footer__note { margin: 6px 0; font-size: 0.875rem; color: rgba(255, 255, 255, 0.72); }
 .footer__head { margin-bottom: 4px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-light); }
 .footer__head--space { margin-bottom: 14px; }
 .footer__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.14); font-size: 0.8125rem; }
@@ -273,6 +275,7 @@ a:hover > .arrow { transform: translateX(6px); }
   .visit__facts { display: block; padding-top: 0; border-top: 0; }
   .visit__info .fact { flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; padding: 18px 20px; border-bottom: 1px solid var(--line); }
   .visit__info .fact > .eyebrow, .visit__info .fact > address { flex: 0 0 100%; }
+  .visit__info .fact:last-child { border-bottom: 1px solid var(--line); }
   .visit__route { justify-content: space-between; min-height: 58px; padding: 0 20px; }
 }
 
@@ -374,6 +377,7 @@ a:hover > .arrow { transform: translateX(6px); }
 .find__map { aspect-ratio: 16 / 10; }
 .find__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 22px 40px; }
 .find__facts .fact { gap: 2px; }
+.fact--wide { grid-column: 1 / -1; }
 .find__facts .eyebrow { margin-bottom: 6px; }
 
 /* galerij */
@@ -393,19 +397,19 @@ a:hover > .arrow { transform: translateX(6px); }
 .jobs__photo { flex: 1 1 300px; aspect-ratio: 4 / 5; }
 
 /* menukaart: uitklapbare stroken (zonder JavaScript staan alle rubrieken gewoon onder elkaar) */
-.acc { margin-top: clamp(32px, 3.6vw, 52px); border-block: 1px solid var(--navy); }
-.acc__panel + .acc__panel { border-top: 1px solid var(--line); }
-.acc__tab { appearance: none; display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; width: 100%; min-height: 58px; margin: 0; padding: 0 4px; border: 0; background: none; color: var(--muted); font-family: var(--font); cursor: pointer; transition: color 0.3s ease, background-color 0.3s ease; }
-.acc__tab:hover { background: var(--tint); color: var(--navy); }
-.is-open > .acc__h .acc__tab { color: var(--navy); }
-.acc__mark { width: 7px; height: 7px; border: 1px solid var(--gold); transform: rotate(45deg); transition: background-color 0.4s ease; }
-.is-open > .acc__h .acc__mark { background: var(--gold); }
-.acc__name { font-size: 0.75rem; font-weight: 600; line-height: 1; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; }
-.acc__hint, .acc__title, .acc__tab .acc__num { display: none; }
+.acc { margin-top: clamp(32px, 3.6vw, 52px); border-block: 1px solid var(--navy); scroll-margin-top: var(--header-h); }
+.acc__nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; padding: 14px 0 18px; border-bottom: 1px solid var(--line); }
+.acc__hint { flex: 0 0 100%; padding-top: 14px; }
+.acc__tab { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--muted); font-size: 0.9375rem; font-weight: 600; white-space: nowrap; transition: color 0.3s ease, background-color 0.3s ease; }
+.acc__tab:hover { color: var(--navy); }
 .acc__num { flex: none; width: 26px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; font-variant-numeric: tabular-nums; color: var(--gold-text); }
-.acc, .acc__h { scroll-margin-top: 96px; }
-.acc__body { padding: 6px 4px 30px; }
-.js .acc__panel:not(.is-open) > .acc__body { display: none; }
+.acc__tab .acc__num, .acc__mark { display: none; }
+.acc__panel { padding: 30px 0 34px; scroll-margin-top: var(--header-h); }
+.acc__panel + .acc__panel { border-top: 1px solid var(--line); }
+.acc__title { display: flex; align-items: baseline; gap: 14px; margin-bottom: 8px; padding-bottom: 22px; border-bottom: 1px solid var(--navy); }
+.js .acc__panel:not(.is-open) { display: none; }
+.js .acc__panel + .acc__panel { border-top: 0; }
+.js .acc__tab.is-current { color: var(--navy); }
 .acc__cols { columns: 340px 2; column-gap: clamp(32px, 4.4vw, 64px); }
 .mgroup { break-inside: avoid; break-after: avoid; display: flex; flex-direction: column; align-items: flex-start; gap: 9px; padding: 32px 0 10px; }
 .mgroup:first-child { padding-top: 2px; }
@@ -424,20 +428,39 @@ a:hover > .arrow { transform: translateX(6px); }
 .mrow__prices small { font-size: 0.8125rem; color: var(--muted); }
 .menu-note { margin-top: 28px; padding-bottom: clamp(64px, 7.5vw, 108px); font-size: 0.875rem; color: var(--muted); }
 
-/* Desktop: links een inhoudsopgave die in beeld blijft, rechts de gekozen rubriek. */
+/* Telefoon en tablet: de rubrieken als balk die boven in beeld blijft, opzij te schuiven. */
+@media (max-width: 900px) {
+  .js .acc { border-top: 0; }
+  .js .acc__nav { position: sticky; top: var(--header-h); z-index: 5; flex-wrap: nowrap; gap: 0; margin-inline: calc(var(--pad-wide) * -1); padding: 0 var(--pad-wide); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; background: #fff; border-block: 1px solid var(--line); box-shadow: 0 10px 18px -16px rgba(15, 31, 56, 0.35); }
+  .js .acc__nav::-webkit-scrollbar { display: none; }
+  .js .acc__hint { display: none; }
+  .js .acc__tab { flex: none; height: 54px; padding: 0 13px; }
+  .js .acc__tab:first-of-type { padding-left: 0; }
+  .js .acc__tab:last-of-type { padding-right: var(--pad-wide); }
+  .js .acc__tab.is-current { box-shadow: inset 0 -2px 0 var(--gold); }
+  /* het streepje tussen de menukaart en de drank- en borrelkaart */
+  .js .acc__hint ~ .acc__hint + .acc__tab { margin-left: 13px; padding-left: 26px; background: linear-gradient(var(--line), var(--line)) left center / 1px 22px no-repeat; }
+}
+
+/* Desktop: links een inhoudsopgave per kaart, rechts de gekozen rubriek. */
 @media (min-width: 901px) {
-  .js .acc { --tab: 60px; --head: 60px; --stick: 104px; display: grid; grid-template-columns: clamp(290px, 25vw, 350px) minmax(0, 1fr); }
-  .js .acc__panel { display: contents; }
-  .js .acc__hint { display: block; grid-area: 1 / 1; align-self: start; position: sticky; top: var(--stick); margin-bottom: calc(var(--n) * var(--tab)); padding-top: 30px; }
-  .js .acc__h { grid-area: 1 / 1; align-self: start; position: sticky; top: calc(var(--stick) + var(--head) + var(--i) * var(--tab)); margin: calc(var(--head) + var(--i) * var(--tab)) clamp(24px, 3vw, 48px) calc((var(--n) - 1 - var(--i)) * var(--tab) + 40px) 0; border-top: 1px solid var(--line); }
-  .js .acc__tab { flex-direction: row; justify-content: flex-start; gap: 14px; height: var(--tab); min-height: 0; padding: 0 12px 0 0; }
-  .js .acc__tab .acc__num { display: block; }
-  .js .acc__name { flex: 1; min-width: 0; font-size: clamp(0.9375rem, 1.2vw, 1.0625rem); letter-spacing: -0.01em; text-align: left; text-transform: none; }
-  .js .acc__mark { order: 3; }
-  .js .is-open > .acc__h .acc__tab { cursor: default; }
-  .js .is-open > .acc__h .acc__tab:hover { background: none; }
-  .js .acc__body { grid-area: 1 / 2; min-width: 0; padding: 30px 0 44px clamp(24px, 3vw, 48px); border-left: 1px solid var(--line); }
-  .js .acc__title { display: flex; align-items: baseline; gap: 18px; padding-bottom: 26px; margin-bottom: 8px; border-bottom: 1px solid var(--navy); }
+  .js .acc { display: grid; grid-template-columns: clamp(290px, 25vw, 350px) minmax(0, 1fr); }
+  .js .acc__nav { display: block; align-self: start; padding: 0 clamp(24px, 3vw, 48px) 40px 0; border-bottom: 0; }
+  .js .acc__hint { display: flex; align-items: flex-end; height: 56px; padding: 0 0 14px; }
+  .js .acc__tab { display: flex; gap: 14px; height: 52px; padding-right: 12px; border-top: 1px solid var(--line); font-size: clamp(0.9375rem, 1.2vw, 1.0625rem); letter-spacing: -0.01em; }
+  .js .acc__tab:hover { background: var(--tint); }
+  .js .acc__tab.is-current { background: none; cursor: default; }
+  .js .acc__tab .acc__num, .js .acc__mark { display: block; }
+  .js .acc__name { flex: 1; min-width: 0; }
+  .js .acc__mark { flex: none; width: 7px; height: 7px; border: 1px solid var(--gold); transform: rotate(45deg); transition: background-color 0.4s ease; }
+  .js .is-current .acc__mark { background: var(--gold); }
+  .js .acc__panels { min-width: 0; padding-left: clamp(24px, 3vw, 48px); border-left: 1px solid var(--line); }
+  .js .acc__panel { padding-bottom: 44px; }
+  .js .acc__title { gap: 18px; padding-bottom: 26px; }
+}
+/* De inhoudsopgave blijft in beeld tijdens het scrollen, als het scherm er hoog genoeg voor is. */
+@media (min-width: 901px) and (min-height: 840px) {
+  .js .acc__nav { position: sticky; top: calc(var(--header-h) + 18px); }
 }
 
 /* ---------- 7 beweging ---------- */
@@ -470,7 +493,7 @@ a:hover > .arrow { transform: translateX(6px); }
   .sweep__a { animation: drift-a 9s ease-in-out infinite alternate; }
   .sweep__b { animation: drift-b 13s ease-in-out infinite alternate; }
   .dot.is-open { animation: pulse 2.6s ease-out infinite; }
-  .js .acc__panel.is-open > .acc__body { animation: fade 0.7s var(--ease) 0.2s both; }
+  .js .acc__panel.is-open { animation: fade 0.6s var(--ease) both; }
 
   /* tijdens het scrollen (browsers die dit niet kennen tonen alles gewoon direct) */
   @supports (animation-timeline: view()) {

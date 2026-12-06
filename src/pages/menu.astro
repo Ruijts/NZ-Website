@@ -2,15 +2,18 @@
 import Base from '../layouts/Base.astro';
 import Swoosh from '../components/Swoosh.astro';
 import ReserveBand from '../components/ReserveBand.astro';
-import { menu } from '../data/menu';
+import { menu, cards } from '../data/menu';
 import { menuSchema, breadcrumbSchema } from '../lib/seo';
 
 const euro = (amount: string) => (/^\d/.test(amount) ? `€ ${amount}` : amount);
+
+const number = (index: number) => String(index + 1).padStart(2, '0');
+const startsCard = (index: number) => index === 0 || menu[index - 1].card !== menu[index].card;
 ---
 
 <Base
   title="Menukaart | NZ Seafoodbar Den Bosch"
-  description="De menukaart van NZ Seafoodbar in Den Bosch: oesters, kreeft, fruits de mer, verse vis van de dag, pasta's, salades en fish & chips. Voor lunch en diner."
+  description="De menukaart van NZ Seafoodbar in Den Bosch: oesters, kreeft, fruits de mer, verse vis van de dag, pasta's, salades en fish & chips. Met de wijn- en borrelkaart."
   active="menu"
   schema={[menuSchema(menu), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Menukaart', path: '/menu/' }])]}
 >
@@ -23,23 +26,34 @@ const euro = (amount: string) => (/^\d/.test(amount) ? `€ ${amount}` : amount)
   </section>
 
   <div class="container container--wide">
-    <div class="acc" data-accordion style={`--n: ${menu.length}`}>
-      <p class="acc__hint eyebrow">Kies een rubriek</p>
-      {
-        menu.map((panel, index) => (
-          <section class:list={['acc__panel', { 'is-open': index === 0 }]} data-panel>
-            <h2 class="acc__h" style={`--i: ${index}`}>
-              <button class="acc__tab" type="button" aria-expanded={index === 0 ? 'true' : 'false'} aria-controls={`kaart-${panel.id}`}>
-                <span class="acc__mark" aria-hidden="true"></span>
-                <span class="acc__num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+    <!--
+      De rubrieken staan in één lijst. Op desktop is dat een inhoudsopgave links, op een telefoon een balk
+      die boven in beeld blijft. Zonder JavaScript zijn het gewone links naar de rubrieken, die dan
+      allemaal onder elkaar staan.
+    -->
+    <div class="acc" data-accordion>
+      <nav class="acc__nav" aria-label="Rubrieken van de kaart">
+        {
+          menu.map((panel, index) => (
+            <>
+              {startsCard(index) && <p class="acc__hint eyebrow">{cards[panel.card]}</p>}
+              <a class:list={['acc__tab', { 'is-current': index === 0 }]} href={`#kaart-${panel.id}`} data-tab={panel.id}>
+                <span class="acc__num" aria-hidden="true">{number(index)}</span>
                 <span class="acc__name">{panel.label}</span>
-              </button>
-            </h2>
-            <div class="acc__body" id={`kaart-${panel.id}`}>
-              <div class="acc__title" aria-hidden="true">
-                <span class="acc__num">{String(index + 1).padStart(2, '0')}</span>
+                <span class="acc__mark" aria-hidden="true" />
+              </a>
+            </>
+          ))
+        }
+      </nav>
+      <div class="acc__panels">
+        {
+          menu.map((panel, index) => (
+            <section class:list={['acc__panel', { 'is-open': index === 0 }]} id={`kaart-${panel.id}`} data-panel>
+              <h2 class="acc__title">
+                <span class="acc__num" aria-hidden="true">{number(index)}</span>
                 <span class="display d-l">{panel.label}</span>
-              </div>
+              </h2>
               <div class="acc__cols">
                 {panel.groups.map((group) => (
                   <>
@@ -71,10 +85,10 @@ const euro = (amount: string) => (/^\d/.test(amount) ? `€ ${amount}` : amount)
                   </>
                 ))}
               </div>
-            </div>
-          </section>
-        ))
-      }
+            </section>
+          ))
+        }
+      </div>
     </div>
     <p class="menu-note">Heeft u een allergie? Meld het ons. Alle prijzen in euro, onder voorbehoud van vangst en marktontwikkeling.</p>
   </div>
@@ -83,24 +97,47 @@ const euro = (amount: string) => (/^\d/.test(amount) ? `€ ${amount}` : amount)
 </Base>
 
 <script>
-  // Eén rubriek tegelijk open. Zonder JavaScript staan alle rubrieken open onder elkaar.
+  // Eén rubriek tegelijk in beeld. Zonder JavaScript staan alle rubrieken onder elkaar.
   const accordion = document.querySelector<HTMLElement>('[data-accordion]');
-  const panels = [...document.querySelectorAll<HTMLElement>('[data-accordion] [data-panel]')];
-  const sideBySide = window.matchMedia('(min-width: 901px)');
+  const nav = accordion?.querySelector<HTMLElement>('.acc__nav');
+  const tabs = [...(accordion?.querySelectorAll<HTMLAnchorElement>('[data-tab]') ?? [])];
+  const panels = [...(accordion?.querySelectorAll<HTMLElement>('[data-panel]') ?? [])];
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  panels.forEach((panel) => {
-    panel.querySelector('button')?.addEventListener('click', () => {
-      panels.forEach((other) => {
-        const open = other === panel;
-        other.classList.toggle('is-open', open);
-        other.querySelector('button')?.setAttribute('aria-expanded', String(open));
-      });
-
-      // Staat het begin van de gekozen rubriek buiten beeld (de vorige was langer), scroll er dan naartoe.
-      const target = sideBySide.matches ? accordion : panel.querySelector<HTMLElement>('.acc__h');
-      if (target && target.getBoundingClientRect().top < 0) {
-        target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  function show(id: string, byVisitor: boolean) {
+    const behavior: ScrollBehavior = calm.matches ? 'auto' : 'smooth';
+    panels.forEach((panel) => panel.classList.toggle('is-open', panel.id === `kaart-${id}`));
+    tabs.forEach((tab) => {
+      const current = tab.dataset.tab === id;
+      tab.classList.toggle('is-current', current);
+      if (current) tab.setAttribute('aria-current', 'true');
+      else tab.removeAttribute('aria-current');
+      // op een telefoon: de gekozen rubriek naar het midden van de balk schuiven
+      if (current && nav && nav.scrollWidth > nav.clientWidth) {
+        nav.scrollTo({ left: tab.offsetLeft - (nav.clientWidth - tab.offsetWidth) / 2, behavior: byVisitor ? behavior : 'auto' });
       }
     });
+    // Staat het begin van de kaart buiten beeld (de vorige rubriek was langer), ga er dan naartoe.
+    if (byVisitor && accordion && accordion.getBoundingClientRect().top < 0) accordion.scrollIntoView({ behavior });
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', (event) => {
+      event.preventDefault();
+      const id = tab.dataset.tab ?? '';
+      show(id, true);
+      history.replaceState(null, '', `#kaart-${id}`); // zo is een rubriek te delen, bijvoorbeeld /menu/#kaart-wijn
+    });
+  });
+
+  // Een link naar een rubriek (bij binnenkomst of later op de pagina) opent die rubriek.
+  function fromAddress(): string | undefined {
+    const asked = window.location.hash.replace('#kaart-', '');
+    return tabs.some((tab) => tab.dataset.tab === asked) ? asked : undefined;
+  }
+  show(fromAddress() ?? tabs[0]?.dataset.tab ?? '', false);
+  window.addEventListener('hashchange', () => {
+    const id = fromAddress();
+    if (id) show(id, true);
   });
 </script>

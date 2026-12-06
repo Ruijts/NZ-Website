@@ -17,6 +17,12 @@ export const site = {
     country: 'NL',
   },
   mapsUrl: 'https://maps.app.goo.gl/DztZ3PBg97YvVbei7',
+  // Staat overal waar het adres staat: home, Over ons en de voettekst.
+  parking: {
+    // de plaatsnaam komt er op de pagina achter en blijft op één regel
+    text: 'Gemakkelijk in de parkeergarage van station',
+    short: 'Parkeren: garage van het station',
+  },
   social: {
     instagram: 'https://www.instagram.com/nz.seafood.bar/',
     tripadvisor:
@@ -31,7 +37,9 @@ export const site = {
     fallbackUrl:
       'https://live.tebi.co/ecom/reservations/716564_174581684dab16565ed93ceb407d764192ce3f31a80b546dbb2f0dec2ecce304',
   },
-  // Afhalen: de bestelpagina waar de huidige site naar verwijst.
+  // Afhalen staat voorlopig uit. Zet `showTakeaway` op true om de sectie op de homepage weer te tonen.
+  showTakeaway: false,
+  // De bestelpagina waar de knop "Online bestellen" in die sectie naartoe gaat.
   orderUrl: 'https://ccdl.zenchef.com/articles?rid=368144',
   // Nog niet ingevuld: zodra hier een adres staat, verschijnt de link in de voettekst.
   legal: { terms: '', privacy: '' },

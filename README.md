@@ -23,8 +23,8 @@ npm run controle   # alles achter elkaar, zoals GitHub het ook doet
 
 | Map of bestand | Inhoud |
 | --- | --- |
-| `src/data/site.ts` | Adres, telefoon, openingstijden, links, de melding bovenaan, vacatures |
-| `src/data/menu.ts` | De volledige menukaart met prijzen |
+| `src/data/site.ts` | Adres, parkeren, telefoon, openingstijden, links, de melding bovenaan, vacatures |
+| `src/data/menu.ts` | De menukaart en de drank- en borrelkaart: rubrieken, gerechten en prijzen |
 | `src/pages/` | Eén bestand per pagina: `index` (home), `menu`, `over`, `galerij`, `vacatures`, `404` |
 | `src/components/` | Onderdelen die op meer pagina's terugkomen (menubalk, voettekst, foto, openingstijden) |
 | `src/styles/global.css` | Alle opmaak, kleuren en animaties |
@@ -37,6 +37,12 @@ npm run controle   # alles achter elkaar, zoals GitHub het ook doet
 
 Een prijs of openingstijd aanpassen doe je op één plek (`src/data/`). De pagina's,
 de voettekst en de gegevens voor Google volgen vanzelf.
+
+## Afhalen aan of uit
+
+De sectie Afhalen op de homepage staat voorlopig uit. Ze is bewaard: zet in
+`src/data/site.ts` de regel `showTakeaway: false` op `true` en de sectie staat
+er weer, met dezelfde foto, tekst en bestelknop.
 
 ## Foto's en video's
 
@@ -58,7 +64,7 @@ Een foto toevoegen of wisselen:
 | `verhaal-1`, `verhaal-2` | Home, Ons verhaal (groot en klein) | staand |
 | `menukaart` | Home, paginabreed boven het menukaartvlak | liggend, breed |
 | `restaurant-1`, `restaurant-2` | Home, Restaurant (groot en klein) | liggend, staand |
-| `afhalen` | Home, Afhalen | liggend |
+| `afhalen` | Home, Afhalen (sectie staat nu uit) | liggend |
 | `gerecht-1` t/m `gerecht-6` | Home, fotostrook | 1, 3, 5 liggend; 2, 4, 6 staand |
 | `over-breed`, `over-1`, `over-2` | Over ons | breed, liggend, staand |
 | `vacatures` | Vacatures | staand |
