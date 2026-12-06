@@ -401,6 +401,9 @@ a:hover > .arrow { transform: translateX(6px); }
 .acc__mark { width: 7px; height: 7px; border: 1px solid var(--gold); transform: rotate(45deg); transition: background-color 0.4s ease; }
 .is-open > .acc__h .acc__mark { background: var(--gold); }
 .acc__name { font-size: 0.75rem; font-weight: 600; line-height: 1; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; }
+.acc__hint, .acc__title, .acc__tab .acc__num { display: none; }
+.acc__num { flex: none; width: 26px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; font-variant-numeric: tabular-nums; color: var(--gold-text); }
+.acc, .acc__h { scroll-margin-top: 96px; }
 .acc__body { padding: 6px 4px 30px; }
 .js .acc__panel:not(.is-open) > .acc__body { display: none; }
 .acc__cols { columns: 340px 2; column-gap: clamp(32px, 4.4vw, 64px); }
@@ -421,16 +424,20 @@ a:hover > .arrow { transform: translateX(6px); }
 .mrow__prices small { font-size: 0.8125rem; color: var(--muted); }
 .menu-note { margin-top: 28px; padding-bottom: clamp(64px, 7.5vw, 108px); font-size: 0.875rem; color: var(--muted); }
 
+/* Desktop: links een inhoudsopgave die in beeld blijft, rechts de gekozen rubriek. */
 @media (min-width: 901px) {
-  .js .acc { display: flex; align-items: stretch; min-height: 700px; }
-  .js .acc__panel { display: flex; flex: 0 0 64px; min-width: 0; transition: flex-grow 0.75s var(--ease), flex-basis 0.75s var(--ease); }
-  .js .acc__panel + .acc__panel { border-top: 0; border-left: 1px solid var(--line); }
-  .js .acc__panel.is-open { flex: 1 1 0px; }
-  .js .acc__h { display: flex; flex: none; }
-  .js .acc__tab { flex-direction: column; justify-content: flex-start; width: 64px; padding: 24px 0; gap: 24px; }
-  .js .is-open > .acc__h .acc__tab { background: none; box-shadow: inset 2px 0 0 var(--gold); cursor: default; }
-  .js .acc__name { writing-mode: vertical-rl; transform: rotate(180deg); }
-  .js .acc__body { flex: 1 1 0px; min-width: 0; padding: 30px clamp(16px, 2.6vw, 40px) 34px clamp(8px, 1.6vw, 24px); }
+  .js .acc { --tab: 60px; --head: 60px; --stick: 104px; display: grid; grid-template-columns: clamp(290px, 25vw, 350px) minmax(0, 1fr); }
+  .js .acc__panel { display: contents; }
+  .js .acc__hint { display: block; grid-area: 1 / 1; align-self: start; position: sticky; top: var(--stick); margin-bottom: calc(var(--n) * var(--tab)); padding-top: 30px; }
+  .js .acc__h { grid-area: 1 / 1; align-self: start; position: sticky; top: calc(var(--stick) + var(--head) + var(--i) * var(--tab)); margin: calc(var(--head) + var(--i) * var(--tab)) clamp(24px, 3vw, 48px) calc((var(--n) - 1 - var(--i)) * var(--tab) + 40px) 0; border-top: 1px solid var(--line); }
+  .js .acc__tab { flex-direction: row; justify-content: flex-start; gap: 14px; height: var(--tab); min-height: 0; padding: 0 12px 0 0; }
+  .js .acc__tab .acc__num { display: block; }
+  .js .acc__name { flex: 1; min-width: 0; font-size: clamp(0.9375rem, 1.2vw, 1.0625rem); letter-spacing: -0.01em; text-align: left; text-transform: none; }
+  .js .acc__mark { order: 3; }
+  .js .is-open > .acc__h .acc__tab { cursor: default; }
+  .js .is-open > .acc__h .acc__tab:hover { background: none; }
+  .js .acc__body { grid-area: 1 / 2; min-width: 0; padding: 30px 0 44px clamp(24px, 3vw, 48px); border-left: 1px solid var(--line); }
+  .js .acc__title { display: flex; align-items: baseline; gap: 18px; padding-bottom: 26px; margin-bottom: 8px; border-bottom: 1px solid var(--navy); }
 }
 
 /* ---------- 7 beweging ---------- */
