@@ -63,8 +63,9 @@ function inspectLayout() {
   if (sideways > 0) out.push(`pagina scrolt ${sideways}px zijwaarts`);
 
   for (const el of document.querySelectorAll('body *')) {
-    // De fotostrook schuift bewust, de golf in de hero is bewust afgekapt, de skiplink staat bewust buiten beeld.
-    if (el.closest('.strip, .hero__sweep, svg, .skip')) continue;
+    // De fotostrook en de rubriekenbalk van de kaart schuiven bewust, de golf in de hero is bewust afgekapt,
+    // de skiplink staat bewust buiten beeld.
+    if (el.closest('.strip, .acc__nav, .hero__sweep, svg, .skip')) continue;
     // Een foto mag binnen zijn kader iets groter zijn (inzoomen bij scrollen): het kader kapt hem af
     // en wordt zelf wel gecontroleerd.
     if (el.parentElement?.closest('.photo')) continue;
