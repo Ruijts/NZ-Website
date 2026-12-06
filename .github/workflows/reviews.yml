@@ -1,5 +1,5 @@
-# Haalt elke dag de reviewscore van Google op en legt een wijziging vast in de repository.
-# Werkt pas als de geheime sleutel GOOGLE_PLACES_API_KEY is ingesteld (zie README).
+# Haalt elke dag de reviewscore van Tripadvisor op en legt een wijziging vast in de repository.
+# Werkt pas als de geheime sleutel TRIPADVISOR_API_KEY is ingesteld (zie README).
 name: Reviewscore bijwerken
 
 on:
@@ -14,7 +14,7 @@ jobs:
   reviews:
     runs-on: ubuntu-latest
     env:
-      GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+      TRIPADVISOR_API_KEY: ${{ secrets.TRIPADVISOR_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,5 +31,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/data/reviews.json
-          git commit -m "Reviewscore van Google bijgewerkt"
+          git commit -m "Reviewscore van Tripadvisor bijgewerkt"
           git push

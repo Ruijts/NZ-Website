@@ -31,6 +31,9 @@ export const site = {
     instagram: 'https://www.instagram.com/nz.seafood.bar/',
     tripadvisor:
       'https://www.tripadvisor.nl/UserReviewEdit-g188581-d26627096-Nz_Seafoodbar-Den_Bosch_North_Brabant_Province.html',
+    // De pagina van het restaurant op Tripadvisor, waar de reviewscore naartoe linkt.
+    tripadvisorPage:
+      'https://www.tripadvisor.nl/Restaurant_Review-g188581-d26627096-Reviews-NZ_Seafoodbar-Den_Bosch_North_Brabant_Province.html',
   },
   // Reserveren loopt via de widget van Tebi. Links naar `hash` openen de widget.
   reservations: {
