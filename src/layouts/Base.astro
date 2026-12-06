@@ -7,7 +7,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import NoticeBar from '../components/NoticeBar.astro';
 import { site, notice, type PageKey } from '../data/site';
-import { restaurantSchema, absoluteUrl } from '../lib/seo';
+import { restaurantSchema } from '../lib/seo';
+import { link } from '../lib/url';
 
 interface Props {
   /** Titel in het browsertabblad en in Google (ongeveer 50 tot 60 tekens). */
@@ -22,7 +23,9 @@ interface Props {
 
 const { title, description, active, schema = [], noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
-const ogImage = absoluteUrl('/og-nz-seafoodbar.jpg');
+const ogImage = new URL(link('/og-nz-seafoodbar.jpg'), Astro.site ?? site.url).href;
+// Een proefversie (bijvoorbeeld op GitHub Pages) mag niet in Google komen naast de echte site.
+const preview = import.meta.env.PUBLIC_NOINDEX === 'true';
 const jsonLd = [restaurantSchema(), ...schema];
 
 // Draait vóór de pagina getekend wordt: zet `js` aan (voor de uitklapbare kaart)
@@ -38,7 +41,7 @@ const early = `document.documentElement.classList.add('js');try{var u=${JSON.str
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    <meta name="robots" content={preview ? 'noindex, nofollow' : noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     <meta name="theme-color" content="#0f1f38" />
 
     <meta property="og:type" content="website" />
@@ -52,8 +55,8 @@ const early = `document.documentElement.classList.add('js');try{var u=${JSON.str
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href={link('/favicon.png')} />
+    <link rel="apple-touch-icon" href={link('/apple-touch-icon.png')} />
     <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
 
     <script is:inline set:html={early} />

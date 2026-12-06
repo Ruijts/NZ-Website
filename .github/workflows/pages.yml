@@ -1,0 +1,61 @@
+# Zet de site op GitHub Pages bij elke wijziging op main.
+# Eenmalig aanzetten: Settings > Pages > Source: "GitHub Actions".
+name: Site publiceren (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+  # ook na het bijwerken van de reviewscore, want die taak start deze niet vanzelf
+  workflow_run:
+    workflows: ['Reviewscore bijwerken']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  bouwen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Pakketten installeren
+        run: npm ci
+
+      - name: Adres van de site opvragen
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Site bouwen
+        run: npm run build
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          SITE_BASE: ${{ steps.pages.outputs.base_path }}
+          # Op een github.io-adres is het een proefversie: niet laten opnemen door Google.
+          PUBLIC_NOINDEX: ${{ endsWith(steps.pages.outputs.origin, 'github.io') }}
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  publiceren:
+    needs: bouwen
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
