@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Swoosh from '../components/Swoosh.astro';
+import { link } from '../lib/url';
 ---
 
 <Base title="Pagina niet gevonden | NZ Seafoodbar" description="Deze pagina bestaat niet (meer)." active="home" noindex>
@@ -10,7 +11,7 @@ import Swoosh from '../components/Swoosh.astro';
       <h1 class="display d-xl">Deze pagina is er niet.</h1>
       <Swoosh />
       <p class="text page-title__intro">De pagina die u zoekt bestaat niet of is verplaatst.</p>
-      <a class="btn btn--navy" href="/" style="margin-top: 12px"><span>Naar de homepage</span></a>
+      <a class="btn btn--navy" href={link('/')} style="margin-top: 12px"><span>Naar de homepage</span></a>
     </div>
   </section>
 </Base>

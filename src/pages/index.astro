@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Swoosh from '../components/Swoosh.astro';
 import Arrow from '../components/Arrow.astro';
+import { link } from '../lib/url';
 import ReviewScore from '../components/ReviewScore.astro';
 import OpeningHours from '../components/OpeningHours.astro';
 import logoWit from '../assets/brand/nz-logo-wit.png';
@@ -34,7 +35,7 @@ const dishes = [
           <p class="hero__sub fade">Dagverse vis, schaal- en schelpdieren, aan het Stationsplein.</p>
           <div class="hero__cta fade fade--late">
             <a class="btn btn--navy" href={site.reservations.hash} data-reserve><span class="t-long">Reserveer een tafel</span><span class="t-short">Reserveren</span></a>
-            <a class="hero__link" href="/menu/"><span class="t-long">Bekijk de menukaart</span><span class="t-short">Menukaart</span><Arrow /></a>
+            <a class="hero__link" href={link('/menu/')}><span class="t-long">Bekijk de menukaart</span><span class="t-short">Menukaart</span><Arrow /></a>
           </div>
           <ReviewScore class="hero__score fade fade--late" />
         </div>
@@ -70,7 +71,7 @@ const dishes = [
         <h2 class="display d-l">Ons verhaal</h2>
         <Swoosh />
         <p class="text">NZ Seafoodbar is dé plek in Den Bosch waar u geniet van de meest verse en smaakvolle zeevruchten. Onze passie voor kwaliteit en verse ingrediënten proeft u in elk gerecht. Van sappige oesters tot perfect gegrilde kreeft: wij brengen de smaken van de zee rechtstreeks naar uw tafel.</p>
-        <a class="more" href="/over/"><span>Lees meer over ons</span><Arrow /></a>
+        <a class="more" href={link('/over/')}><span>Lees meer over ons</span><Arrow /></a>
       </div>
     </div>
   </section>
@@ -82,7 +83,7 @@ const dishes = [
         <p class="eyebrow">Menukaart</p>
         <h2 class="display d-s">Benieuwd naar onze gerechten?</h2>
         <Swoosh />
-        <a class="btn btn--gold" href="/menu/"><span>Bekijk de menukaart</span></a>
+        <a class="btn btn--gold" href={link('/menu/')}><span>Bekijk de menukaart</span></a>
       </div>
     </div>
   </section>
@@ -169,7 +170,7 @@ const dishes = [
       }
     </div>
     <div class="container dishes__foot">
-      <a class="more" href="/galerij/"><span>Bekijk de galerij</span><Arrow /></a>
+      <a class="more" href={link('/galerij/')}><span>Bekijk de galerij</span><Arrow /></a>
     </div>
   </section>
 
@@ -186,7 +187,7 @@ const dishes = [
         <h2 class="display d-m">Geef een avond NZ cadeau.</h2>
         <Swoosh />
         <p class="text">Onze cadeaubonnen koopt u in het restaurant.</p>
-        <a class="more" href="/over/#bezoek"><span>Adres &amp; openingstijden</span><Arrow /></a>
+        <a class="more" href={link('/over/#bezoek')}><span>Adres &amp; openingstijden</span><Arrow /></a>
       </div>
     </div>
   </section>

@@ -7,6 +7,7 @@ import OpeningHours from '../components/OpeningHours.astro';
 import ReserveBand from '../components/ReserveBand.astro';
 import Swoosh from '../components/Swoosh.astro';
 import { site } from '../data/site';
+import { link } from '../lib/url';
 import { breadcrumbSchema } from '../lib/seo';
 ---
 
@@ -72,7 +73,7 @@ import { breadcrumbSchema } from '../lib/seo';
           <p class="text">Topkwaliteit vraagt om service die daarbij past. U kunt bij ons terecht voor lunch en diner, of voor een borrel met oesters en een goed glas wijn.</p>
         </div>
       </div>
-      <a class="more rv" href="/menu/"><span>Bekijk de menukaart</span><Arrow /></a>
+      <a class="more rv" href={link('/menu/')}><span>Bekijk de menukaart</span><Arrow /></a>
     </div>
   </section>
 

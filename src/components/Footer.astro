@@ -3,6 +3,7 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/nz-logo-wit.png';
 import { site, nav } from '../data/site';
+import { link } from '../lib/url';
 import ReviewScore from './ReviewScore.astro';
 
 const year = new Date().getFullYear();
@@ -22,8 +23,8 @@ const year = new Date().getFullYear();
       <div class="footer__cols">
         <nav class="footer__col" aria-label="Voettekst">
           <span class="footer__head">Navigatie</span>
-          <a class="lnk" href="/">Home</a>
-          {nav.map((item) => <a class="lnk" href={item.href}>{item.label}</a>)}
+          <a class="lnk" href={link('/')}>Home</a>
+          {nav.map((item) => <a class="lnk" href={link(item.href)}>{item.label}</a>)}
         </nav>
         <div class="footer__col">
           <span class="footer__head">Contact</span>

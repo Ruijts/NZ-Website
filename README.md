@@ -38,6 +38,21 @@ npm run controle   # alles achter elkaar, zoals GitHub het ook doet
 Een prijs of openingstijd aanpassen doe je op één plek (`src/data/`). De pagina's,
 de voettekst en de gegevens voor Google volgen vanzelf.
 
+## Proefversie op GitHub Pages
+
+De taak **Site publiceren (GitHub Pages)** (`.github/workflows/pages.yml`) zet
+de site bij elke wijziging op `main` online op
+`https://ruijts.github.io/NZ-Website/`.
+
+Eenmalig aanzetten: ga in GitHub naar *Settings › Pages* en kies bij *Source*
+voor **GitHub Actions**. Bij een privérepository kan dat alleen met een betaald
+GitHub-abonnement; anders moet de repository eerst openbaar worden.
+
+De proefversie vraagt zoekmachines om haar niet op te nemen, zodat ze niet naast
+de echte site in Google komt. Interne links lopen via `link()` uit
+`src/lib/url.ts`, zodat ze ook op dit adres kloppen: gebruik die ook voor
+nieuwe links.
+
 ## Reviewscore van Tripadvisor
 
 In de hero op de homepage, in de reserveerband op de vervolgpagina's en in de

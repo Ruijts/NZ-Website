@@ -4,6 +4,7 @@
 import { Image } from 'astro:assets';
 import mark from '../assets/brand/nz-mark.png';
 import { site, nav, type PageKey } from '../data/site';
+import { link } from '../lib/url';
 
 interface Props {
   active: PageKey;
@@ -13,7 +14,7 @@ const { active } = Astro.props;
 
 <header class="header">
   <div class="container header__bar">
-    <a class="header__logo" href="/" aria-label="NZ Seafoodbar, naar de homepage">
+    <a class="header__logo" href={link('/')} aria-label="NZ Seafoodbar, naar de homepage">
       <Image src={mark} alt="NZ Seafoodbar" width={77} height={44} densities={[1, 2, 3]} loading="eager" />
     </a>
     <nav class="header__nav" aria-label="Hoofdmenu">
@@ -21,7 +22,7 @@ const { active } = Astro.props;
         nav.map((item) => (
           <a
             class:list={['lnk', { 'is-current': item.key === active }]}
-            href={item.href}
+            href={link(item.href)}
             aria-current={item.key === active ? 'page' : undefined}
           >
             {item.label}
@@ -38,7 +39,7 @@ const { active } = Astro.props;
     </div>
   </div>
   <nav class="header__mobile" id="mobiel-menu" aria-label="Hoofdmenu mobiel" hidden data-nav-panel>
-    <a href="/" aria-current={active === 'home' ? 'page' : undefined}>Home</a>
-    {nav.map((item) => <a href={item.href} aria-current={item.key === active ? 'page' : undefined}>{item.label}</a>)}
+    <a href={link('/')} aria-current={active === 'home' ? 'page' : undefined}>Home</a>
+    {nav.map((item) => <a href={link(item.href)} aria-current={item.key === active ? 'page' : undefined}>{item.label}</a>)}
   </nav>
 </header>
