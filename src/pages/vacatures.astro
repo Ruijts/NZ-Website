@@ -20,7 +20,8 @@ import { breadcrumbSchema } from '../lib/seo';
         vacancies.map((job) => (
           <article class="job">
             <h2 class="display">{job.title}</h2>
-            <p>{job.meta}</p>
+            {/* elk onderdeel blijft heel; afbreken gebeurt alleen tussen de onderdelen */}
+            <p>{job.meta.split(' · ').map((part, index) => <>{index > 0 && ' · '}<span class="nowrap">{part}</span></>)}</p>
           </article>
         ))
       }

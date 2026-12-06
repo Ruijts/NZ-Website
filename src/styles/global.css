@@ -538,3 +538,35 @@ a:hover > .arrow { transform: translateX(6px); }
     .gift__card { animation: tilt linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
   }
 }
+
+/* ---------- Telefoon: ruimte en ritme ----------
+   Eén maat tussen secties (64px), kopjes dicht bij hun titel, en geen melding bovenaan. */
+@media (max-width: 700px) {
+  .notice { display: none; }
+
+  /* gelijke ruimte boven en onder elke sectie */
+  .story__inner, .owner__inner, .find__inner, .visit__inner { padding-block: 64px; }
+  .dishes__head { padding-top: 64px; }
+  .dishes__foot, .promise, .reserve__inner { padding-bottom: 64px; }
+  .page-title__inner { padding-top: 44px; }
+
+  /* het kleine kopje hoort bij de titel eronder */
+  .copy > .eyebrow, .menu-banner__card > .eyebrow, .takeaway__copy > .eyebrow, .dishes__title > .eyebrow { margin-bottom: -8px; }
+  .page-title__inner > .eyebrow, .owner__head > .eyebrow { margin-bottom: -6px; }
+  .band__copy > .eyebrow { margin-bottom: -4px; }
+  .reserve__head { gap: 14px; }
+  .find__hours h2 { margin-top: 14px; }
+  .acc__hint { padding-bottom: 8px; }
+
+  /* de score in de hero: het aantal reviews op een eigen regel in plaats van half afgebroken */
+  .hero__score { gap: 14px; }
+  .hero__score .score__sep { display: none; }
+  .hero__score .score__count { display: block; color: var(--muted); }
+
+  /* menukaart: lucht tussen de titel van de rubriek en de eerste groep */
+  .acc__title { margin-bottom: 0; padding-bottom: 20px; }
+  .acc__cols > .mgroup:first-child { padding-top: 24px; }
+
+  /* voettekst: blokken iets dichter op elkaar */
+  .footer__inner { gap: 40px; }
+}
