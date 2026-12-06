@@ -54,6 +54,11 @@ Tripadvisor en legt een wijziging vast. Daarvoor is één keer een sleutel nodig
 2. Zet die sleutel in GitHub bij *Settings › Secrets and variables › Actions*
    als geheim met de naam `TRIPADVISOR_API_KEY`.
 
+**Logo van Tripadvisor.** Zet het officiële logobestand van Tripadvisor (te
+downloaden via je beheeromgeving bij Tripadvisor) in `src/assets/brand/` als
+`tripadvisor.svg`, en een witte versie als `tripadvisor-wit.svg`. Het logo
+staat dan vanzelf links van de sterren; zonder bestand blijft het bij de tekst.
+
 Zonder sleutel doet de taak niets en blijft de score staan zoals hij in het
 bestand staat; je kunt hem dan met de hand aanpassen. Zelf ophalen kan ook:
 `TRIPADVISOR_API_KEY=... node scripts/reviews.mjs`.
