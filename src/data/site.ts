@@ -17,6 +17,10 @@ export const site = {
     country: 'NL',
   },
   mapsUrl: 'https://maps.app.goo.gl/DztZ3PBg97YvVbei7',
+  // De kaart op Over ons: Google Maps, gezocht op naam en adres van het restaurant.
+  mapEmbedUrl: `https://www.google.com/maps?q=${encodeURIComponent("NZ Seafoodbar, Stationsplein 81-83, 5211 BM 's-Hertogenbosch")}&z=16&hl=nl&output=embed`,
+  // Waar Google Maps het restaurant aanwijst.
+  geo: { latitude: 51.6907031, longitude: 5.2954621 },
   // Staat overal waar het adres staat: home, Over ons en de voettekst.
   parking: {
     // de plaatsnaam komt er op de pagina achter en blijft op één regel
@@ -27,6 +31,9 @@ export const site = {
     instagram: 'https://www.instagram.com/nz.seafood.bar/',
     tripadvisor:
       'https://www.tripadvisor.nl/UserReviewEdit-g188581-d26627096-Nz_Seafoodbar-Den_Bosch_North_Brabant_Province.html',
+    // De pagina van het restaurant op Tripadvisor, waar de reviewscore naartoe linkt.
+    tripadvisorPage:
+      'https://www.tripadvisor.nl/Restaurant_Review-g188581-d26627096-Reviews-NZ_Seafoodbar-Den_Bosch_North_Brabant_Province.html',
   },
   // Reserveren loopt via de widget van Tebi. Links naar `hash` openen de widget.
   reservations: {

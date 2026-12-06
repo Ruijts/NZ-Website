@@ -38,6 +38,31 @@ npm run controle   # alles achter elkaar, zoals GitHub het ook doet
 Een prijs of openingstijd aanpassen doe je op één plek (`src/data/`). De pagina's,
 de voettekst en de gegevens voor Google volgen vanzelf.
 
+## Reviewscore van Tripadvisor
+
+In de hero op de homepage, in de reserveerband op de vervolgpagina's en in de
+voettekst staat de reviewscore van Tripadvisor (sterren, cijfer, aantal
+reviews). De cijfers staan in `src/data/reviews.json`.
+
+Automatisch bijwerken gaat via GitHub: de taak **Reviewscore bijwerken**
+(`.github/workflows/reviews.yml`) haalt elke ochtend de score op bij
+Tripadvisor en legt een wijziging vast. Daarvoor is één keer een sleutel nodig:
+
+1. Vraag op [tripadvisor.com/developers](https://www.tripadvisor.com/developers)
+   een sleutel aan voor de **Content API**. Kies bij de beperking van de sleutel
+   voor het domein `nz-seafoodbar.nl`.
+2. Zet die sleutel in GitHub bij *Settings › Secrets and variables › Actions*
+   als geheim met de naam `TRIPADVISOR_API_KEY`.
+
+**Logo van Tripadvisor.** Zet het officiële logobestand van Tripadvisor (te
+downloaden via je beheeromgeving bij Tripadvisor) in `src/assets/brand/` als
+`tripadvisor.svg`, en een witte versie als `tripadvisor-wit.svg`. Het logo
+staat dan vanzelf links van de sterren; zonder bestand blijft het bij de tekst.
+
+Zonder sleutel doet de taak niets en blijft de score staan zoals hij in het
+bestand staat; je kunt hem dan met de hand aanpassen. Zelf ophalen kan ook:
+`TRIPADVISOR_API_KEY=... node scripts/reviews.mjs`.
+
 ## Afhalen aan of uit
 
 De sectie Afhalen op de homepage staat voorlopig uit. Ze is bewaard: zet in

@@ -3,6 +3,7 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/nz-logo-wit.png';
 import { site, nav } from '../data/site';
+import ReviewScore from './ReviewScore.astro';
 
 const year = new Date().getFullYear();
 ---
@@ -16,6 +17,7 @@ const year = new Date().getFullYear();
           <a class="lnk" href={site.social.instagram} target="_blank" rel="noopener">Instagram</a>
           <a class="lnk" href={site.social.tripadvisor} target="_blank" rel="noopener">Tripadvisor</a>
         </div>
+        <ReviewScore tone="dark" compact />
       </div>
       <div class="footer__cols">
         <nav class="footer__col" aria-label="Voettekst">
