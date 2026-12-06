@@ -30,11 +30,12 @@ const { name, alt, label, sizes, priority = false, tone = 1, labelRight = false,
 const choice = photos[name];
 const image = findImage(choice?.file ?? name); // zonder koppeling: een bestand met de naam van de plek
 const video = choice?.video ? findVideo(choice.video) : undefined;
+const videoSmall = choice?.videoSmall ? findVideo(choice.videoSmall) : undefined;
 
 if (choice && !image) {
   throw new Error(`Foto "${choice.file}" (plek "${name}" in src/data/photos.ts) staat niet in src/assets/photos/.`);
 }
-if (choice?.video && !video) {
+if ((choice?.video && !video) || (choice?.videoSmall && !videoSmall)) {
   throw new Error(`Video "${choice.video}" (plek "${name}" in src/data/photos.ts) staat niet in src/assets/video/.`);
 }
 
@@ -57,11 +58,13 @@ const widths = image ? [480, 768, 1080, 1440, 1920].filter((w) => w < image.widt
       />
       {video && (
         <>
-          <video class="photo__video" data-video={video} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" />
+          <video class="photo__video" data-video={video} data-video-small={videoSmall} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" />
+          {choice?.pause !== false && (
           <button class="photo__pause" type="button" data-video-toggle aria-label="Video pauzeren" hidden>
             <svg class="icon-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5h2.2v9H2.5zm4.8 0h2.2v9H7.3z" fill="currentColor" /></svg>
             <svg class="icon-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.2 10.4 6 3 10.8z" fill="currentColor" /></svg>
           </button>
+          )}
         </>
       )}
     </div>

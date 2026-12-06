@@ -9,6 +9,8 @@
 //   "50% 50%" is het midden, "50% 70%" schuift de uitsnede naar beneden.
 // - `video` zet een video (zonder geluid) op de plek. De foto in `file` is dan
 //   het stilstaande beeld dat te zien is tot de video speelt.
+// - `videoSmall` is een kleinere versie van dezelfde video voor telefoons.
+// - `pause: false` laat de pauzeknop weg.
 //
 // Staat een plek hier niet in, dan toont de site een gemarkeerd leeg vlak.
 
@@ -17,6 +19,8 @@ export interface PhotoChoice {
   alt: string;
   position?: string;
   video?: string;
+  videoSmall?: string;
+  pause?: boolean;
 }
 
 const foto = {
@@ -38,7 +42,7 @@ const foto = {
   interieur: { file: 'interieur-restaurant', alt: 'Het interieur van NZ Seafoodbar: marmeren tafels, blauwe stoelen en een getekende kreeft op de muur' },
   team: { file: 'team-op-het-terras', alt: 'Vrolijke groep op het terras van NZ Seafoodbar tijdens carnaval in Den Bosch' },
   // video's: `file` is het stilstaande beeld
-  zalmSnijden: { file: 'video-zalm-snijden', video: 'zalm-snijden', alt: 'Een chef snijdt verse zalm in plakken' },
+  zalmSnijden: { file: 'video-zalm-snijden', video: 'zalm-snijden', videoSmall: 'zalm-snijden-klein', pause: false, alt: 'Een chef snijdt verse zalm in plakken' },
   tongBakken: { file: 'video-tong-in-de-pan', video: 'tong-in-de-pan', alt: 'Tong wordt in roomboter gebakken in de keuken van NZ Seafoodbar' },
 } satisfies Record<string, PhotoChoice>;
 
