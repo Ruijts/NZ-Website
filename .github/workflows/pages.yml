@@ -16,9 +16,11 @@ permissions:
   pages: write
   id-token: write
 
+# Eén publicatie tegelijk. Een nieuwe wacht tot de lopende klaar is, in plaats van die af te breken:
+# anders annuleren twee starts kort na elkaar elkaar.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   bouwen:
