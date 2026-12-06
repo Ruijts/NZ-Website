@@ -1,0 +1,45 @@
+---
+// De reviewscore van Google: sterren, het cijfer en het aantal reviews, met een link naar de reviews.
+// De cijfers staan in src/data/reviews.json en worden dagelijks bijgewerkt (zie README).
+import reviews from '../data/reviews.json';
+import { site } from '../data/site';
+
+interface Props {
+  /** "dark" voor op een donkerblauwe achtergrond. */
+  tone?: 'light' | 'dark';
+  /** Zonder het aantal reviews, voor krappe plekken. */
+  compact?: boolean;
+  class?: string;
+}
+const { tone = 'light', compact = false, class: className } = Astro.props;
+
+const rating = reviews.rating.toLocaleString('nl-NL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const count = reviews.count.toLocaleString('nl-NL');
+const fill = Math.round((reviews.rating / 5) * 1000) / 10;
+const star = 'M12 1.8l3.1 6.5 7 .9-5.2 4.9 1.4 7-6.3-3.5-6.3 3.5 1.4-7L1.9 9.2l7-.9z';
+---
+
+<a
+  class:list={['score', `score--${tone}`, className]}
+  href={site.mapsUrl}
+  target="_blank"
+  rel="noopener"
+  aria-label={`${rating} van de 5 sterren op Google, op basis van ${count} reviews. Bekijk de reviews op Google.`}
+>
+  <span class="score__stars" style={`--fill: ${fill}%`} aria-hidden="true">
+    {
+      ['score__empty', 'score__full'].map((layer) => (
+        <span class={layer}>
+          <svg viewBox="0 0 120 24" width="90" height="18">
+            {[0, 1, 2, 3, 4].map((n) => (
+              <path d={star} transform={`translate(${n * 24} 0)`} fill="currentColor" />
+            ))}
+          </svg>
+        </span>
+      ))
+    }
+  </span>
+  <span class="score__text" aria-hidden="true">
+    <strong>{rating}</strong> op Google{!compact && <span class="score__count"> · {count} reviews</span>}
+  </span>
+</a>

@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Swoosh from '../components/Swoosh.astro';
 import Arrow from '../components/Arrow.astro';
+import ReviewScore from '../components/ReviewScore.astro';
 import OpeningHours from '../components/OpeningHours.astro';
 import logoWit from '../assets/brand/nz-logo-wit.png';
 import { site } from '../data/site';
@@ -35,6 +36,7 @@ const dishes = [
             <a class="btn btn--navy" href={site.reservations.hash} data-reserve><span class="t-long">Reserveer een tafel</span><span class="t-short">Reserveren</span></a>
             <a class="hero__link" href="/menu/"><span class="t-long">Bekijk de menukaart</span><span class="t-short">Menukaart</span><Arrow /></a>
           </div>
+          <ReviewScore class="hero__score fade fade--late" />
         </div>
         <Photo
           name="hero"

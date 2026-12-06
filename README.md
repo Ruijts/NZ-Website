@@ -38,6 +38,25 @@ npm run controle   # alles achter elkaar, zoals GitHub het ook doet
 Een prijs of openingstijd aanpassen doe je op één plek (`src/data/`). De pagina's,
 de voettekst en de gegevens voor Google volgen vanzelf.
 
+## Reviewscore van Google
+
+In de hero op de homepage, in de reserveerband op de vervolgpagina's en in de
+voettekst staat de reviewscore van Google (sterren, cijfer, aantal reviews).
+De cijfers staan in `src/data/reviews.json`.
+
+Automatisch bijwerken gaat via GitHub: de taak **Reviewscore bijwerken**
+(`.github/workflows/reviews.yml`) haalt elke ochtend de score op bij Google en
+legt een wijziging vast. Daarvoor is één keer een sleutel van Google nodig:
+
+1. Maak in [Google Cloud](https://console.cloud.google.com/) een project met
+   de **Places API (New)** aan en maak een API-sleutel.
+2. Zet die sleutel in GitHub bij *Settings › Secrets and variables › Actions*
+   als geheim met de naam `GOOGLE_PLACES_API_KEY`.
+
+Zonder sleutel doet de taak niets en blijft de score staan zoals hij in het
+bestand staat; je kunt hem dan met de hand aanpassen. Zelf ophalen kan ook:
+`GOOGLE_PLACES_API_KEY=... node scripts/reviews.mjs`.
+
 ## Afhalen aan of uit
 
 De sectie Afhalen op de homepage staat voorlopig uit. Ze is bewaard: zet in
