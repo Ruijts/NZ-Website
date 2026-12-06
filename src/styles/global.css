@@ -211,6 +211,7 @@ a:hover > .arrow { transform: translateX(6px); }
 .footer__head--space { margin-bottom: 14px; }
 .footer__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.14); font-size: 0.8125rem; }
 .footer__legal { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.footer__credit a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; }
 
 /* ---------- 5 homepage ---------- */
 .hero__wrap { position: relative; padding-block: clamp(32px, 4.4vw, 64px) clamp(36px, 4vw, 60px); }
