@@ -121,15 +121,20 @@ const dishes = [
     </div>
   </section>
 
-  <section class="takeaway on-navy" id="afhalen">
-    <div class="takeaway__copy">
-      <p class="eyebrow rv">Afhalen</p>
-      <h2 class="display d-m rv">Onze gerechten kunt u ook afhalen in het restaurant.</h2>
-      <Swoosh class="rv" />
-      <a class="btn btn--gold rv" href={site.orderUrl} target="_blank" rel="noopener"><span>Online bestellen</span></a>
-    </div>
-    <Photo name="afhalen" class="takeaway__photo zoom" tone="navy" labelRight alt="Visplateau om af te halen bij NZ Seafoodbar" label={'Foto\nEen visplateau of afhaalgerecht'} sizes="(max-width: 900px) 100vw, 55vw" />
-  </section>
+  {/* Afhalen: aan en uit te zetten met showTakeaway in src/data/site.ts */}
+  {
+    site.showTakeaway && (
+      <section class="takeaway on-navy" id="afhalen">
+        <div class="takeaway__copy">
+          <p class="eyebrow rv">Afhalen</p>
+          <h2 class="display d-m rv">Onze gerechten kunt u ook afhalen in het restaurant.</h2>
+          <Swoosh class="rv" />
+          <a class="btn btn--gold rv" href={site.orderUrl} target="_blank" rel="noopener"><span>Online bestellen</span></a>
+        </div>
+        <Photo name="afhalen" class="takeaway__photo zoom" tone="navy" labelRight alt="Visplateau om af te halen bij NZ Seafoodbar" label={'Foto\nEen visplateau of afhaalgerecht'} sizes="(max-width: 900px) 100vw, 55vw" />
+      </section>
+    )
+  }
 
   <section class="dishes" id="gerechten">
     <div class="container dishes__head">
