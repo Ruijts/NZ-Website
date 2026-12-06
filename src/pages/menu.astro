@@ -23,17 +23,23 @@ const euro = (amount: string) => (/^\d/.test(amount) ? `€ ${amount}` : amount)
   </section>
 
   <div class="container container--wide">
-    <div class="acc" data-accordion>
+    <div class="acc" data-accordion style={`--n: ${menu.length}`}>
+      <p class="acc__hint eyebrow">Kies een rubriek</p>
       {
         menu.map((panel, index) => (
           <section class:list={['acc__panel', { 'is-open': index === 0 }]} data-panel>
-            <h2 class="acc__h">
+            <h2 class="acc__h" style={`--i: ${index}`}>
               <button class="acc__tab" type="button" aria-expanded={index === 0 ? 'true' : 'false'} aria-controls={`kaart-${panel.id}`}>
                 <span class="acc__mark" aria-hidden="true"></span>
+                <span class="acc__num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                 <span class="acc__name">{panel.label}</span>
               </button>
             </h2>
             <div class="acc__body" id={`kaart-${panel.id}`}>
+              <div class="acc__title" aria-hidden="true">
+                <span class="acc__num">{String(index + 1).padStart(2, '0')}</span>
+                <span class="display d-l">{panel.label}</span>
+              </div>
               <div class="acc__cols">
                 {panel.groups.map((group) => (
                   <>
@@ -78,7 +84,9 @@ const euro = (amount: string) => (/^\d/.test(amount) ? `€ ${amount}` : amount)
 
 <script>
   // Eén rubriek tegelijk open. Zonder JavaScript staan alle rubrieken open onder elkaar.
+  const accordion = document.querySelector<HTMLElement>('[data-accordion]');
   const panels = [...document.querySelectorAll<HTMLElement>('[data-accordion] [data-panel]')];
+  const sideBySide = window.matchMedia('(min-width: 901px)');
 
   panels.forEach((panel) => {
     panel.querySelector('button')?.addEventListener('click', () => {
@@ -87,6 +95,12 @@ const euro = (amount: string) => (/^\d/.test(amount) ? `€ ${amount}` : amount)
         other.classList.toggle('is-open', open);
         other.querySelector('button')?.setAttribute('aria-expanded', String(open));
       });
+
+      // Staat het begin van de gekozen rubriek buiten beeld (de vorige was langer), scroll er dan naartoe.
+      const target = sideBySide.matches ? accordion : panel.querySelector<HTMLElement>('.acc__h');
+      if (target && target.getBoundingClientRect().top < 0) {
+        target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
     });
   });
 </script>

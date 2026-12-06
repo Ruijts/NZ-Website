@@ -78,12 +78,18 @@ stilstaande beeld) de regel `video: 'bestandsnaam'`. Video's spelen altijd
 zodat ze de pagina niet vertragen. Bezoekers kunnen de video pauzeren, en wie
 bewegend beeld heeft uitgezet of data bespaart, ziet alleen de foto.
 
-Lever een video aan als `.mp4` zonder geluidsspoor en zo klein mogelijk
-(richtlijn: hooguit 1,5 MB). Met ffmpeg:
+Een video is een `.mp4` zonder geluidsspoor. Voor een paginabrede video zijn
+er twee versies: een grote (1920 pixels breed) en een kleine voor telefoons
+(`videoSmall` in `photos.ts`). Met `pause: false` laat je de pauzeknop weg.
+Met ffmpeg:
 
 ```bash
-ffmpeg -i origineel.mp4 -an -c:v libx264 -crf 28 -preset slow -movflags +faststart src/assets/video/naam.mp4
-ffmpeg -i src/assets/video/naam.mp4 -frames:v 1 src/assets/photos/video-naam.jpg   # stilstaand beeld
+# groot, voor laptop en desktop
+ffmpeg -i origineel.mp4 -an -vf "scale=1920:-2:flags=lanczos" -c:v libx264 -crf 25 -preset slow -movflags +faststart src/assets/video/naam.mp4
+# klein, voor telefoons
+ffmpeg -i origineel.mp4 -an -vf "scale=960:-2:flags=lanczos" -c:v libx264 -crf 23 -preset slow -movflags +faststart src/assets/video/naam-klein.mp4
+# stilstaand beeld
+ffmpeg -i src/assets/video/naam.mp4 -frames:v 1 src/assets/photos/video-naam.jpg
 ```
 
 ## Snelheidscheck

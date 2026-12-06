@@ -76,7 +76,11 @@ if (videos.length > 0 && !saveData && !lessMotion && 'IntersectionObserver' in w
           video.pause();
           continue;
         }
-        if (!video.src && video.dataset.video) video.src = video.dataset.video;
+        if (!video.src && video.dataset.video) {
+          // telefoons krijgen de kleinere versie, als die er is
+          const small = window.matchMedia('(max-width: 700px)').matches ? video.dataset.videoSmall : undefined;
+          video.src = small ?? video.dataset.video;
+        }
         if (!stopped.has(video)) video.play().catch(() => undefined);
       }
     },
