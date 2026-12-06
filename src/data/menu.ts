@@ -2,7 +2,13 @@
 // de pagina /menu/ en de gegevens voor Google worden hieruit opgebouwd.
 //
 // Een prijs heeft een bedrag ("12,50") of de tekst "dagprijs", met eventueel
-// een woord ervoor ("half") of erachter ("per stuk", "p.p.").
+// een woord ervoor ("half", "glas", "fles") of erachter ("per stuk", "p.p.").
+
+/** De twee kaarten van het restaurant, in de volgorde waarin ze op de site staan. */
+export const cards = {
+  menu: 'Menukaart',
+  drank: 'Drank- & borrelkaart',
+} as const;
 
 export interface MenuPrice {
   before?: string;
@@ -26,6 +32,8 @@ export interface MenuGroup {
 export interface MenuPanel {
   id: string;
   label: string;
+  /** Op welke kaart de rubriek staat. */
+  card: keyof typeof cards;
   groups: MenuGroup[];
 }
 
@@ -33,6 +41,7 @@ export const menu: MenuPanel[] = [
   {
     "id": "vooraf",
     "label": "Vooraf",
+    "card": "menu",
     "groups": [
       {
         "title": "Starters",
@@ -125,6 +134,7 @@ export const menu: MenuPanel[] = [
   {
     "id": "oesters",
     "label": "Oesters & schelpdieren",
+    "card": "menu",
     "groups": [
       {
         "title": "Oesters",
@@ -135,6 +145,15 @@ export const menu: MenuPanel[] = [
             "prices": [
               {
                 "amount": "5,50",
+                "after": "per stuk"
+              }
+            ]
+          },
+          {
+            "name": "Oesters gegratineerd",
+            "prices": [
+              {
+                "amount": "6,50",
                 "after": "per stuk"
               }
             ]
@@ -211,6 +230,7 @@ export const menu: MenuPanel[] = [
   {
     "id": "voor",
     "label": "Voorgerechten",
+    "card": "menu",
     "groups": [
       {
         "title": "Voorgerechten",
@@ -317,6 +337,7 @@ export const menu: MenuPanel[] = [
   {
     "id": "vis",
     "label": "Vis",
+    "card": "menu",
     "groups": [
       {
         "title": "De zee geeft wat ze heeft",
@@ -441,6 +462,57 @@ export const menu: MenuPanel[] = [
         ]
       },
       {
+        "title": "Fish & chips",
+        "note": "Alle fish & chips worden geserveerd met salade, frietjes en ravigottesaus.",
+        "items": [
+          {
+            "name": "Naturel",
+            "description": "Krokante kabeljauwstukjes met gebakken zeekraal",
+            "prices": [
+              {
+                "amount": "22,50"
+              }
+            ]
+          },
+          {
+            "name": "Sticky kibbeling",
+            "description": "Krokante kabeljauwstukjes met gebakken zeekraal, omhuld met huisgemaakte oosterse saus",
+            "prices": [
+              {
+                "amount": "24,50"
+              }
+            ]
+          },
+          {
+            "name": "Lekkerbek",
+            "description": "Klassieke lekkerbek (staartstuk van kabeljauw) met krokante zeekraal en kappertjessaus",
+            "prices": [
+              {
+                "amount": "23,50"
+              }
+            ]
+          },
+          {
+            "name": "Crispy kabeljauw",
+            "description": "Met friet en salade",
+            "prices": [
+              {
+                "amount": "28,50"
+              }
+            ]
+          },
+          {
+            "name": "Oosterse saus",
+            "description": "Extra",
+            "prices": [
+              {
+                "amount": "2,50"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "title": "Menu van de chef",
         "note": "Laat u verrassen door onze chef. Een menu met wat de zee vandaag te bieden heeft, met zorg voor u bereid.",
         "items": [
@@ -474,7 +546,8 @@ export const menu: MenuPanel[] = [
   },
   {
     "id": "schaal",
-    "label": "Schaaldieren & plateaus",
+    "label": "Kreeft & plateaus",
+    "card": "menu",
     "groups": [
       {
         "title": "Schaaldieren",
@@ -617,7 +690,8 @@ export const menu: MenuPanel[] = [
   },
   {
     "id": "pasta",
-    "label": "Pasta, salades, fish & chips",
+    "label": "Pasta & salades",
+    "card": "menu",
     "groups": [
       {
         "title": "Pasta’s",
@@ -709,63 +783,13 @@ export const menu: MenuPanel[] = [
             ]
           }
         ]
-      },
-      {
-        "title": "Fish & chips",
-        "note": "Alle fish & chips worden geserveerd met salade, frietjes en ravigottesaus.",
-        "items": [
-          {
-            "name": "Naturel",
-            "description": "Krokante kabeljauwstukjes met gebakken zeekraal",
-            "prices": [
-              {
-                "amount": "22,50"
-              }
-            ]
-          },
-          {
-            "name": "Sticky kibbeling",
-            "description": "Krokante kabeljauwstukjes met gebakken zeekraal, omhuld met huisgemaakte oosterse saus",
-            "prices": [
-              {
-                "amount": "24,50"
-              }
-            ]
-          },
-          {
-            "name": "Lekkerbek",
-            "description": "Klassieke lekkerbek (staartstuk van kabeljauw) met krokante zeekraal en kappertjessaus",
-            "prices": [
-              {
-                "amount": "23,50"
-              }
-            ]
-          },
-          {
-            "name": "Crispy kabeljauw",
-            "description": "Met friet en salade",
-            "prices": [
-              {
-                "amount": "28,50"
-              }
-            ]
-          },
-          {
-            "name": "Oosterse saus",
-            "description": "Extra",
-            "prices": [
-              {
-                "amount": "2,50"
-              }
-            ]
-          }
-        ]
       }
     ]
   },
   {
     "id": "broodjes",
-    "label": "Broodjes & desserts",
+    "label": "Broodjes",
+    "card": "menu",
     "groups": [
       {
         "title": "Broodjes",
@@ -881,7 +905,14 @@ export const menu: MenuPanel[] = [
             ]
           }
         ]
-      },
+      }
+    ]
+  },
+  {
+    "id": "desserts",
+    "label": "Desserts",
+    "card": "menu",
+    "groups": [
       {
         "title": "Desserts",
         "items": [
@@ -914,6 +945,870 @@ export const menu: MenuPanel[] = [
             "prices": [
               {
                 "amount": "12,50"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "borrel",
+    "label": "Borrel",
+    "card": "drank",
+    "groups": [
+      {
+        "title": "Borrel",
+        "items": [
+          {
+            "name": "Oesters Gillardeau",
+            "prices": [
+              {
+                "amount": "5,50",
+                "after": "per stuk"
+              }
+            ]
+          },
+          {
+            "name": "Zeekraalbrood met dipjes",
+            "prices": [
+              {
+                "amount": "12,50"
+              }
+            ]
+          },
+          {
+            "name": "Hollandse garnalenkroketjes, 6 stuks",
+            "prices": [
+              {
+                "amount": "12,50"
+              }
+            ]
+          },
+          {
+            "name": "Brioche met paling, 1 stuk",
+            "prices": [
+              {
+                "amount": "12,50"
+              }
+            ]
+          },
+          {
+            "name": "Garnalen piri piri",
+            "description": "Wilde Argentijnse garnalen, gepeld",
+            "prices": [
+              {
+                "amount": "14,50"
+              }
+            ]
+          },
+          {
+            "name": "Crevettes rosé, 6 stuks",
+            "prices": [
+              {
+                "amount": "17,50"
+              }
+            ]
+          },
+          {
+            "name": "Kibbeling, 6 stuks",
+            "description": "Met saus en gefrituurde zeekraal",
+            "prices": [
+              {
+                "amount": "12,50"
+              }
+            ]
+          },
+          {
+            "name": "Sticky kibbeling, 6 stuks",
+            "description": "Omhuld met huisgemaakte oosterse saus",
+            "prices": [
+              {
+                "amount": "14,50"
+              }
+            ]
+          },
+          {
+            "name": "Pankogarnalen, 6 stuks",
+            "prices": [
+              {
+                "amount": "9,75"
+              }
+            ]
+          },
+          {
+            "name": "Schaaltje octopus",
+            "description": "Zacht gegaard in kruidenolie",
+            "prices": [
+              {
+                "amount": "17,50"
+              }
+            ]
+          },
+          {
+            "name": "Tataki van zalm en tonijn",
+            "prices": [
+              {
+                "amount": "19,50"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wijn",
+    "label": "Wijn",
+    "card": "drank",
+    "groups": [
+      {
+        "title": "Witte wijn",
+        "items": [
+          {
+            "name": "Salcuta Sauvignon Blanc",
+            "description": "Bloemig, fris, groene appel · Moldavië",
+            "prices": [
+              {
+                "before": "glas",
+                "amount": "6,25"
+              },
+              {
+                "before": "fles",
+                "amount": "32,50"
+              }
+            ]
+          },
+          {
+            "name": "Weingut Frey Pinot Gris",
+            "description": "Fris, elegant en fruitig · Duitsland, Rheinhessen",
+            "prices": [
+              {
+                "before": "glas",
+                "amount": "6,75"
+              },
+              {
+                "before": "fles",
+                "amount": "32,50"
+              }
+            ]
+          },
+          {
+            "name": "Villa Wolf Pinot Gris",
+            "description": "Elegant, fris en wit fruit · Duitsland, Pfalz",
+            "prices": [
+              {
+                "before": "glas",
+                "amount": "7,50"
+              },
+              {
+                "before": "fles",
+                "amount": "36,00"
+              }
+            ]
+          },
+          {
+            "name": "Adalia Verdejo Toro",
+            "description": "Venkel, fris, subtiel hout · Spanje, Toro",
+            "prices": [
+              {
+                "before": "glas",
+                "amount": "7,50"
+              },
+              {
+                "before": "fles",
+                "amount": "36,00"
+              }
+            ]
+          },
+          {
+            "name": "Tellas Vermentino",
+            "description": "Vol, geel boomfruit en fijne kruidigheid · Italië, Sardinië",
+            "prices": [
+              {
+                "before": "glas",
+                "amount": "7,75"
+              },
+              {
+                "before": "fles",
+                "amount": "37,50"
+              }
+            ]
+          },
+          {
+            "name": "Le Prestige Chardonnay",
+            "description": "Hout, vol, romig · Frankrijk, Rhône / Languedoc",
+            "prices": [
+              {
+                "before": "glas",
+                "amount": "9,50"
+              },
+              {
+                "before": "fles",
+                "amount": "46,00"
+              }
+            ]
+          },
+          {
+            "name": "Le Fay d’Homme Muscadet",
+            "description": "Witte perzik, tropisch fruit, zacht · Frankrijk, Loire",
+            "prices": [
+              {
+                "before": "fles",
+                "amount": "49,50"
+              }
+            ]
+          },
+          {
+            "name": "Domaine Savary Chablis",
+            "description": "Sappig, fruit en mineraalrijk · Frankrijk, Bourgogne",
+            "prices": [
+              {
+                "before": "fles",
+                "amount": "72,50"
+              }
+            ]
+          },
+          {
+            "name": "Latour-Labille Meursault",
+            "description": "Puur, elegant, met tonen van vanille · Frankrijk, Bourgogne",
+            "prices": [
+              {
+                "before": "fles",
+                "amount": "145,00"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Bernardus wit",
+        "items": [
+          {
+            "name": "Bernardus Sauvignon Blanc",
+            "description": "Fris, tropisch fruit · Californië, Monterey County",
+            "prices": [
+              {
+                "before": "glas",
+                "amount": "12,00"
+              },
+              {
+                "before": "fles",
+                "amount": "58,00"
+              }
+            ]
+          },
+          {
+            "name": "Bernardus Chardonnay",
+            "description": "Vet, hout, vanille · Californië, Monterey County",
+            "prices": [
+              {
+                "before": "glas",
+                "amount": "13,50"
+              },
+              {
+                "before": "fles",
+                "amount": "65,00"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Rosé",
+        "items": [
+          {
+            "name": "Château de Berne",
+            "description": "Fris, droog, bloemig · grenache, syrah, merlot · Frankrijk",
+            "prices": [
+              {
+                "before": "glas",
+                "amount": "8,50"
+              },
+              {
+                "before": "fles",
+                "amount": "42,50"
+              }
+            ]
+          },
+          {
+            "name": "Salcuta Pinot Gris Blush",
+            "description": "Fris, droog, bloemig · Moldavië",
+            "prices": [
+              {
+                "before": "glas",
+                "amount": "6,75"
+              },
+              {
+                "before": "fles",
+                "amount": "32,50"
+              }
+            ]
+          },
+          {
+            "name": "Bernardus Cinsault Grenache",
+            "description": "Fris, vol, mineraalrijk · Frankrijk, Provence",
+            "prices": [
+              {
+                "before": "glas",
+                "amount": "13,00"
+              },
+              {
+                "before": "fles",
+                "amount": "59,50"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Rood",
+        "items": [
+          {
+            "name": "Salcuta Pinot Noir",
+            "description": "Fruit, soepel · Moldavië",
+            "prices": [
+              {
+                "before": "glas",
+                "amount": "9,50"
+              },
+              {
+                "before": "fles",
+                "amount": "46,00"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Mousserend",
+        "items": [
+          {
+            "name": "Cava Pere Ventura",
+            "description": "Fris, rijpe appel, mineraalrijk · Spanje, Penedès",
+            "prices": [
+              {
+                "before": "glas",
+                "amount": "8,75"
+              },
+              {
+                "before": "fles",
+                "amount": "42,50"
+              }
+            ]
+          },
+          {
+            "name": "Champagne Drappier",
+            "description": "Licht, vettig, fruit · Frankrijk, Champagne",
+            "prices": [
+              {
+                "before": "glas",
+                "amount": "17,50"
+              },
+              {
+                "before": "½ fles",
+                "amount": "45,00"
+              },
+              {
+                "before": "fles",
+                "amount": "90,00"
+              }
+            ]
+          },
+          {
+            "name": "Champagne Bollinger",
+            "description": "Toast, vanille, mineraalrijk · Frankrijk, Champagne",
+            "prices": [
+              {
+                "before": "glas",
+                "amount": "22,50"
+              },
+              {
+                "before": "½ fles",
+                "amount": "58,00"
+              },
+              {
+                "before": "fles",
+                "amount": "110,00"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Alcoholvrij",
+        "items": [
+          {
+            "name": "Riesling",
+            "prices": [
+              {
+                "before": "glas",
+                "amount": "6,75"
+              },
+              {
+                "before": "fles",
+                "amount": "32,50"
+              }
+            ]
+          },
+          {
+            "name": "Vendôme Mademoiselle 0.0, 20 cl",
+            "prices": [
+              {
+                "before": "fles",
+                "amount": "8,75"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dranken",
+    "label": "Bier, fris & koffie",
+    "card": "drank",
+    "groups": [
+      {
+        "title": "Bier van de tap",
+        "items": [
+          {
+            "name": "Swinckels",
+            "prices": [
+              {
+                "amount": "3,90"
+              }
+            ]
+          },
+          {
+            "name": "Swinckels, 0,5 l",
+            "prices": [
+              {
+                "amount": "7,80"
+              }
+            ]
+          },
+          {
+            "name": "Weihenstephaner, 0,3 l",
+            "prices": [
+              {
+                "amount": "5,90"
+              }
+            ]
+          },
+          {
+            "name": "Weihenstephaner, 0,5 l",
+            "prices": [
+              {
+                "amount": "9,25"
+              }
+            ]
+          },
+          {
+            "name": "Wisseltap",
+            "prices": [
+              {
+                "amount": "vraag de bediening"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Speciaalbier",
+        "items": [
+          {
+            "name": "Cornet Oaked Blond",
+            "prices": [
+              {
+                "amount": "5,50"
+              }
+            ]
+          },
+          {
+            "name": "La Trappe Blond",
+            "prices": [
+              {
+                "amount": "6,50"
+              }
+            ]
+          },
+          {
+            "name": "La Trappe Dubbel",
+            "prices": [
+              {
+                "amount": "6,50"
+              }
+            ]
+          },
+          {
+            "name": "La Trappe Tripel",
+            "prices": [
+              {
+                "amount": "6,75"
+              }
+            ]
+          },
+          {
+            "name": "Le Fort Tripel",
+            "prices": [
+              {
+                "amount": "8,25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "0%-bieren",
+        "items": [
+          {
+            "name": "Swinckels 0.0",
+            "prices": [
+              {
+                "amount": "4,25"
+              }
+            ]
+          },
+          {
+            "name": "Radler 0.0",
+            "prices": [
+              {
+                "amount": "4,25"
+              }
+            ]
+          },
+          {
+            "name": "Cornet Oaked 0.0",
+            "prices": [
+              {
+                "amount": "6,50"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Water",
+        "items": [
+          {
+            "name": "Chaudfontaine still",
+            "prices": [
+              {
+                "amount": "3,90"
+              }
+            ]
+          },
+          {
+            "name": "Chaudfontaine sparkling",
+            "prices": [
+              {
+                "amount": "3,90"
+              }
+            ]
+          },
+          {
+            "name": "Chaudfontaine still, 0,75 l",
+            "prices": [
+              {
+                "amount": "6,75"
+              }
+            ]
+          },
+          {
+            "name": "Chaudfontaine sparkling, 0,75 l",
+            "prices": [
+              {
+                "amount": "6,75"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Sappen",
+        "items": [
+          {
+            "name": "Verse jus d’orange",
+            "prices": [
+              {
+                "amount": "4,50"
+              }
+            ]
+          },
+          {
+            "name": "Appelsap",
+            "prices": [
+              {
+                "amount": "4,50"
+              }
+            ]
+          },
+          {
+            "name": "Tomatensap",
+            "prices": [
+              {
+                "amount": "4,50"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Fris",
+        "items": [
+          {
+            "name": "Coca-Cola",
+            "prices": [
+              {
+                "amount": "3,90"
+              }
+            ]
+          },
+          {
+            "name": "Coca-Cola Zero",
+            "prices": [
+              {
+                "amount": "3,90"
+              }
+            ]
+          },
+          {
+            "name": "Fanta",
+            "prices": [
+              {
+                "amount": "3,90"
+              }
+            ]
+          },
+          {
+            "name": "Sprite",
+            "prices": [
+              {
+                "amount": "3,90"
+              }
+            ]
+          },
+          {
+            "name": "Fristi",
+            "prices": [
+              {
+                "amount": "3,90"
+              }
+            ]
+          },
+          {
+            "name": "Cassis",
+            "prices": [
+              {
+                "amount": "3,90"
+              }
+            ]
+          },
+          {
+            "name": "Rivella",
+            "prices": [
+              {
+                "amount": "3,90"
+              }
+            ]
+          },
+          {
+            "name": "Fuze Tea Sparkling",
+            "prices": [
+              {
+                "amount": "3,90"
+              }
+            ]
+          },
+          {
+            "name": "Fuze Tea Green",
+            "prices": [
+              {
+                "amount": "3,90"
+              }
+            ]
+          },
+          {
+            "name": "Royal Bliss Tonic",
+            "prices": [
+              {
+                "amount": "3,90"
+              }
+            ]
+          },
+          {
+            "name": "Royal Bliss Ginger Beer",
+            "prices": [
+              {
+                "amount": "3,90"
+              }
+            ]
+          },
+          {
+            "name": "Royal Bliss Ginger Ale",
+            "prices": [
+              {
+                "amount": "3,90"
+              }
+            ]
+          },
+          {
+            "name": "Royal Bliss Bitter Lemon",
+            "prices": [
+              {
+                "amount": "3,90"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Koffie",
+        "items": [
+          {
+            "name": "Koffie compleet",
+            "prices": [
+              {
+                "amount": "4,25"
+              }
+            ]
+          },
+          {
+            "name": "Espresso",
+            "prices": [
+              {
+                "amount": "4,00"
+              }
+            ]
+          },
+          {
+            "name": "Espresso macchiato",
+            "prices": [
+              {
+                "amount": "4,25"
+              }
+            ]
+          },
+          {
+            "name": "Dubbele espresso",
+            "prices": [
+              {
+                "amount": "4,75"
+              }
+            ]
+          },
+          {
+            "name": "Cappuccino",
+            "prices": [
+              {
+                "amount": "4,75"
+              }
+            ]
+          },
+          {
+            "name": "Flat white",
+            "prices": [
+              {
+                "amount": "4,75"
+              }
+            ]
+          },
+          {
+            "name": "Koffie verkeerd",
+            "prices": [
+              {
+                "amount": "4,75"
+              }
+            ]
+          },
+          {
+            "name": "Latte macchiato",
+            "prices": [
+              {
+                "amount": "4,75"
+              }
+            ]
+          },
+          {
+            "name": "Decafé",
+            "prices": [
+              {
+                "amount": "4,25"
+              }
+            ]
+          },
+          {
+            "name": "Decafé cappuccino",
+            "prices": [
+              {
+                "amount": "4,75"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Speciale koffie",
+        "items": [
+          {
+            "name": "Irish coffee",
+            "prices": [
+              {
+                "amount": "12,50"
+              }
+            ]
+          },
+          {
+            "name": "French coffee",
+            "prices": [
+              {
+                "amount": "12,50"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Thee & chocomel",
+        "items": [
+          {
+            "name": "Thee",
+            "prices": [
+              {
+                "amount": "4,25"
+              }
+            ]
+          },
+          {
+            "name": "Verse muntthee",
+            "prices": [
+              {
+                "amount": "4,50"
+              }
+            ]
+          },
+          {
+            "name": "Verse gemberthee",
+            "prices": [
+              {
+                "amount": "4,50"
+              }
+            ]
+          },
+          {
+            "name": "Warme chocomel",
+            "prices": [
+              {
+                "amount": "4,75"
+              }
+            ]
+          },
+          {
+            "name": "Slagroom",
+            "prices": [
+              {
+                "amount": "0,75"
               }
             ]
           }

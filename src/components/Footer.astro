@@ -33,6 +33,7 @@ const year = new Date().getFullYear();
           <address>
             {site.address.street}<br /><span class="nowrap">{site.address.postalCode} {site.address.city}</span>
           </address>
+          <span class="footer__note">{site.parking.short}</span>
           <a class="lnk" href={site.mapsUrl} target="_blank" rel="noopener">Route plannen</a>
         </div>
       </div>

@@ -2,15 +2,30 @@
 import Base from '../layouts/Base.astro';
 import Swoosh from '../components/Swoosh.astro';
 import ReserveBand from '../components/ReserveBand.astro';
-import { menu } from '../data/menu';
+import { menu, cards } from '../data/menu';
 import { menuSchema, breadcrumbSchema } from '../lib/seo';
 
 const euro = (amount: string) => (/^\d/.test(amount) ? `€ ${amount}` : amount);
+
+// Plaats van elke regel in de inhoudsopgave (desktop): een kopje per kaart, dan de rubrieken.
+const TAB = 52;
+const HEAD = 56;
+let offset = 0;
+const rows = menu.map((panel, index) => {
+  const startsCard = index === 0 || menu[index - 1].card !== panel.card;
+  const head = startsCard ? offset : undefined;
+  if (startsCard) offset += HEAD;
+  const top = offset;
+  offset += TAB;
+  return { head, top };
+});
+const total = offset;
+const place = (top: number, height: number) => `--y: ${top}px; --rest: ${total - top - height}px`;
 ---
 
 <Base
   title="Menukaart | NZ Seafoodbar Den Bosch"
-  description="De menukaart van NZ Seafoodbar in Den Bosch: oesters, kreeft, fruits de mer, verse vis van de dag, pasta's, salades en fish & chips. Voor lunch en diner."
+  description="De menukaart van NZ Seafoodbar in Den Bosch: oesters, kreeft, fruits de mer, verse vis van de dag, pasta's, salades en fish & chips. Met de wijn- en borrelkaart."
   active="menu"
   schema={[menuSchema(menu), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Menukaart', path: '/menu/' }])]}
 >
@@ -23,12 +38,15 @@ const euro = (amount: string) => (/^\d/.test(amount) ? `€ ${amount}` : amount)
   </section>
 
   <div class="container container--wide">
-    <div class="acc" data-accordion style={`--n: ${menu.length}`}>
-      <p class="acc__hint eyebrow">Kies een rubriek</p>
+    <div class="acc" data-accordion>
       {
         menu.map((panel, index) => (
+          <>
+          {rows[index].head !== undefined && (
+            <p class="acc__hint eyebrow" style={place(rows[index].head ?? 0, HEAD)}>{cards[panel.card]}</p>
+          )}
           <section class:list={['acc__panel', { 'is-open': index === 0 }]} data-panel>
-            <h2 class="acc__h" style={`--i: ${index}`}>
+            <h2 class="acc__h" style={place(rows[index].top, TAB)}>
               <button class="acc__tab" type="button" aria-expanded={index === 0 ? 'true' : 'false'} aria-controls={`kaart-${panel.id}`}>
                 <span class="acc__mark" aria-hidden="true"></span>
                 <span class="acc__num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
@@ -73,6 +91,7 @@ const euro = (amount: string) => (/^\d/.test(amount) ? `€ ${amount}` : amount)
               </div>
             </div>
           </section>
+          </>
         ))
       }
     </div>

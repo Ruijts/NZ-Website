@@ -55,6 +55,10 @@ import { breadcrumbSchema } from '../lib/seo';
             <a class="lnk" href={site.phone.href}>{site.phone.display}</a>
             <a class="lnk" href={`mailto:${site.email}`}>{site.email}</a>
           </div>
+          <div class="fact fact--wide">
+            <span class="eyebrow">Parkeren</span>
+            <span>{site.parking.text} <span class="nowrap">{site.address.city}</span>.</span>
+          </div>
         </div>
       </div>
     </div>

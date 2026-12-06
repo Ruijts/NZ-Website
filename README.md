@@ -23,8 +23,8 @@ npm run controle   # alles achter elkaar, zoals GitHub het ook doet
 
 | Map of bestand | Inhoud |
 | --- | --- |
-| `src/data/site.ts` | Adres, telefoon, openingstijden, links, de melding bovenaan, vacatures |
-| `src/data/menu.ts` | De volledige menukaart met prijzen |
+| `src/data/site.ts` | Adres, parkeren, telefoon, openingstijden, links, de melding bovenaan, vacatures |
+| `src/data/menu.ts` | De menukaart en de drank- en borrelkaart: rubrieken, gerechten en prijzen |
 | `src/pages/` | Eén bestand per pagina: `index` (home), `menu`, `over`, `galerij`, `vacatures`, `404` |
 | `src/components/` | Onderdelen die op meer pagina's terugkomen (menubalk, voettekst, foto, openingstijden) |
 | `src/styles/global.css` | Alle opmaak, kleuren en animaties |

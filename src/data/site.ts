@@ -17,6 +17,12 @@ export const site = {
     country: 'NL',
   },
   mapsUrl: 'https://maps.app.goo.gl/DztZ3PBg97YvVbei7',
+  // Staat overal waar het adres staat: home, Over ons en de voettekst.
+  parking: {
+    // de plaatsnaam komt er op de pagina achter en blijft op één regel
+    text: 'Gemakkelijk in de parkeergarage van station',
+    short: 'Parkeren: garage van het station',
+  },
   social: {
     instagram: 'https://www.instagram.com/nz.seafood.bar/',
     tripadvisor:
