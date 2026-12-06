@@ -17,6 +17,10 @@ export const site = {
     country: 'NL',
   },
   mapsUrl: 'https://maps.app.goo.gl/DztZ3PBg97YvVbei7',
+  // De kaart op Over ons: Google Maps, gezocht op naam en adres van het restaurant.
+  mapEmbedUrl: `https://www.google.com/maps?q=${encodeURIComponent("NZ Seafoodbar, Stationsplein 81-83, 5211 BM 's-Hertogenbosch")}&z=16&hl=nl&output=embed`,
+  // Waar Google Maps het restaurant aanwijst.
+  geo: { latitude: 51.6907031, longitude: 5.2954621 },
   // Staat overal waar het adres staat: home, Over ons en de voettekst.
   parking: {
     // de plaatsnaam komt er op de pagina achter en blijft op één regel

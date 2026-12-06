@@ -5,13 +5,14 @@ import Photo from '../components/Photo.astro';
 import Arrow from '../components/Arrow.astro';
 import OpeningHours from '../components/OpeningHours.astro';
 import ReserveBand from '../components/ReserveBand.astro';
+import Swoosh from '../components/Swoosh.astro';
 import { site } from '../data/site';
 import { breadcrumbSchema } from '../lib/seo';
 ---
 
 <Base
   title="Over ons, openingstijden en route | NZ Seafoodbar"
-  description="Het verhaal van NZ Seafoodbar, het visrestaurant naast station Den Bosch. Met openingstijden, adres, route en contactgegevens."
+  description="Het verhaal van NZ Seafoodbar in Den Bosch en eigenaar Nico Zwarthoed, die al zijn hele leven in de vis werkt. Met openingstijden, adres, route en parkeren."
   active="over"
   schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Over ons', path: '/over/' }])]}
 >
@@ -23,13 +24,55 @@ import { breadcrumbSchema } from '../lib/seo';
     <div class="container about__intro">
       <h2 class="display d-s rv">Verse zeevruchten, met zorg gekozen en met aandacht geserveerd.</h2>
       <div class="about__text rv">
-        <p class="text">Bij NZ Seafoodbar draait alles om verse zeevruchten. Onze koks werken elke dag met de meest verse vis, schaal- en schelpdieren: duurzaam ingekocht, met een herkomst die wij kennen.</p>
-        <p class="text">U bent welkom in een gastvrije, stijlvolle omgeving. Voor een intiem diner, een lunch met vrienden of iets om te vieren.</p>
+        <p class="text">Bij NZ Seafoodbar draait alles om vis, schaal- en schelpdieren van de beste kwaliteit. Onze koks werken elke dag met dagverse producten: duurzaam ingekocht, met een herkomst die wij kennen.</p>
+        <p class="text">U bent welkom in een gastvrije, stijlvolle omgeving naast het station van Den Bosch. Voor een lunch met vrienden, een diner voor twee of iets om te vieren.</p>
       </div>
     </div>
-    <div class="container about__photos">
+  </section>
+
+  <section class="owner on-navy">
+    <div class="container owner__inner">
+      <div class="owner__head rv">
+        <p class="eyebrow">De eigenaar</p>
+        <h2 class="display d-m">Nico Zwarthoed, een leven lang in de vis.</h2>
+        <Swoosh />
+      </div>
+      <div class="owner__text rv">
+        <p class="text">NZ Seafoodbar is het restaurant van Nico Zwarthoed. Hij werkt al zijn hele leven in de vis en had door de jaren heen verschillende visbedrijven en viswinkels.</p>
+        <p class="text">Wie zo lang met vis werkt, herkent kwaliteit meteen en neemt met minder geen genoegen. Al die ervaring en kennis zit in dit restaurant: in wat wij inkopen, in hoe wij het bereiden en in wat er bij u op tafel komt.</p>
+      </div>
+      <p class="owner__quote display rv">Beter en verser krijgt u vis nergens.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container about__photos about__photos--top">
       <Photo name="over-1" class="wipe" alt="De keuken van NZ Seafoodbar" label={'Foto, liggend\nDe keuken of de vitrine'} sizes="(max-width: 900px) 92vw, 52vw" />
       <Photo name="over-2" class="wipe" tone={2} alt="Het team van NZ Seafoodbar" label={'Foto, staand\nOns team'} sizes="(max-width: 900px) 92vw, 32vw" />
+    </div>
+    <div class="container promise">
+      <div class="promise__head rv">
+        <p class="eyebrow">Onze keuken</p>
+        <h2 class="display d-s">Wat u van ons mag verwachten.</h2>
+      </div>
+      <div class="promise__items">
+        <div class="promise__item rv">
+          <h3>De zee geeft wat ze heeft</h3>
+          <Swoosh small />
+          <p class="text">Wat wij serveren, hangt af van de aanvoer. Daarom wisselt de vis van de dag en rekenen wij voor sommige gerechten een dagprijs.</p>
+        </div>
+        <div class="promise__item rv">
+          <h3>Puur bereid</h3>
+          <Swoosh small />
+          <p class="text">Goede vis heeft weinig nodig. Van oesters en fruits de mer tot kreeft en tong: onze koks bereiden alles met zorg, zodat u de vis zelf proeft.</p>
+        </div>
+        <div class="promise__item rv">
+          <h3>Gastvrij tot in de puntjes</h3>
+          <Swoosh small />
+          <p class="text">Topkwaliteit vraagt om service die daarbij past. U kunt bij ons terecht voor lunch en diner, of voor een borrel met oesters en een goed glas wijn.</p>
+        </div>
+      </div>
+      <a class="more rv" href="/menu/"><span>Bekijk de menukaart</span><Arrow /></a>
     </div>
   </section>
 
@@ -41,9 +84,16 @@ import { breadcrumbSchema } from '../lib/seo';
         <OpeningHours class="hours--large" />
       </div>
       <div class="find__place rv">
-        <a class="photo photo--empty find__map" href={site.mapsUrl} target="_blank" rel="noopener" aria-label="Open de locatie van NZ Seafoodbar in Google Maps">
-          <span class="photo__label">{'Kaart\nGoogle Maps, Stationsplein 81–83'}</span>
-        </a>
+        {/* De kaart laadt pas als hij bijna in beeld komt, zodat hij de pagina niet vertraagt. */}
+        <div class="find__map">
+          <iframe
+            src={site.mapEmbedUrl}
+            title="Kaart met de locatie van NZ Seafoodbar aan het Stationsplein in 's-Hertogenbosch"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          />
+        </div>
         <div class="find__facts">
           <div class="fact">
             <span class="eyebrow">Adres</span>

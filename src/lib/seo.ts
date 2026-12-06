@@ -44,6 +44,7 @@ export function restaurantSchema() {
       addressRegion: site.address.region,
       addressCountry: site.address.country,
     },
+    geo: { '@type': 'GeoCoordinates', latitude: site.geo.latitude, longitude: site.geo.longitude },
     hasMap: site.mapsUrl,
     openingHoursSpecification: openingHours(),
     menu: absoluteUrl('/menu/'),
