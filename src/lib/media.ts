@@ -21,3 +21,8 @@ export function isWide(file: string): boolean {
   const image = findImage(file);
   return image ? image.width >= image.height : true;
 }
+
+/** De breedtes waarin een foto wordt aangeboden: nooit groter dan het origineel. */
+export function photoWidths(image: ImageMetadata): number[] {
+  return [480, 768, 1080, 1440, 1920].filter((w) => w < image.width).concat(image.width);
+}

@@ -111,6 +111,8 @@ Een foto toevoegen of wisselen:
 
 - **Galerij**: de lijst `gallery` in hetzelfde bestand bepaalt welke foto's er
   staan en in welke volgorde. Liggend of staand volgt uit de foto zelf.
+  Een tik op een foto opent hem groot; bladeren kan met de pijltjes, de
+  pijltjestoetsen of door te vegen. Daar hoef je niets voor in te stellen.
 - **Uitsnede**: past een foto niet precies in de plek, dan wordt hij bijgesneden.
   Met `position` (bijvoorbeeld `'50% 70%'`) kies je welk deel in beeld blijft.
 - **Lege plek**: staat een plek niet in `photos.ts`, dan toont de site een

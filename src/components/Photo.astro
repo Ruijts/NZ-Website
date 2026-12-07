@@ -8,7 +8,7 @@
 // komt (zie src/scripts/site.ts). Tot die tijd is de foto te zien.
 import { Picture } from 'astro:assets';
 import { photos } from '../data/photos';
-import { findImage, findVideo } from '../lib/media';
+import { findImage, findVideo, photoWidths } from '../lib/media';
 
 interface Props {
   /** Naam van de plek, zoals in src/data/photos.ts (bijvoorbeeld "hero"). */
@@ -39,8 +39,7 @@ if ((choice?.video && !video) || (choice?.videoSmall && !videoSmall)) {
   throw new Error(`Video "${choice.video}" (plek "${name}" in src/data/photos.ts) staat niet in src/assets/video/.`);
 }
 
-// Nooit groter aanbieden dan het origineel.
-const widths = image ? [480, 768, 1080, 1440, 1920].filter((w) => w < image.width).concat(image.width) : [];
+const widths = image ? photoWidths(image) : [];
 ---
 
 {
