@@ -3,10 +3,12 @@
 # Werkt pas als de geheime sleutel INSTAGRAM_TOKEN is ingesteld (zie README).
 name: Instagram bijwerken
 
+# De pagina Social staat voorlopig uit, dus de taak draait nu alleen als je hem met de hand
+# start. Haal bij het aanzetten de # weg voor de drie regels van `schedule`.
 on:
-  schedule:
-    - cron: '23 5-21/2 * * *' # om de twee uur, overdag en 's avonds
-    - cron: '41 3 1,15 * *' # twee keer per maand: ook de sleutel verlengen
+  # schedule:
+  #   - cron: '23 5-21/2 * * *' # om de twee uur, overdag en 's avonds
+  #   - cron: '41 3 1,15 * *' # twee keer per maand: ook de sleutel verlengen
   workflow_dispatch:
 
 permissions:
