@@ -18,7 +18,7 @@ import puppeteer from 'puppeteer-core';
 import { Launcher } from 'chrome-launcher';
 
 const DIST = new URL('../dist/', import.meta.url).pathname;
-const PAGES = ['/', '/menu/', '/over/', '/galerij/', '/vacatures/'];
+const PAGES = ['/', '/menu/', '/over/', '/galerij/', '/social/', '/vacatures/'];
 const WIDTHS = [320, 360, 375, 390, 414, 480, 600, 601, 768, 820, 900, 901, 1024, 1160, 1161, 1280, 1366, 1440, 1536, 1680, 1920, 2032, 2560, 3440];
 
 const chromePath = process.env.CHROME_PATH || Launcher.getInstallations()[0];

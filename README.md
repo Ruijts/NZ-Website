@@ -25,7 +25,7 @@ npm run controle   # alles achter elkaar, zoals GitHub het ook doet
 | --- | --- |
 | `src/data/site.ts` | Adres, parkeren, telefoon, openingstijden, links, de melding bovenaan, vacatures |
 | `src/data/menu.ts` | De menukaart en de drank- en borrelkaart: rubrieken, gerechten en prijzen |
-| `src/pages/` | Eén bestand per pagina: `index` (home), `menu`, `over`, `galerij`, `vacatures`, `404` |
+| `src/pages/` | Eén bestand per pagina: `index` (home), `menu`, `over`, `galerij`, `social`, `vacatures`, `404` |
 | `src/components/` | Onderdelen die op meer pagina's terugkomen (menubalk, voettekst, foto, openingstijden) |
 | `src/styles/global.css` | Alle opmaak, kleuren en animaties |
 | `src/scripts/site.ts` | Het weinige JavaScript: open/gesloten, mobiel menu, fotostrook, Tebi |
@@ -33,6 +33,7 @@ npm run controle   # alles achter elkaar, zoals GitHub het ook doet
 | `src/lib/seo.ts` | Gegevens voor Google (restaurant, menukaart, kruimelpad) |
 | `src/data/photos.ts` | Welke foto of video op welke plek staat |
 | `src/assets/photos/`, `src/assets/video/` | De foto's en video's (zie hieronder) |
+| `scripts/instagram.mjs`, `src/data/instagram.json`, `src/assets/instagram/` | De posts van Instagram voor de pagina Social (zie hieronder) |
 | `public/` | Favicon, deelafbeelding en `robots.txt` |
 
 Een prijs of openingstijd aanpassen doe je op één plek (`src/data/`). De pagina's,
@@ -77,6 +78,48 @@ staat dan vanzelf links van de sterren; zonder bestand blijft het bij de tekst.
 Zonder sleutel doet de taak niets en blijft de score staan zoals hij in het
 bestand staat; je kunt hem dan met de hand aanpassen. Zelf ophalen kan ook:
 `TRIPADVISOR_API_KEY=... node scripts/reviews.mjs`.
+
+## Social: posts van Instagram
+
+De pagina **Social** (`/social/`) toont de laatste dertien posts van Instagram:
+de nieuwste groot bovenaan, de rest in een raster. Een klik opent de post op
+Instagram. Bij een video staat het voorbeeldbeeld; de video zelf speelt op
+Instagram.
+
+Zolang de koppeling niet aanstaat, toont de pagina foto's uit de eigen galerij
+met een link naar het profiel.
+
+Zo werkt het: de taak **Instagram bijwerken**
+(`.github/workflows/instagram.yml`) haalt overdag om de twee uur de posts op
+met `scripts/instagram.mjs`. De teksten komen in `src/data/instagram.json`, de
+foto's in `src/assets/instagram/`. Is er iets nieuws, dan legt de taak dat vast
+en wordt de site opnieuw gepubliceerd. Hashtags onderaan een bijschrift worden
+weggelaten.
+
+Eenmalig aanzetten:
+
+1. Het Instagram-account moet een **professioneel account** zijn (zakelijk of
+   creator). Dat stel je gratis in via de Instagram-app, onder Instellingen.
+2. Maak op [developers.facebook.com](https://developers.facebook.com/) een app
+   aan en voeg daar het product **Instagram** aan toe. Kies "API setup with
+   Instagram login", koppel het account van het restaurant en laat een
+   **access token** aanmaken. Meta past deze schermen geregeld aan; de actuele
+   stappen staan in hun
+   [handleiding](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/get-started).
+3. Zet dat token op GitHub: **Settings > Secrets and variables > Actions > New
+   repository secret**, met de naam `INSTAGRAM_TOKEN`.
+4. Start de taak één keer met de hand: **Actions > Instagram bijwerken > Run
+   workflow**. Een paar minuten later staan de posts op de site.
+
+Het token is 60 dagen geldig. De taak verlengt het twee keer per maand vanzelf.
+Geeft Instagram bij het verlengen een ander token terug, dan kan de taak dat
+alleen zelf bewaren als er ook een geheim `SECRETS_TOKEN` is: een persoonlijk
+token van GitHub (fine-grained, alleen deze repository, recht "Secrets: Read
+and write"). Zonder dat geheim meldt de taak met een fout dat je een nieuw
+token moet aanmaken en in `INSTAGRAM_TOKEN` moet zetten. Gaat het ophalen een
+keer mis, dan blijven de laatst opgehaalde posts gewoon staan.
+
+Zelf proberen kan ook: `INSTAGRAM_TOKEN=... node scripts/instagram.mjs`.
 
 ## Afhalen aan of uit
 

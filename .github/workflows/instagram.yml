@@ -1,0 +1,68 @@
+# Haalt een paar keer per dag de laatste posts van Instagram op en legt een wijziging vast
+# in de repository. De pagina /social/ toont ze.
+# Werkt pas als de geheime sleutel INSTAGRAM_TOKEN is ingesteld (zie README).
+name: Instagram bijwerken
+
+on:
+  schedule:
+    - cron: '23 5-21/2 * * *' # om de twee uur, overdag en 's avonds
+    - cron: '41 3 1,15 * *' # twee keer per maand: ook de sleutel verlengen
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  instagram:
+    runs-on: ubuntu-latest
+    env:
+      INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Posts ophalen
+        run: node scripts/instagram.mjs
+      - name: Wijziging vastleggen
+        run: |
+          git add src/data/instagram.json src/assets/instagram
+          if git diff --cached --quiet; then
+            echo "Geen nieuwe posts."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Posts van Instagram bijgewerkt"
+          git pull --rebase
+          git push
+
+      # De sleutel van Instagram is 60 dagen geldig. Twee keer per maand wordt hij verlengd.
+      # Geeft Instagram daarbij een andere sleutel terug, dan wordt die bewaard als geheim,
+      # mits SECRETS_TOKEN is ingesteld (zie README). Anders meldt de taak dat het met de hand moet.
+      - name: Sleutel verlengen
+        if: env.INSTAGRAM_TOKEN != ''
+        env:
+          GH_TOKEN: ${{ secrets.SECRETS_TOKEN }}
+          INSTAGRAM_TOKEN_OUT: ${{ runner.temp }}/instagram-sleutel
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" != "41 3 1,15 * *" ]; then
+            echo "Vandaag hoeft de sleutel niet verlengd te worden."
+            exit 0
+          fi
+          node scripts/instagram.mjs --verleng
+          if [ -s "$INSTAGRAM_TOKEN_OUT" ]; then
+            if [ -n "$GH_TOKEN" ]; then
+              gh secret set INSTAGRAM_TOKEN --repo "${{ github.repository }}" < "$INSTAGRAM_TOKEN_OUT"
+              echo "De nieuwe sleutel is bewaard."
+            else
+              echo "::error::Instagram gaf een nieuwe sleutel terug, maar die kan niet vanzelf bewaard worden: SECRETS_TOKEN ontbreekt. Maak binnen 60 dagen een nieuwe sleutel aan en zet die in INSTAGRAM_TOKEN (zie README)."
+              rm -f "$INSTAGRAM_TOKEN_OUT"
+              exit 1
+            fi
+            rm -f "$INSTAGRAM_TOKEN_OUT"
+          fi
