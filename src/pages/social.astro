@@ -1,0 +1,130 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageTitle from '../components/PageTitle.astro';
+import Photo from '../components/Photo.astro';
+import Arrow from '../components/Arrow.astro';
+import ReserveBand from '../components/ReserveBand.astro';
+import { breadcrumbSchema } from '../lib/seo';
+import { gallery } from '../data/photos';
+import { instagram, postDate, typeLabel, type Post } from '../lib/instagram';
+
+// De posts komen vanzelf van Instagram (scripts/instagram.mjs, uitleg in de README).
+// Zolang die koppeling niet aanstaat, staan hier foto's uit de eigen galerij,
+// met een link naar het profiel.
+const [latest, ...earlier] = instagram.posts;
+const handle = `@${instagram.username}`;
+// Kleine markering op de foto: een video of een post met meerdere foto's.
+const badgePath: Record<Exclude<Post['type'], 'image'>, string> = {
+  video: 'M5 3.5v9l8-4.5z',
+  album: 'M5.5 5.5h8v8h-8zM2.5 10.5v-8h8',
+};
+const widths = (post: Post) => [400, 720, 1080].filter((w) => w < post.image.width).concat(Math.min(post.image.width, 1440));
+---
+
+<Base
+  title="Social: volg NZ Seafoodbar op Instagram | NZ Seafoodbar"
+  description="De nieuwste foto's en video's van NZ Seafoodbar in Den Bosch: nieuwe gerechten, de vangst van de dag en een kijkje achter de schermen."
+  active="social"
+  schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Social', path: '/social/' }])]}
+>
+  <PageTitle
+    eyebrow="Volg ons"
+    title="Social"
+    intro={
+      latest
+        ? 'Nieuwe gerechten, de vangst van de dag en een kijkje achter de schermen. Wat wij op Instagram plaatsen, staat hier vanzelf.'
+        : 'Nieuwe gerechten, de vangst van de dag en een kijkje achter de schermen: u vindt het op onze Instagram.'
+    }
+  />
+
+  <div class="container social">
+    <div class="social__bar rv">
+      <div>
+        <p class="eyebrow">Instagram</p>
+        <p class="display d-s social__handle">{handle}</p>
+      </div>
+      <a class="btn btn--outline" href={instagram.profile} target="_blank" rel="noopener"><span>Volg ons op Instagram</span></a>
+    </div>
+
+    {
+      latest && (
+        <article class="social__lead">
+          <a class="social__img social__img--lead wipe" href={latest.url} target="_blank" rel="noopener" aria-label={`Bekijk de laatste post op Instagram, van ${postDate(latest)}`}>
+            <Picture src={latest.image} formats={['avif', 'webp']} widths={widths(latest)} sizes="(max-width: 800px) 92vw, 42vw" alt="" loading="eager" fetchpriority="high" />
+            {latest.type !== 'image' && (
+              <span class="social__badge" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill={latest.type === 'video' ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="1.2"><path d={badgePath[latest.type]} /></svg>
+              </span>
+            )}
+          </a>
+          <div class="social__copy rv">
+            <p class="eyebrow">Laatste post{latest.type !== 'image' && ` · ${typeLabel[latest.type].toLowerCase()}`}</p>
+            <h2 class="social__date">{postDate(latest)}</h2>
+            {latest.caption && <p class="social__caption">{latest.caption}</p>}
+            <a class="more" href={latest.url} target="_blank" rel="noopener">
+              <span>Bekijk op Instagram</span>
+              <Arrow />
+            </a>
+          </div>
+        </article>
+      )
+    }
+
+    {
+      earlier.length > 0 && (
+        <section class="social__more" aria-labelledby="eerder">
+          <h2 class="eyebrow" id="eerder">
+            Eerder geplaatst
+          </h2>
+          <div class="social__grid">
+            {earlier.map((post) => (
+              <a class="social__post rv" href={post.url} target="_blank" rel="noopener">
+                <span class="social__img">
+                  <Picture src={post.image} formats={['avif', 'webp']} widths={widths(post)} sizes="(max-width: 640px) 46vw, (max-width: 1000px) 30vw, 22vw" alt="" />
+                  {post.type !== 'image' && (
+              <span class="social__badge" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill={post.type === 'video' ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="1.2"><path d={badgePath[post.type]} /></svg>
+              </span>
+            )}
+                </span>
+                <span class="social__meta">
+                  {postDate(post)}
+                  {post.type !== 'image' && <span class="sr-only">, {typeLabel[post.type].toLowerCase()}</span>}
+                </span>
+                {post.caption && <span class="social__text">{post.caption}</span>}
+                <span class="sr-only"> (opent Instagram)</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      !latest && (
+        <section class="social__more" aria-labelledby="kijk-mee">
+          <h2 class="eyebrow" id="kijk-mee">
+            Kijk mee op Instagram
+          </h2>
+          <div class="social__grid">
+            {gallery.slice(0, 8).map((photo, index) => (
+              <a class="social__post rv" href={instagram.profile} target="_blank" rel="noopener" aria-label={`${photo.alt} Bekijk meer op Instagram.`}>
+                <Photo name={`galerij-${index + 1}`} class="social__img" alt="" label={`Foto ${index + 1}`} sizes="(max-width: 640px) 46vw, (max-width: 1000px) 30vw, 22vw" />
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <p class="social__follow rv">
+      <a class="more" href={instagram.profile} target="_blank" rel="noopener">
+        <span>Meer zien? Volg {handle}</span>
+        <Arrow />
+      </a>
+    </p>
+  </div>
+
+  <ReserveBand />
+</Base>

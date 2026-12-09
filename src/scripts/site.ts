@@ -31,14 +31,25 @@ showStatus();
 setInterval(showStatus, 60_000);
 
 // ---- mobiel menu ------------------------------------------------------------
+// Een laag over de hele pagina. Zolang hij open is, scrolt de pagina eronder niet
+// (zie `html:has(.menu[open])` in global.css) en blijft de focus in het menu.
 const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
-const panel = document.querySelector<HTMLElement>('[data-nav-panel]');
-toggle?.addEventListener('click', () => {
-  if (!panel) return;
-  const open = panel.hidden;
-  panel.hidden = !open;
-  toggle.setAttribute('aria-expanded', String(open));
-});
+const panel = document.querySelector<HTMLDialogElement>('[data-nav-panel]');
+if (toggle && panel && typeof panel.showModal === 'function') {
+  toggle.addEventListener('click', () => {
+    panel.showModal();
+    toggle.setAttribute('aria-expanded', 'true');
+  });
+  panel.querySelector('[data-nav-close]')?.addEventListener('click', () => panel.close());
+  // Na een keuze gaat het menu dicht: ook bij "Reserveer een tafel", waar de
+  // reserveerwidget anders achter het menu zou openen.
+  panel.querySelectorAll('a').forEach((item) => item.addEventListener('click', () => panel.close()));
+  panel.addEventListener('close', () => toggle.setAttribute('aria-expanded', 'false'));
+  // wordt het scherm breed genoeg voor de gewone menubalk, dan is het menu niet meer nodig
+  window.matchMedia('(min-width: 901px)').addEventListener('change', (event) => {
+    if (event.matches && panel.open) panel.close();
+  });
+}
 
 // ---- melding sluiten --------------------------------------------------------
 document.querySelector('[data-notice-close]')?.addEventListener('click', () => {

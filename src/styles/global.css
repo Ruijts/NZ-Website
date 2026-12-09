@@ -182,9 +182,33 @@ a:hover > .arrow { transform: translateX(6px); }
 .header__side { display: flex; align-items: center; gap: 24px; }
 .status { display: inline-flex; align-items: center; justify-content: flex-end; gap: 10px; min-width: 14.5rem; font-size: 0.8125rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .header__toggle { display: none; align-items: center; justify-content: center; width: 46px; height: 46px; padding: 0; border: 1px solid #c9c6bc; background: none; cursor: pointer; }
-.header__mobile { display: flex; flex-direction: column; padding: 8px var(--padx) 20px; border-top: 1px solid var(--line); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
-.header__mobile a { padding: 15px 0; border-bottom: 1px solid var(--line); }
-.header__mobile a:last-child { border-bottom: 0; }
+/* menu op telefoon en tablet: een laag over de hele pagina */
+html:has(.menu[open]) { overflow: hidden; }
+.menu { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--navy); color: #fff; }
+.menu[open] { display: flex; flex-direction: column; }
+.menu::backdrop { background: var(--navy); }
+.menu__bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 84px; padding-inline: var(--padx); border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+.menu__logo { display: flex; align-items: center; min-height: 52px; }
+.menu__logo img { width: auto; height: 52px; }
+.menu__close { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; padding: 0; border: 1px solid rgba(255, 255, 255, 0.4); background: none; color: #fff; cursor: pointer; }
+.menu__nav { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; padding: clamp(20px, 5vh, 48px) var(--padx); }
+.menu__nav a { position: relative; display: flex; align-items: center; min-height: 58px; padding: 6px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.14); font-size: clamp(1.625rem, 7.4vw, 2.25rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+.menu__nav a > span { display: block; }
+.menu__nav a:last-child { border-bottom: 0; }
+.menu__nav a[aria-current='page'] { color: var(--gold-light); }
+.menu__nav a[aria-current='page']::after { content: ''; margin-left: auto; width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); }
+.menu__foot { flex: none; display: grid; gap: 18px; padding: 22px var(--padx) max(26px, env(safe-area-inset-bottom)); border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.menu__status { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 0.875rem; color: var(--on-navy); font-variant-numeric: tabular-nums; }
+.menu__status .dot { border-color: var(--on-navy-muted); }
+.menu__status .dot.is-open { border-color: var(--gold); }
+.menu__contact { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
+@media (max-height: 700px) {
+  /* laag scherm (kleine of liggende telefoon): compacter; past het dan nog niet, dan scrolt het menu zelf */
+  .menu__bar { height: 68px; }
+  .menu__nav { padding-block: 10px; }
+  .menu__nav a { min-height: 48px; font-size: 1.375rem; }
+  .menu__foot { gap: 12px; padding-top: 16px; }
+}
 
 @media (max-width: 1160px) {
   .status { display: none; }
@@ -192,9 +216,6 @@ a:hover > .arrow { transform: translateX(6px); }
 @media (max-width: 900px) {
   .header__nav { display: none; }
   .header__toggle { display: inline-flex; }
-}
-@media (min-width: 901px) {
-  .header__mobile { display: none; }
 }
 
 .footer { background: var(--navy-deep); color: var(--on-navy-muted); }
@@ -415,6 +436,45 @@ a:hover > .arrow { transform: translateX(6px); }
 .grid-photos .is-wide { aspect-ratio: 3 / 2; }
 .grid-photos .is-tall { aspect-ratio: 4 / 5; }
 
+/* ---------- social: de laatste posts van Instagram ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.social { padding-bottom: clamp(64px, 8vw, 120px); }
+.social__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; padding-block: 26px; border-block: 1px solid var(--line-strong); }
+.social__handle { margin-top: 6px; overflow-wrap: anywhere; }
+.social__lead { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: clamp(28px, 6vw, 96px); margin-top: clamp(40px, 5vw, 72px); }
+.social__img { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 5; background: var(--navy-soft); }
+.social__img picture { position: absolute; inset: 0; }
+.social__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
+@media (hover: hover) { a.social__img:hover img, .social__post:hover .social__img img { transform: scale(1.035); } }
+.social__badge { position: absolute; top: 0; right: 0; display: grid; place-items: center; width: 40px; height: 40px; background: var(--navy); color: #fff; }
+.social__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.social__date { font-size: clamp(1.75rem, 3vw, 2.75rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; }
+.social__caption { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 10; overflow: hidden; max-width: 34em; font-size: clamp(1.0625rem, 1.35vw, 1.25rem); line-height: 1.6; color: var(--muted); white-space: pre-line; }
+.social__more { margin-top: clamp(56px, 7vw, 104px); }
+.social__more > .eyebrow { padding-bottom: 18px; border-bottom: 1px solid var(--line-strong); }
+/* Het raster verspringt per kolom, als afdrukken op een contactvel. */
+.social__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(30px, 3.4vw, 48px) clamp(14px, 2vw, 28px); margin-top: clamp(24px, 3vw, 40px); padding-bottom: 56px; }
+.social__post { position: relative; display: flex; flex-direction: column; }
+.social__grid > :nth-child(even) { top: 56px; }
+.social__meta { margin-top: 14px; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-text); }
+.social__text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin-top: 8px; font-size: 0.9375rem; line-height: 1.55; color: var(--muted); }
+.social__follow { display: flex; justify-content: center; margin-top: clamp(32px, 4vw, 56px); }
+@media (max-width: 1000px) {
+  .social__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-bottom: 40px; }
+  .social__grid > :nth-child(even) { top: 0; }
+  .social__grid > :nth-child(3n + 2) { top: 40px; }
+}
+@media (max-width: 800px) {
+  .social__lead { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .social__bar .btn { width: 100%; }
+  .social__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: 28px; }
+  .social__grid > :nth-child(3n + 2) { top: 0; }
+  .social__grid > :nth-child(even) { top: 28px; }
+  .social__text { font-size: 0.875rem; }
+}
+
 /* galerij: een foto groot bekijken */
 .gphoto { display: block; cursor: zoom-in; }
 .gphoto .photo img { transition: transform 0.9s var(--ease); }
@@ -546,6 +606,7 @@ html:has(.viewer[open]) { overflow: hidden; }
 @keyframes plx-b { from { transform: translateY(-26px); } to { transform: translateY(26px); } }
 @keyframes tilt { from { transform: rotate(-9deg); } to { transform: rotate(-1deg); } }
 @keyframes viewer-open { from { opacity: 0; } }
+@keyframes menu-in { from { opacity: 0; transform: translateY(18px); } }
 @keyframes viewer-in { from { opacity: 0; transform: translateX(calc(var(--dir, 0) * 28px)); } }
 @keyframes row-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
@@ -561,6 +622,16 @@ html:has(.viewer[open]) { overflow: hidden; }
   .dot.is-open { animation: pulse 2.6s ease-out infinite; }
   .js .acc__panel.is-open { animation: fade 0.6s var(--ease) both; }
   .viewer[open] { animation: viewer-open 0.3s ease both; }
+  .menu[open] { animation: viewer-open 0.28s ease both; }
+  .menu[open] .menu__nav a > span, .menu[open] .menu__foot { animation: menu-in 0.6s var(--ease) both; }
+  .menu[open] .menu__nav a:nth-child(1) > span { animation-delay: 0.04s; }
+  .menu[open] .menu__nav a:nth-child(2) > span { animation-delay: 0.08s; }
+  .menu[open] .menu__nav a:nth-child(3) > span { animation-delay: 0.12s; }
+  .menu[open] .menu__nav a:nth-child(4) > span { animation-delay: 0.16s; }
+  .menu[open] .menu__nav a:nth-child(5) > span { animation-delay: 0.2s; }
+  .menu[open] .menu__nav a:nth-child(6) > span { animation-delay: 0.24s; }
+  .menu[open] .menu__nav a:nth-child(7) > span { animation-delay: 0.28s; }
+  .menu[open] .menu__foot { animation-delay: 0.3s; }
   .viewer__img { animation: viewer-in 0.45s var(--ease) both; }
 
   /* tijdens het scrollen (browsers die dit niet kennen tonen alles gewoon direct) */

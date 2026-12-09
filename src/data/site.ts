@@ -86,12 +86,13 @@ export const dayNames = ['Zondag', 'Maandag', 'Dinsdag', 'Woensdag', 'Donderdag'
 // Volgorde waarin de dagen getoond worden: maandag tot en met zondag.
 export const weekOrder = [1, 2, 3, 4, 5, 6, 0] as const;
 
-export type PageKey = 'home' | 'menu' | 'over' | 'galerij' | 'vacatures';
+export type PageKey = 'home' | 'menu' | 'over' | 'galerij' | 'social' | 'vacatures';
 
 export const nav: readonly { key: PageKey; label: string; href: string }[] = [
   { key: 'menu', label: 'Menukaart', href: '/menu/' },
   { key: 'over', label: 'Over ons', href: '/over/' },
   { key: 'galerij', label: 'Galerij', href: '/galerij/' },
+  { key: 'social', label: 'Social', href: '/social/' },
   { key: 'vacatures', label: 'Vacatures', href: '/vacatures/' },
 ];
 

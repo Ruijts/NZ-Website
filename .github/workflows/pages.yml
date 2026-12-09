@@ -5,9 +5,9 @@ name: Site publiceren (GitHub Pages)
 on:
   push:
     branches: [main]
-  # ook na het bijwerken van de reviewscore, want die taak start deze niet vanzelf
+  # ook na het bijwerken van de reviewscore of de posts van Instagram, want die taken starten deze niet vanzelf
   workflow_run:
-    workflows: ['Reviewscore bijwerken']
+    workflows: ['Reviewscore bijwerken', 'Instagram bijwerken']
     types: [completed]
   workflow_dispatch:
 

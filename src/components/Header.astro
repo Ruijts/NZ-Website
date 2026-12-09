@@ -3,6 +3,7 @@
 // browser ingevuld door scripts/site.ts.
 import { Image } from 'astro:assets';
 import mark from '../assets/brand/nz-mark.png';
+import logoWhite from '../assets/brand/nz-logo-wit.png';
 import { site, nav, type PageKey } from '../data/site';
 import { link } from '../lib/url';
 
@@ -33,13 +34,41 @@ const { active } = Astro.props;
     <div class="header__side">
       <p class="status"><span class="dot" data-dot aria-hidden="true"></span><span data-status="short"></span></p>
       <a class="btn btn--outline btn--small" href={site.reservations.hash} data-reserve><span>Reserveren</span></a>
-      <button class="header__toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobiel-menu" data-nav-toggle>
+      <button class="header__toggle" type="button" aria-label="Menu openen" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobiel-menu" data-nav-toggle>
         <svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 1h20M0 11h20"></path></svg>
       </button>
     </div>
   </div>
-  <nav class="header__mobile" id="mobiel-menu" aria-label="Hoofdmenu mobiel" hidden data-nav-panel>
-    <a href={link('/')} aria-current={active === 'home' ? 'page' : undefined}>Home</a>
-    {nav.map((item) => <a href={link(item.href)} aria-current={item.key === active ? 'page' : undefined}>{item.label}</a>)}
-  </nav>
 </header>
+
+<!-- Het menu op telefoon en tablet: een laag over de hele pagina. De pagina eronder
+     schuift niet en scrolt niet mee (scripts/site.ts opent en sluit hem). -->
+<dialog class="menu" id="mobiel-menu" aria-label="Menu" data-nav-panel>
+  <div class="menu__bar">
+    <a class="menu__logo" href={link('/')} aria-label="NZ Seafoodbar, naar de homepage">
+      <Image src={logoWhite} alt="NZ Seafoodbar" width={70} height={52} densities={[1, 2, 3]} loading="lazy" />
+    </a>
+    <button class="menu__close" type="button" aria-label="Menu sluiten" autofocus data-nav-close>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 1l14 14M15 1L1 15"></path></svg>
+    </button>
+  </div>
+  <nav class="menu__nav" aria-label="Hoofdmenu mobiel">
+    <a href={link('/')} aria-current={active === 'home' ? 'page' : undefined}><span>Home</span></a>
+    {
+      nav.map((item) => (
+        <a href={link(item.href)} aria-current={item.key === active ? 'page' : undefined}>
+          <span>{item.label}</span>
+        </a>
+      ))
+    }
+  </nav>
+  <div class="menu__foot">
+    <p class="menu__status"><span class="dot" data-dot aria-hidden="true"></span><span data-status="long"></span></p>
+    <a class="btn btn--gold btn--block" href={site.reservations.hash} data-reserve><span>Reserveer een tafel</span></a>
+    <div class="menu__contact">
+      <a class="lnk" href={site.phone.href}>{site.phone.display}</a>
+      <a class="lnk" href={site.mapsUrl} target="_blank" rel="noopener">Route</a>
+      <a class="lnk" href={site.social.instagram} target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</dialog>
