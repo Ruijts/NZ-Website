@@ -7,7 +7,6 @@
         "http://localhost/menu/",
         "http://localhost/over/",
         "http://localhost/galerij/",
-        "http://localhost/social/",
         "http://localhost/vacatures/"
       ],
       "numberOfRuns": 3,

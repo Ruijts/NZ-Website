@@ -7,7 +7,14 @@ import Arrow from '../components/Arrow.astro';
 import ReserveBand from '../components/ReserveBand.astro';
 import { breadcrumbSchema } from '../lib/seo';
 import { gallery } from '../data/photos';
+import { site } from '../data/site';
 import { instagram, postDate, typeLabel, type Post } from '../lib/instagram';
+
+// Deze pagina bestaat alleen als `showSocial` in src/data/site.ts aanstaat; daarom heet het
+// bestand [social].astro. Staat de schakelaar uit, dan wordt er geen pagina gemaakt.
+export function getStaticPaths() {
+  return site.showSocial ? [{ params: { social: 'social' } }] : [];
+}
 
 // De posts komen vanzelf van Instagram (scripts/instagram.mjs, uitleg in de README).
 // Zolang die koppeling niet aanstaat, staan hier foto's uit de eigen galerij,

@@ -46,6 +46,9 @@ export const site = {
   },
   // Afhalen staat voorlopig uit. Zet `showTakeaway` op true om de sectie op de homepage weer te tonen.
   showTakeaway: false,
+  // De pagina Social (posts van Instagram) staat voorlopig uit. Zet `showSocial` op true om hem
+  // weer te tonen: de pagina en het menu-item komen dan vanzelf terug. Zie de README.
+  showSocial: false,
   // De bestelpagina waar de knop "Online bestellen" in die sectie naartoe gaat.
   orderUrl: 'https://ccdl.zenchef.com/articles?rid=368144',
   // Nog niet ingevuld: zodra hier een adres staat, verschijnt de link in de voettekst.
@@ -88,13 +91,16 @@ export const weekOrder = [1, 2, 3, 4, 5, 6, 0] as const;
 
 export type PageKey = 'home' | 'menu' | 'over' | 'galerij' | 'social' | 'vacatures';
 
-export const nav: readonly { key: PageKey; label: string; href: string }[] = [
+const pages: readonly { key: PageKey; label: string; href: string }[] = [
   { key: 'menu', label: 'Menukaart', href: '/menu/' },
   { key: 'over', label: 'Over ons', href: '/over/' },
   { key: 'galerij', label: 'Galerij', href: '/galerij/' },
   { key: 'social', label: 'Social', href: '/social/' },
   { key: 'vacatures', label: 'Vacatures', href: '/vacatures/' },
 ];
+
+/** De pagina's in het menu en de voettekst. Een pagina die uit staat, doet niet mee. */
+export const nav = pages.filter((item) => item.key !== 'social' || site.showSocial);
 
 export const vacancies: readonly { title: string; meta: string }[] = [
   { title: 'Bediening / barmedewerker', meta: "Fulltime of parttime · ook in het weekend · 's-Hertogenbosch" },

@@ -25,7 +25,7 @@ npm run controle   # alles achter elkaar, zoals GitHub het ook doet
 | --- | --- |
 | `src/data/site.ts` | Adres, parkeren, telefoon, openingstijden, links, de melding bovenaan, vacatures |
 | `src/data/menu.ts` | De menukaart en de drank- en borrelkaart: rubrieken, gerechten en prijzen |
-| `src/pages/` | Eén bestand per pagina: `index` (home), `menu`, `over`, `galerij`, `social`, `vacatures`, `404` |
+| `src/pages/` | Eén bestand per pagina: `index` (home), `menu`, `over`, `galerij`, `[social]` (Social, staat uit), `vacatures`, `404` |
 | `src/components/` | Onderdelen die op meer pagina's terugkomen (menubalk, voettekst, foto, openingstijden) |
 | `src/styles/global.css` | Alle opmaak, kleuren en animaties |
 | `src/scripts/site.ts` | Het weinige JavaScript: open/gesloten, mobiel menu, fotostrook, Tebi |
@@ -80,6 +80,15 @@ bestand staat; je kunt hem dan met de hand aanpassen. Zelf ophalen kan ook:
 `TRIPADVISOR_API_KEY=... node scripts/reviews.mjs`.
 
 ## Social: posts van Instagram
+
+**De pagina staat voorlopig uit.** Alles is bewaard. Aanzetten gaat zo:
+
+- zet in `src/data/site.ts` de regel `showSocial: false` op `true`: de pagina en
+  het menu-item komen vanzelf terug;
+- haal in `.github/workflows/instagram.yml` de `#` weg voor de drie regels van
+  `schedule`, zodat de posts weer vanzelf worden opgehaald;
+- zet in `lighthouserc.json` de regel `"http://localhost/social/",` terug onder
+  die van de galerij, zodat de pagina ook wordt nagekeken.
 
 De pagina **Social** (`/social/`) toont de laatste dertien posts van Instagram:
 de nieuwste groot bovenaan, de rest in een raster. Een klik opent de post op
