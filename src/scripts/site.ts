@@ -95,7 +95,8 @@ if (videos.length > 0 && !saveData && !lessMotion && 'IntersectionObserver' in w
         if (!stopped.has(video)) video.play().catch(() => undefined);
       }
     },
-    { rootMargin: '150px 0px' },
+    // ruim voordat de video in beeld komt: dan is hij al geladen en speelt hij al als je erlangs scrolt
+    { rootMargin: '600px 0px' },
   );
 
   videos.forEach((video) => {
