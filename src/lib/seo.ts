@@ -30,6 +30,8 @@ export function restaurantSchema() {
     '@type': 'Restaurant',
     '@id': `${site.url}/#restaurant`,
     name: site.name,
+    // zo wordt de naam ook geschreven; helpt bij zoeken op "NZ Seafood Bar"
+    alternateName: ['NZ Seafood Bar', 'NZ Seafoodbar Den Bosch'],
     description: site.description,
     url: `${site.url}/`,
     image: absoluteUrl('/og-nz-seafoodbar.jpg'),
@@ -48,8 +50,10 @@ export function restaurantSchema() {
     hasMap: site.mapsUrl,
     openingHoursSpecification: openingHours(),
     menu: absoluteUrl('/menu/'),
+    hasMenu: { '@id': `${site.url}/menu/#menu` },
     acceptsReservations: true,
-    sameAs: [site.social.instagram, site.social.tripadvisor],
+    // de eigen pagina's van het restaurant elders op het web
+    sameAs: [site.social.instagram, site.social.tripadvisorPage],
   };
 }
 
@@ -90,6 +94,20 @@ export function menuSchema(menu: MenuPanel[]) {
         })),
       })),
     ),
+  };
+}
+
+/** Voor de homepage: de naam van de site zoals Google die boven een zoekresultaat toont. */
+export function websiteSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${site.url}/#website`,
+    name: site.name,
+    alternateName: 'NZ Seafood Bar',
+    url: `${site.url}/`,
+    inLanguage: 'nl',
+    publisher: { '@id': `${site.url}/#restaurant` },
   };
 }
 
