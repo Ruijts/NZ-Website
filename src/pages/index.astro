@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import { websiteSchema } from '../lib/seo';
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Swoosh from '../components/Swoosh.astro';
@@ -23,9 +24,10 @@ const dishes = [
 ---
 
 <Base
-  title="NZ Seafoodbar | Visrestaurant in Den Bosch"
+  title="NZ Seafoodbar | Visrestaurant en seafood in Den Bosch"
   description={site.description}
   active="home"
+  schema={[websiteSchema()]}
 >
   <section class="hero">
     <div class="container hero__wrap">

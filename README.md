@@ -255,7 +255,34 @@ Stel bij de host in: bouwopdracht `npm run build`, uitvoermap `dist`.
       adressen in bij `legal` in `src/data/site.ts`; dan verschijnen de links in de voettekst.
 - [ ] Vacatures: de detailpagina's per functie zijn niet overgenomen. Bestaan die
       adressen nu in Google, stel dan een doorverwijzing in naar `/vacatures/`.
-- [ ] Controleren of er nog andere oude adressen zijn die moeten doorverwijzen.
+- [ ] Controleren of er nog andere oude adressen zijn die moeten doorverwijzen. Toevoegen kan
+      bij `redirects` in `astro.config.mjs`; `/menukaart`, `/over-ons`, `/contact` en
+      `/reserveren` staan er al.
 - [x] De deelafbeelding is een echte foto (oesters op ijs, 1200 × 630 pixels).
 - [ ] Na livegang: de sitemap aanmelden in Google Search Console en het Google
       Bedrijfsprofiel nalopen (adres, openingstijden, link naar de menukaart).
+
+## Vindbaarheid (SEO)
+
+Wat de site zelf regelt:
+
+- Elke pagina heeft een eigen titel en beschrijving (bovenaan het bestand in
+  `src/pages/`), een canoniek adres en een deelafbeelding.
+- De sitemap staat op `/sitemap-index.xml` en wordt bij elke publicatie opnieuw
+  gemaakt; `robots.txt` verwijst ernaar.
+- Google krijgt gestructureerde gegevens mee: het restaurant (adres, telefoon,
+  openingstijden, kaartlocatie), de volledige menukaart met prijzen en het
+  kruimelpad per pagina. Die komen uit `src/data/`, dus een gewijzigde prijs of
+  openingstijd klopt daar vanzelf ook.
+- Adressen die niet meer bestaan tonen de eigen "pagina niet gevonden"-pagina.
+
+Wat je zelf één keer doet na livegang:
+
+1. Open [Google Search Console](https://search.google.com/search-console), kies
+   het domein `nz-seafoodbar.nl` en meld bij *Sitemaps* het adres
+   `https://nz-seafoodbar.nl/sitemap-index.xml` aan.
+2. Vraag daar via *URL-inspectie* voor de homepage "Indexering aanvragen" aan.
+3. Zet in het Google Bedrijfsprofiel de link naar de site en naar `/menu/` goed,
+   en controleer adres en openingstijden. Voor zoeken op "visrestaurant Den
+   Bosch" weegt dat profiel zwaarder dan de site.
+4. Zet dezelfde link op Instagram en Tripadvisor.

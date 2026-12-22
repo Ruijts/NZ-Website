@@ -11,6 +11,14 @@ export default defineConfig({
   // Zelfde adressen als de huidige site (/menu/, /over/, /galerij/, /vacatures/),
   // zodat bestaande vermeldingen in Google blijven kloppen.
   trailingSlash: 'always',
+  // Adressen die mensen of oude links nog kunnen gebruiken: die sturen door naar de juiste pagina.
+  // Een oud adres van de vorige site toevoegen? Zet het hier erbij.
+  redirects: {
+    '/menukaart': '/menu/',
+    '/over-ons': '/over/',
+    '/contact': '/over/#bezoek',
+    '/reserveren': '/#tebi-reservations',
+  },
   build: { format: 'directory', inlineStylesheets: 'always' },
   compressHTML: true,
   integrations: [sitemap()],
