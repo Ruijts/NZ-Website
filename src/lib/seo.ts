@@ -30,8 +30,6 @@ export function restaurantSchema() {
     '@type': 'Restaurant',
     '@id': `${site.url}/#restaurant`,
     name: site.name,
-    // zo wordt de naam ook geschreven; helpt bij zoeken op "NZ Seafood Bar"
-    alternateName: ['NZ Seafood Bar', 'NZ Seafoodbar Den Bosch'],
     description: site.description,
     url: `${site.url}/`,
     image: absoluteUrl('/og-nz-seafoodbar.jpg'),
@@ -104,7 +102,6 @@ export function websiteSchema() {
     '@type': 'WebSite',
     '@id': `${site.url}/#website`,
     name: site.name,
-    alternateName: 'NZ Seafood Bar',
     url: `${site.url}/`,
     inLanguage: 'nl',
     publisher: { '@id': `${site.url}/#restaurant` },
