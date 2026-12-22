@@ -40,7 +40,7 @@ const foto = {
   tafel: { file: 'visplateau-aan-tafel', alt: 'Visplateau en een schaal met kreeft aan tafel bij NZ Seafoodbar, met een glas rosé' },
   chef: { file: 'chef-maakt-visplank-op', alt: 'De chef van NZ Seafoodbar maakt een visplank op met garnalen, gerookte zalm en krabsalade' },
   interieur: { file: 'interieur-restaurant', alt: 'Het interieur van NZ Seafoodbar: marmeren tafels, blauwe stoelen en een getekende kreeft op de muur' },
-  tafelVol: { file: 'tafel-vol-plateaus', alt: 'Een lange tafel vol plateaus met kreeft, langoustines, oesters en gerookte vis bij NZ Seafoodbar' },
+  tafelVol: { file: 'tafel-vol-plateaus', alt: 'Plateau met oesters, garnalen, gerookte vis en salades, met daarachter een schaal met kreeft en langoustines' },
   rog: { file: 'rog-met-kappertjes', alt: 'Gebakken rogvleugel met kappertjessaus, zeekraal en krieltjes, met een glas witte wijn' },
   coquillesZwart: { file: 'coquilles-zwart-bord', alt: 'Gebakken coquilles op geroosterde prei met een romige saus, op een zwart bord' },
   coquillesEi: { file: 'coquilles-kwartelei', alt: 'Coquilles met een kwartelei, spinazie en aardappelpuree in een gele saus' },
@@ -99,8 +99,7 @@ export const photos: Record<string, PhotoChoice> = {
   // ---- Home
   hero: foto.oestersBlauw,
   'verhaal-1': { ...foto.plateauGeserveerd, position: '50% 25%' },
-  // het onderste plateau en de tafel erachter blijven in beeld
-  'verhaal-2': { ...foto.tafelVol, position: '50% 88%' },
+  'verhaal-2': { ...foto.tafelVol, position: '50% 70%' },
   menukaart: { ...foto.zalmSnijden, position: '50% 42%' },
   'restaurant-1': foto.interieur,
   'restaurant-2': { ...foto.tafel, position: '38% 50%' },
