@@ -1,0 +1,32 @@
+# Tijdelijk: meet vanaf GitHub hoe het domein wordt gevonden en beantwoord. Wordt niet gemerged.
+name: Diagnose domein
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+  pages: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - name: DNS
+        run: |
+          for h in nz-seafoodbar.nl www.nz-seafoodbar.nl; do
+            echo "== $h (resolver van de runner)"; dig +noall +answer $h A; dig +noall +answer $h AAAA; dig +noall +answer $h CAA
+            for r in 8.8.8.8 1.1.1.1 9.9.9.9 208.67.222.222; do echo "-- via $r"; dig +noall +answer @$r $h A | head -6; done
+            echo "-- gezaghebbend"; dig +noall +answer @ns1.siteground.net $h A; dig +noall +answer @ns2.siteground.net $h A
+          done
+          echo "== DNSSEC"; dig +short nz-seafoodbar.nl DS @8.8.8.8; dig +noall +comments nz-seafoodbar.nl A @8.8.8.8 | grep -i "flags\|status"
+      - name: HTTP
+        run: |
+          for u in http://nz-seafoodbar.nl/ http://www.nz-seafoodbar.nl/; do echo "== $u"; curl -sI --max-time 20 "$u" | head -20; done
+      - name: HTTPS
+        run: |
+          for h in nz-seafoodbar.nl www.nz-seafoodbar.nl; do echo "== https://$h"; curl -svI --max-time 20 "https://$h/" 2>&1 | grep -iE "subject:|issuer:|expire|SSL certificate|HTTP/|^< server|subjectAltName|error" | head -12; done
+      - name: Pages volgens GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${{ github.repository }}/pages || true
+          echo; echo "== health"; gh api repos/${{ github.repository }}/pages/health || true
