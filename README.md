@@ -240,11 +240,35 @@ Alle reserveerknoppen verwijzen naar `#tebi-reservations`. Het script van Tebi w
 pas geladen bij de eerste aanraking of muisbeweging, zodat het de pagina niet
 vertraagt. Het token en het adres staan in `src/data/site.ts`.
 
-## Online zetten
+## Online zetten (Cloudflare)
 
-`npm run build` levert een map `dist/` met gewone bestanden. Die kan op elke
-webhost staan (bijvoorbeeld Netlify, Vercel, Cloudflare Pages of de huidige host).
-Stel bij de host in: bouwopdracht `npm run build`, uitvoermap `dist`.
+De site wordt gehost bij Cloudflare. Dat is gratis voor een site met alleen
+gewone bestanden, en Cloudflare regelt ook het slotje (https) voor het domein.
+
+Wat er in deze repository voor staat:
+
+- `wrangler.jsonc`: zegt tegen Cloudflare dat de map `dist/` online moet en dat
+  een onbekend adres de eigen 404-pagina krijgt.
+- `.nvmrc`: de Node-versie waarmee Cloudflare bouwt (dezelfde als in de controles).
+- `public/_headers`: laat browsers de bestanden in `/_astro/` een jaar bewaren.
+
+Eenmalig koppelen in Cloudflare:
+
+1. Ga naar *Workers & Pages › Create application* en kies **Get started** bij
+   *Import a repository*. Kies het GitHub-account en deze repository.
+2. Projectnaam: `nz-seafoodbar`. Die moet gelijk zijn aan `name` in
+   `wrangler.jsonc`, anders mislukt de publicatie.
+3. Bouwopdracht: `npm run build`. Publicatieopdracht: `npx wrangler deploy`.
+4. Na de eerste publicatie staat de site op een testadres dat eindigt op
+   `workers.dev`. Test daar ook het reserveren.
+5. Koppel daarna het domein: open het project en ga naar *Settings › Domains &
+   Routes › Add › Custom Domain*, voor `nz-seafoodbar.nl` en voor
+   `www.nz-seafoodbar.nl`. Het domein moet daarvoor in hetzelfde
+   Cloudflare-account staan, en een bestaande DNS-regel voor dezelfde naam moet
+   eerst weg.
+
+Daarna publiceert Cloudflare de site bij elke wijziging op `main` opnieuw.
+De proefversie op GitHub Pages blijft daarnaast bestaan.
 
 ## Nog te doen vóór de site live gaat
 
