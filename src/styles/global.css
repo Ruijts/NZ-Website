@@ -748,3 +748,11 @@ html:has(.viewer[open]) { overflow: hidden; }
   body > div[id^='tebi_rs_'] { transform: none !important; }
   body > div[id^='tebi_rs_'][style*='opacity: 0;'] { pointer-events: none !important; }
 }
+/* De balk van Tebi is 356px breed en staat 16px van de rechterrand. Op telefoons smaller
+   dan 372px viel de linkerkant daardoor buiten beeld; daar wordt hij iets verkleind. */
+@media (max-width: 372px) {
+  body > div[id^='tebi_rs_'] { transform: scale(0.9) !important; transform-origin: right bottom !important; }
+}
+@media (max-width: 340px) {
+  body > div[id^='tebi_rs_'] { transform: scale(0.8) !important; }
+}
