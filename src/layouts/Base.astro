@@ -60,6 +60,8 @@ const early = `document.documentElement.classList.add('js');try{var u=${JSON.str
     <link rel="icon" type="image/png" href={link('/favicon.png')} />
     <link rel="apple-touch-icon" href={link('/apple-touch-icon.png')} />
     <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+    <!-- alvast verbinding maken met Tebi, zodat de reserveerbalk snel verschijnt -->
+    <link rel="preconnect" href={new URL(site.reservations.widgetSrc).origin} />
 
     <script is:inline set:html={early} />
     {jsonLd.map((item) => <script is:inline type="application/ld+json" set:html={JSON.stringify(item)} />)}
