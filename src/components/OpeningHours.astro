@@ -1,13 +1,18 @@
 ---
-// Openingstijden per dag. Het script in scripts/site.ts markeert de dag van vandaag.
-import { hours, dayNames, weekOrder } from '../data/site';
+// Openingstijden per dag. Het script in scripts/site.ts markeert de dag van vandaag,
+// zet afwijkende dagen van deze week in de lijst en verbergt de toelichting na afloop.
+import { hours, dayNames, weekOrder, hoursNote } from '../data/site';
 import { formatHours } from '../lib/hours';
 
 interface Props {
   class?: string;
 }
 const { class: className } = Astro.props;
+// Is de toelichting bij het bouwen al verlopen, dan komt hij niet meer in de pagina.
+const note = hoursNote && new Date() <= new Date(`${hoursNote.until}T23:59:59+01:00`) ? hoursNote : null;
 ---
+
+{note && <p class="hours-note" data-hours-note>{note.text}</p>}
 
 <dl class:list={['hours', className]}>
   {

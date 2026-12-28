@@ -2,13 +2,13 @@
 // open/gesloten tonen, het mobiele menu, de melding sluiten, de fotostrook
 // schuiven, video's afspelen en de reserveerwidget van Tebi pas laden als iemand de pagina gebruikt.
 
-import { hours, site } from '../data/site';
-import { formatHours, getStatus, nowInNL } from '../lib/hours';
+import { exceptions, hours, hoursNote, site } from '../data/site';
+import { dateInThisWeek, formatHours, getStatus, hoursOn, nowInNL } from '../lib/hours';
 
 // ---- open of gesloten -------------------------------------------------------
 function showStatus(): void {
   const now = nowInNL();
-  const status = getStatus(hours, now);
+  const status = getStatus(hours, now, exceptions);
 
   document.querySelectorAll<HTMLElement>('[data-status]').forEach((el) => {
     el.textContent = el.dataset.status === 'long' ? status.long : status.short;
@@ -17,13 +17,20 @@ function showStatus(): void {
     el.classList.toggle('is-open', status.open);
   });
   document.querySelectorAll<HTMLElement>('[data-today-hours]').forEach((el) => {
-    el.textContent = formatHours(hours[now.day] ?? null);
+    el.textContent = formatHours(hoursOn(hours, exceptions, now.date, now.day));
   });
   document.querySelectorAll<HTMLElement>('[data-day]').forEach((row) => {
     const today = Number(row.dataset.day) === now.day;
     row.classList.toggle('is-today', today);
     const tag = row.querySelector<HTMLElement>('.hours__today');
     if (tag) tag.hidden = !today;
+    // De lijst toont de week van vandaag: een afwijkende dag krijgt zijn eigen tijden.
+    const day = Number(row.dataset.day);
+    const times = row.querySelector('dd');
+    if (times) times.textContent = formatHours(hoursOn(hours, exceptions, dateInThisWeek(now, day), day));
+  });
+  document.querySelectorAll<HTMLElement>('[data-hours-note]').forEach((el) => {
+    el.hidden = !hoursNote || now.date > hoursNote.until;
   });
 }
 

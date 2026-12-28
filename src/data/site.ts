@@ -64,11 +64,11 @@ export const notice: {
   href: string;
   until: string;
 } | null = {
-  label: 'Kerst bij NZ',
-  text: 'Open op 1e en 2e kerstdag. Of vier het thuis met ons kerstafhaalmenu, te bestellen t/m 22 december.',
-  linkLabel: 'Bestel nu',
-  href: 'https://live.tebi.co/api/u/VTWORcd7eLs=',
-  until: '2026-12-27',
+  label: 'Jaarwisseling',
+  text: 'Deze week alleen open op woensdag 30 december en zaterdag 2 januari. Vanaf dinsdag 5 januari weer de gewone tijden.',
+  linkLabel: 'Reserveer',
+  href: site.reservations.fallbackUrl,
+  until: '2027-01-03',
 };
 
 // Openingstijden per weekdag, zondag = 0. `null` betekent gesloten.
@@ -83,6 +83,24 @@ export const hours: readonly DayHours[] = [
   ['11:30', '21:30'], // vrijdag
   ['11:30', '21:30'], // zaterdag
 ];
+
+// Afwijkende dagen, bijvoorbeeld rond feestdagen. Datum als jjjj-mm-dd.
+// `null` is gesloten; andere tijden kunnen ook: ['12:00', '18:00'].
+// Een dag die hier staat gaat voor op de gewone week hierboven. De site past de
+// status, de lijst met openingstijden en de gegevens voor Google er vanzelf op aan.
+// Oude datums mogen blijven staan; ze doen niets meer.
+export const exceptions: Readonly<Record<string, DayHours>> = {
+  '2026-12-29': null,
+  '2026-12-31': null,
+  '2027-01-01': null,
+};
+
+// Toelichting bij de openingstijden. Zet op `null` om hem weg te halen;
+// na `until` (jjjj-mm-dd) verdwijnt hij vanzelf bij de bezoeker.
+export const hoursNote: { text: string; until: string } | null = {
+  text: 'Deze week zijn we alleen open op woensdag 30 december en zaterdag 2 januari. Vanaf dinsdag 5 januari gelden weer de gewone tijden.',
+  until: '2027-01-03',
+};
 
 export const dayNames = ['Zondag', 'Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterdag'] as const;
 

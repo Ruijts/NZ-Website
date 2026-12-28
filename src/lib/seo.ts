@@ -1,7 +1,7 @@
 // Gestructureerde gegevens (schema.org) voor zoekmachines. Hiermee weet Google
 // dat dit een restaurant is, waar het zit, wanneer het open is en wat er op de kaart staat.
 
-import { site, hours } from '../data/site';
+import { site, hours, exceptions } from '../data/site';
 import type { MenuPanel, MenuPrice } from '../data/menu';
 
 const SCHEMA_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -24,7 +24,22 @@ function openingHours() {
   });
 }
 
+/** Afwijkende dagen die nog komen. Een gesloten dag is voor Google 00:00 tot 00:00. */
+function specialHours() {
+  const today = new Date().toISOString().slice(0, 10);
+  return Object.entries(exceptions)
+    .filter(([date]) => date >= today)
+    .map(([date, day]) => ({
+      '@type': 'OpeningHoursSpecification',
+      validFrom: date,
+      validThrough: date,
+      opens: day ? day[0] : '00:00',
+      closes: day ? day[1] : '00:00',
+    }));
+}
+
 export function restaurantSchema() {
+  const special = specialHours();
   return {
     '@context': 'https://schema.org',
     '@type': 'Restaurant',
@@ -47,6 +62,7 @@ export function restaurantSchema() {
     geo: { '@type': 'GeoCoordinates', latitude: site.geo.latitude, longitude: site.geo.longitude },
     hasMap: site.mapsUrl,
     openingHoursSpecification: openingHours(),
+    ...(special.length ? { specialOpeningHoursSpecification: special } : {}),
     menu: absoluteUrl('/menu/'),
     hasMenu: { '@id': `${site.url}/menu/#menu` },
     acceptsReservations: true,
