@@ -39,6 +39,20 @@ npm run controle   # alles achter elkaar, zoals GitHub het ook doet
 Een prijs of openingstijd aanpassen doe je op één plek (`src/data/`). De pagina's,
 de voettekst en de gegevens voor Google volgen vanzelf.
 
+### Afwijkende openingstijden (feestdagen, vakantie)
+
+In `src/data/site.ts` staan drie dingen die samen een afwijkende week regelen:
+
+- `exceptions`: per datum (`'2026-12-31': null` is gesloten, of andere tijden
+  zoals `['12:00', '18:00']`). De regel "nu open of gesloten", de lijst met
+  openingstijden van de lopende week en de gegevens voor Google volgen dit.
+- `hoursNote`: een korte toelichting boven de lijst met openingstijden.
+- `notice`: de balk boven aan de pagina (alleen op grotere schermen).
+
+De toelichting en de balk hebben een einddatum (`until`) en verdwijnen daarna
+vanzelf. Oude datums in `exceptions` mogen blijven staan. Pas ook het Google
+Bedrijfsprofiel aan: dat staat los van de site.
+
 ## Proefversie op GitHub Pages
 
 De taak **Site publiceren (GitHub Pages)** (`.github/workflows/pages.yml`) zet

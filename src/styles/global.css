@@ -172,6 +172,9 @@ a:hover > .arrow { transform: translateX(6px); }
 .hours__row.is-today::before { content: ''; position: absolute; left: -16px; top: 50%; width: 6px; height: 6px; background: var(--gold); transform: translateY(-50%) rotate(45deg); }
 .hours__today { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-text); }
 .hours--large .hours__row { padding: 15px 0; border-color: var(--line-strong); font-size: 1.0625rem; }
+/* toelichting bij afwijkende dagen, boven de lijst */
+.hours-note { margin: 4px 0 10px; padding: 12px 16px; border-left: 2px solid var(--gold); background: var(--tint); font-size: 0.9375rem; line-height: 1.55; color: var(--navy); }
+.hours-note[hidden] { display: none; }
 
 /* ---------- 4 menubalk, melding en voettekst ---------- */
 .notice { background: var(--navy); color: #fff; }
@@ -705,17 +708,28 @@ html:has(.viewer[open]) { overflow: hidden; }
   .hero__photo { grid-area: 1 / 1; height: auto; }
   /* op telefoon geen gouden golf over de foto */
   .hero__sweep { display: none; }
-  .hero__copy { grid-area: 2 / 1; padding-bottom: 22px; }
+  /* Onder de reviewscore blijft ruimte vrij voor de zwevende reserveerbalk van Tebi
+     (48px hoog, 16px van de onderkant), zodat die er niet overheen valt. */
+  .hero__copy { grid-area: 2 / 1; padding-bottom: 80px; }
 }
 /* Laag scherm: eerst vervalt de regel onder de titel, daarna wordt de titel kleiner. */
-@media (max-width: 600px) and (max-height: 620px), (max-width: 360px) and (max-height: 720px) {
+@media (max-width: 600px) and (max-height: 680px), (max-width: 360px) and (max-height: 780px) {
   .hero__sub { display: none; }
 }
-@media (max-width: 600px) and (max-height: 520px), (max-width: 360px) and (max-height: 600px) {
+@media (max-width: 600px) and (max-height: 580px), (max-width: 360px) and (max-height: 660px) {
   .hero__row { grid-template-rows: minmax(96px, 1fr) auto; }
   .hero__copy { margin-top: -40px; padding-top: 22px; gap: 14px; }
   .d-hero { font-size: 30px; }
   /* de twee knoppen blijven naast elkaar, met iets kleinere letters */
   .hero__cta { grid-template-columns: 1fr 1fr; }
   .hero__cta > a { padding-inline: 6px; font-size: 0.6875rem; letter-spacing: 0.1em; }
+}
+/* Heel laag scherm: de score op één regel, zonder de bron eronder. */
+@media (max-width: 600px) and (max-height: 480px) {
+  .hero__row { grid-template-rows: minmax(80px, 1fr) auto; }
+  .hero__copy { padding-top: 18px; gap: 12px; }
+  .hero__score { padding-top: 12px; }
+  .hero__score .score__rating { grid-area: 1 / 1; font-size: 1.5rem; }
+  .hero__score .score__stars { grid-area: 1 / 2; }
+  .hero__score .score__text { display: none; }
 }
