@@ -4,3 +4,4 @@ dist/
 .lighthouseci/
 lighthouse-rapport/
 .DS_Store
+.wrangler/

@@ -1,0 +1,12 @@
+// Instellingen voor Cloudflare, waar de site gehost wordt.
+// Cloudflare bouwt de site met `npm run build` en zet daarna de map dist/ online.
+// Er draait geen eigen code: het zijn alleen gewone bestanden.
+{
+  "name": "nz-seafoodbar",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Bestaat een adres niet, dan toont Cloudflare de eigen 404-pagina van de site.
+    "not_found_handling": "404-page"
+  }
+}

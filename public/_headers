@@ -1,0 +1,4 @@
+# Bestanden in /_astro/ hebben een unieke naam per versie (foto's, video's, scripts).
+# Browsers mogen ze daarom een jaar bewaren; dat scheelt laadtijd bij een volgend bezoek.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
