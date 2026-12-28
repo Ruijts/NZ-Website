@@ -2,7 +2,7 @@
 // Cloudflare bouwt de site met `npm run build` en zet daarna de map dist/ online.
 // Er draait geen eigen code: het zijn alleen gewone bestanden.
 {
-  "name": "nz-seafoodbar",
+  "name": "nz-website",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",

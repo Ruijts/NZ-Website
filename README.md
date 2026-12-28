@@ -256,7 +256,7 @@ Eenmalig koppelen in Cloudflare:
 
 1. Ga naar *Workers & Pages › Create application* en kies **Get started** bij
    *Import a repository*. Kies het GitHub-account en deze repository.
-2. Projectnaam: `nz-seafoodbar`. Die moet gelijk zijn aan `name` in
+2. Projectnaam: `nz-website`. Die moet gelijk zijn aan `name` in
    `wrangler.jsonc`, anders mislukt de publicatie.
 3. Bouwopdracht: `npm run build`. Publicatieopdracht: `npx wrangler deploy`.
 4. Na de eerste publicatie staat de site op een testadres dat eindigt op
