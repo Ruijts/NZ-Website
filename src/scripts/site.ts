@@ -156,6 +156,15 @@ function loadWidget(): Promise<void> {
   return widget;
 }
 
+// Tebi zet zijn widget in iframes zonder titel. Voor schermlezers krijgen ze er hier een,
+// ook de vensters die later bij het reserveren opengaan.
+function nameWidgetFrames(): void {
+  document.querySelectorAll<HTMLIFrameElement>('iframe[src*="tebi.co"]:not([title])').forEach((frame) => {
+    frame.title = `Reserveren bij ${site.name}`;
+  });
+}
+new MutationObserver(nameWidgetFrames).observe(document.body, { childList: true, subtree: true });
+
 // Klikt iemand op een reserveerknop terwijl de widget nog laadt, dan wordt de
 // klik herhaald zodra hij er is. Kan de widget niet laden (bijvoorbeeld door
 // een advertentieblokker), dan opent de losse reserveerpagina van Tebi.
