@@ -1,6 +1,6 @@
 // Het weinige JavaScript dat elke pagina nodig heeft:
 // open/gesloten tonen, het mobiele menu, de melding sluiten, de fotostrook
-// schuiven, video's afspelen en de reserveerwidget van Tebi pas laden als iemand de pagina gebruikt.
+// schuiven, video's afspelen en de reserveerwidget van Tebi laden.
 
 import { exceptions, hours, hoursNote, site } from '../data/site';
 import { dateInThisWeek, formatHours, getStatus, hoursOn, nowInNL } from '../lib/hours';
@@ -137,9 +137,9 @@ if (videos.length > 0 && !saveData && !lessMotion && 'IntersectionObserver' in w
 }
 
 // ---- reserveren via Tebi ----------------------------------------------------
-// Het script van Tebi wordt pas geladen bij de eerste aanraking, muisbeweging,
-// toets of scroll. Zo vertraagt het de pagina niet, en is het er ruim voordat
-// iemand op "Reserveren" kan klikken.
+// Het script van Tebi wordt meteen geladen, zodat de zwevende reserveerbalk er
+// direct staat als iemand op de site komt. Het laadt naast de pagina (async) en
+// houdt de opbouw van de pagina zelf niet tegen.
 let widget: Promise<void> | undefined;
 
 function loadWidget(): Promise<void> {
@@ -156,17 +156,22 @@ function loadWidget(): Promise<void> {
   return widget;
 }
 
-const wake = ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'scroll'] as const;
-function onFirstUse(): void {
-  wake.forEach((type) => removeEventListener(type, onFirstUse));
-  loadWidget().catch(() => undefined);
+// Tebi zet zijn widget in iframes zonder titel. Voor schermlezers krijgen ze er hier een,
+// ook de vensters die later bij het reserveren opengaan.
+function nameWidgetFrames(): void {
+  document.querySelectorAll<HTMLIFrameElement>('iframe[src*="tebi.co"]:not([title])').forEach((frame) => {
+    frame.title = `Reserveren bij ${site.name}`;
+  });
 }
-wake.forEach((type) => addEventListener(type, onFirstUse, { once: true, passive: true }));
+new MutationObserver(nameWidgetFrames).observe(document.body, { childList: true, subtree: true });
 
 // Klikt iemand op een reserveerknop terwijl de widget nog laadt, dan wordt de
 // klik herhaald zodra hij er is. Kan de widget niet laden (bijvoorbeeld door
 // een advertentieblokker), dan opent de losse reserveerpagina van Tebi.
 let widgetReady = false;
+loadWidget()
+  .then(() => setTimeout(() => (widgetReady = true), 120))
+  .catch(() => undefined);
 document.querySelectorAll<HTMLAnchorElement>('[data-reserve]').forEach((link) => {
   link.addEventListener('click', (event) => {
     if (widgetReady) return;

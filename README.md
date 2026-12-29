@@ -251,8 +251,9 @@ Deze check draait ook op GitHub bij elke wijziging. Chrome moet geïnstalleerd z
 ## Reserveren (Tebi)
 
 Alle reserveerknoppen verwijzen naar `#tebi-reservations`. Het script van Tebi wordt
-pas geladen bij de eerste aanraking of muisbeweging, zodat het de pagina niet
-vertraagt. Het token en het adres staan in `src/data/site.ts`.
+meteen bij het openen van de pagina geladen, zodat de zwevende reserveerbalk er
+direct staat. Het laadt naast de pagina en houdt de opbouw niet tegen. Het token
+en het adres staan in `src/data/site.ts`.
 
 ## Online zetten (Cloudflare)
 

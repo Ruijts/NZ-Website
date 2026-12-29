@@ -39,6 +39,10 @@ jobs:
       - name: Snelheid en SEO meten (Lighthouse)
         run: npx lhci autorun
 
+      - name: Uitleg bij een mislukte meting
+        if: failure()
+        run: node scripts/lighthouse-uitleg.mjs
+
       - name: Rapport bewaren
         if: always()
         uses: actions/upload-artifact@v4
